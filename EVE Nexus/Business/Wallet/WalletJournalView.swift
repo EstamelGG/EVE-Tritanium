@@ -386,7 +386,7 @@ struct WalletJournalView: View {
                     viewModel.updateTotals()
                 }) {
                     Text(viewModel.timeRange.localizedString)
-                        .font(.system(size: 14))
+                        .scaledSystemFont(size: 14, relativeTo: .subheadline)
                         .foregroundColor(.blue)
                 }
             }
@@ -394,10 +394,10 @@ struct WalletJournalView: View {
             // 总收入
             HStack {
                 Text(NSLocalizedString("Total Income", comment: ""))
-                    .font(.system(size: 14))
+                    .scaledSystemFont(size: 14, relativeTo: .subheadline)
                 Spacer()
                 Text(
-                    "\(viewModel.totalIncome > 0 ? "+" : "")\(FormatUtil.format(viewModel.totalIncome, false)) ISK"
+                    "\(viewModel.totalIncome > 0 ? "+" : "")\(FormatUtil.formatISKAmount(viewModel.totalIncome, maxFractionDigits: 0)) ISK"
                 )
                 .font(.system(.caption, design: .monospaced))
                 .foregroundColor(viewModel.totalIncome > 0 ? .green : .secondary)
@@ -406,10 +406,10 @@ struct WalletJournalView: View {
             // 总支出
             HStack {
                 Text(NSLocalizedString("Total Expense", comment: ""))
-                    .font(.system(size: 14))
+                    .scaledSystemFont(size: 14, relativeTo: .subheadline)
                 Spacer()
                 Text(
-                    "\(viewModel.totalExpense > 0 ? "-" : "")\(FormatUtil.format(viewModel.totalExpense, false)) ISK"
+                    "\(viewModel.totalExpense > 0 ? "-" : "")\(FormatUtil.formatISKAmount(viewModel.totalExpense, maxFractionDigits: 0)) ISK"
                 )
                 .font(.system(.caption, design: .monospaced))
                 .foregroundColor(viewModel.totalExpense > 0 ? .red : .secondary)
@@ -418,10 +418,10 @@ struct WalletJournalView: View {
             // 净收益
             HStack {
                 Text(NSLocalizedString("Net Income", comment: ""))
-                    .font(.system(size: 14))
+                    .scaledSystemFont(size: 14, relativeTo: .subheadline)
                 Spacer()
                 let netIncome = viewModel.totalIncome - viewModel.totalExpense
-                Text("\(FormatUtil.format(netIncome, false)) ISK")
+                Text("\(FormatUtil.formatISKAmount(netIncome, maxFractionDigits: 0)) ISK")
                     .font(.system(.caption, design: .monospaced))
                     .foregroundColor(netIncome > 0 ? .green : netIncome < 0 ? .red : .secondary)
             }
@@ -610,7 +610,7 @@ struct WalletJournalView: View {
                                     // 左侧：日期、交易数和当日净收益垂直排列
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text(FormatUtil.formatDateToLocalDate(group.date))
-                                            .font(.system(size: 16))
+                                            .font(.callout)
 
                                         HStack(spacing: 4) {
                                             Text(
@@ -695,7 +695,7 @@ struct WalletJournalView: View {
                 }
             }
         }
-        .sheet(isPresented: $viewModel.showFilterSheet) {
+        .appSheet(isPresented: $viewModel.showFilterSheet) {
             filterView
         }
     }
@@ -728,7 +728,7 @@ struct WalletJournalEntryRow: View {
                     .font(.body)
                     .lineLimit(1)
                 Spacer()
-                Text("\(FormatUtil.format(entry.amount)) ISK")
+                Text("\(FormatUtil.formatISKAmount(entry.amount)) ISK")
                     .foregroundColor(entry.amount >= 0 ? .green : .red)
                     .font(.system(.caption, design: .monospaced))
             }
@@ -754,7 +754,7 @@ struct WalletJournalEntryRow: View {
             Text(
                 String(
                     format: NSLocalizedString("Balance", comment: ""),
-                    FormatUtil.format(entry.balance)
+                    FormatUtil.formatISKAmount(entry.balance)
                 )
             )
             .font(.caption)

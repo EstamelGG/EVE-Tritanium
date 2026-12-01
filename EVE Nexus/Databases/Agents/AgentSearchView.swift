@@ -202,14 +202,14 @@ struct AgentSearchView: View {
                                         "Agent_Search_Locator_Only", comment: "仅显示寻人代理人"
                                     )
                                 )
-                                .font(.system(size: 16))
+                                .font(.callout)
                                 .foregroundColor(.primary)
                                 Text(
                                     NSLocalizedString(
                                         "Agent_Search_Locator_Description", comment: "提供寻人服务的代理人"
                                     )
                                 )
-                                .font(.system(size: 12))
+                                .font(.caption)
                                 .foregroundColor(.gray)
                             }
                         }
@@ -224,14 +224,14 @@ struct AgentSearchView: View {
                                         "Agent_Search_Space_Only", comment: "仅显示空间代理人"
                                     )
                                 )
-                                .font(.system(size: 16))
+                                .font(.callout)
                                 .foregroundColor(.primary)
                                 Text(
                                     NSLocalizedString(
                                         "Agent_inspace_Description", comment: "空间代理人描述"
                                     )
                                 )
-                                .font(.system(size: 12))
+                                .font(.caption)
                                 .foregroundColor(.gray)
                             }
                         }

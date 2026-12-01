@@ -332,7 +332,7 @@ struct PIProductionChainView: View {
                 }
             }
         }
-        .sheet(isPresented: $showProductSelector) {
+        .appSheet(isPresented: $showProductSelector) {
             NavigationView {
                 MarketItemSelectorIntegratedView(
                     databaseManager: DatabaseManager.shared,

@@ -162,7 +162,7 @@ struct CharacterComposeMailView: View {
                     .disabled(recipients.isEmpty || subject.isEmpty || mailBody.isEmpty || viewModel.isLoading)
                 }
             }
-            .sheet(item: $activeSheet) { sheetType in
+            .appSheet(item: $activeSheet) { sheetType in
                 switch sheetType {
                 case .recipientPicker:
                     RecipientPickerView(

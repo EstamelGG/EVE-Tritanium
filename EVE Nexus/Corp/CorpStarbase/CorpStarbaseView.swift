@@ -95,7 +95,7 @@ struct CorpStarbaseView: View {
                 }
             }
         }
-        .sheet(isPresented: $showFilterSheet) {
+        .appSheet(isPresented: $showFilterSheet) {
             FilterSheetView(viewModel: viewModel)
         }
     }
@@ -115,7 +115,7 @@ struct CorpStarbaseView: View {
             Section(
                 header: Text(NSLocalizedString("Corp_Starbase_Attention_Header", comment: "需要关注"))
                     .fontWeight(.semibold)
-                    .font(.system(size: 18))
+                    .scaledSystemFont(size: 18, relativeTo: .headline)
                     .foregroundColor(.red)
                     .textCase(nil)
             ) {

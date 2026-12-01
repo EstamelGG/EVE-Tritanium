@@ -2,6 +2,8 @@ import Foundation
 import SwiftUI
 
 struct BlueprintCalculatorResultView: View {
+    @AppStorage(CurrencyUnitStyle.key, store: WidgetMarketWatchlist.defaults)
+    private var currencyUnitStyle = CurrencyUnitStyle.defaultStyle
     @Environment(\.locale) private var displayLocale
     let databaseManager: DatabaseManager
     let calculationResult: BlueprintCalcUtil.BlueprintCalcResult
@@ -367,8 +369,11 @@ struct BlueprintCalculatorResultView: View {
                         Text(NSLocalizedString("Total_volume", comment: "总体积"))
                         Spacer()
                         let productVolume = getProductVolume()
-                        Text("\(FormatUtil.formatForUI(productVolume, maxFractionDigits: 2)) m³")
-                            .foregroundColor(.secondary)
+                        Text(verbatim: String(
+                            format: NSLocalizedString("Main_Market_Watch_List_Volume_Value", comment: ""),
+                            currencyUnitStyle.format(productVolume, locale: FormatUtil.appLocale)
+                        ))
+                        .foregroundColor(.secondary)
                     }
 
                 } header: {
@@ -460,8 +465,11 @@ struct BlueprintCalculatorResultView: View {
                     Text(NSLocalizedString("Total_volume", comment: "总体积"))
                     Spacer()
                     let totalVolume = calculateTotalVolume()
-                    Text("\(FormatUtil.formatForUI(totalVolume, maxFractionDigits: 2)) m³")
-                        .foregroundColor(.secondary)
+                    Text(verbatim: String(
+                        format: NSLocalizedString("Main_Market_Watch_List_Volume_Value", comment: ""),
+                        currencyUnitStyle.format(totalVolume, locale: FormatUtil.appLocale)
+                    ))
+                    .foregroundColor(.secondary)
                 }
             } header: {
                 HStack {
@@ -519,7 +527,7 @@ struct BlueprintCalculatorResultView: View {
                             Image(systemName: "doc.on.doc")
                                 .font(.system(size: 14))
                             Text(NSLocalizedString("Blueprint_Copy_Materials", comment: ""))
-                                .font(.system(size: 14))
+                                .scaledSystemFont(size: 14, relativeTo: .subheadline)
                         }
                     }
                     .buttonStyle(.borderless)
@@ -533,7 +541,7 @@ struct BlueprintCalculatorResultView: View {
                                 Image(systemName: "doc.on.doc")
                                     .font(.system(size: 14))
                                 Text(NSLocalizedString("Blueprint_Copy_Materials_EN", comment: ""))
-                                    .font(.system(size: 14))
+                                    .scaledSystemFont(size: 14, relativeTo: .subheadline)
                             }
                         }
                         .buttonStyle(.borderless)
@@ -548,14 +556,14 @@ struct BlueprintCalculatorResultView: View {
             await loadAllMarketOrders(forceRefresh: true)
             await loadProductMarketOrders(forceRefresh: true)
         }
-        .sheet(isPresented: $showRegionPicker) {
+        .appSheet(isPresented: $showRegionPicker) {
             MarketRegionPickerView(
                 selectedLocation: $selectedLocation,
                 saveSelection: .constant(false),
                 databaseManager: databaseManager
             )
         }
-        .sheet(isPresented: $showProductRegionPicker) {
+        .appSheet(isPresented: $showProductRegionPicker) {
             MarketRegionPickerView(
                 selectedLocation: $productSelectedLocation,
                 saveSelection: .constant(false),

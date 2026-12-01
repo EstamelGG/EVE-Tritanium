@@ -154,7 +154,7 @@ struct RefinerySettingsView: View {
             }
         }
 
-        .sheet(isPresented: $showCharacterSelector) {
+        .appSheet(isPresented: $showCharacterSelector) {
             NavigationView {
                 CharacterSkillsSelectorView(
                     databaseManager: DatabaseManager.shared,

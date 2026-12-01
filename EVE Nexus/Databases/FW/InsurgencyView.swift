@@ -487,7 +487,7 @@ struct InsurgencyView: View {
                 }
             }
         }
-        .sheet(isPresented: $isInfoSheetPresented) {
+        .appSheet(isPresented: $isInfoSheetPresented) {
             NavigationView {
                 List {
                     Section {

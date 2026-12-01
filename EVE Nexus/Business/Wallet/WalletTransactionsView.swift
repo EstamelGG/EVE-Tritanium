@@ -491,7 +491,7 @@ struct WalletTransactionsView: View {
             prompt: Text(NSLocalizedString("Main_Database_Search_Item", comment: ""))
         )
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $viewModel.showSettings) {
+        .appSheet(isPresented: $viewModel.showSettings) {
             WalletTransactionSettingsView(viewModel: viewModel)
         }
         .task {
@@ -534,7 +534,7 @@ private struct TransactionListView: View {
                                 // 左侧：日期和交易信息垂直排列
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(FormatUtil.formatDateToLocalDate(group.date))
-                                        .font(.system(size: 16))
+                                        .font(.callout)
 
                                     if viewModel.mergeSimilarTransactions {
                                         let buyCount = group.mergedEntries.filter { $0.is_buy }
@@ -689,7 +689,7 @@ struct MergedTransactionEntryRow: View {
                             "\(itemInfo?.name ?? NSLocalizedString("Main_Market_Transactions_Loading", comment: "")) × \(entry.totalQuantity)"
                         )
                         .font(.body)
-                        Text("\(FormatUtil.format(entry.totalAmount)) ISK")
+                        Text("\(FormatUtil.formatISKAmount(entry.totalAmount)) ISK")
                             .foregroundColor(entry.is_buy ? .red : .green)
                             .font(.system(.caption, design: .monospaced))
                     }
@@ -707,7 +707,7 @@ struct MergedTransactionEntryRow: View {
                     HStack {
                         // 交易类型和数量
                         Text(
-                            "\(entry.is_buy ? NSLocalizedString("Main_Market_Transactions_Buy", comment: "") : NSLocalizedString("Main_Market_Transactions_Sell", comment: "")) - \(entry.totalQuantity) × \(FormatUtil.format(entry.averagePrice)) ISK"
+                            "\(entry.is_buy ? NSLocalizedString("Main_Market_Transactions_Buy", comment: "") : NSLocalizedString("Main_Market_Transactions_Sell", comment: "")) - \(entry.totalQuantity) × \(FormatUtil.formatISKAmount(entry.averagePrice)) ISK"
                         )
                         .font(.caption2)
                         .foregroundColor(.gray)
@@ -791,7 +791,7 @@ struct MergedTransactionEntryRow: View {
                 }
             }
         }
-        .sheet(isPresented: $showClientList) {
+        .appSheet(isPresented: $showClientList) {
             TransactionClientListSheet(
                 entry: entry,
                 currentCharacter: currentCharacter
@@ -1039,7 +1039,7 @@ struct WalletTransactionEntryRow: View {
                             "\(itemInfo?.name ?? NSLocalizedString("Main_Market_Transactions_Loading", comment: "")) × \(entry.quantity)"
                         )
                         .font(.body)
-                        Text("\(FormatUtil.format(entry.unit_price * Double(entry.quantity))) ISK")
+                        Text("\(FormatUtil.formatISKAmount(entry.unit_price * Double(entry.quantity))) ISK")
                             .foregroundColor(entry.is_buy ? .red : .green)
                             .font(.system(.caption, design: .monospaced))
                     }
@@ -1057,7 +1057,7 @@ struct WalletTransactionEntryRow: View {
                     HStack {
                         // 交易类型和数量
                         Text(
-                            "\(entry.is_buy ? NSLocalizedString("Main_Market_Transactions_Buy", comment: "") : NSLocalizedString("Main_Market_Transactions_Sell", comment: "")) - \(entry.quantity) × \(FormatUtil.format(entry.unit_price)) ISK"
+                            "\(entry.is_buy ? NSLocalizedString("Main_Market_Transactions_Buy", comment: "") : NSLocalizedString("Main_Market_Transactions_Sell", comment: "")) - \(entry.quantity) × \(FormatUtil.formatISKAmount(entry.unit_price)) ISK"
                         )
                         .font(.caption2)
                         .foregroundColor(.gray)

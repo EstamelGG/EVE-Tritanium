@@ -182,7 +182,7 @@ struct StructureItemOrdersView: View {
         .navigationTitle(itemName)
         .navigationBarTitleDisplayMode(.inline)
         .ignoresSafeArea(edges: .bottom)
-        .sheet(isPresented: $showJitaMarket) {
+        .appSheet(isPresented: $showJitaMarket) {
             NavigationStack {
                 MarketItemDetailView(
                     databaseManager: databaseManager,

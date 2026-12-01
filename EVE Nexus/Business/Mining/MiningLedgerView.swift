@@ -572,7 +572,7 @@ struct MiningLedgerView: View {
                 }
             }
         }
-        .sheet(isPresented: $showSettingsSheet) {
+        .appSheet(isPresented: $showSettingsSheet) {
             MiningSettingsSheet(viewModel: viewModel)
         }
     }

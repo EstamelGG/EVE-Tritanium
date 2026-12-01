@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct OreRefineryCalculatorView: View {
+    @AppStorage(CurrencyUnitStyle.key, store: WidgetMarketWatchlist.defaults)
+    private var currencyUnitStyle = CurrencyUnitStyle.defaultStyle
     @ObservedObject var databaseManager: DatabaseManager
 
     // 精炼设置相关状态
@@ -204,8 +206,11 @@ struct OreRefineryCalculatorView: View {
                         Text(NSLocalizedString("Total_volume", comment: ""))
                         Spacer()
                         let totalVolume = calculateTotalVolume()
-                        Text("\(FormatUtil.formatForUI(totalVolume, maxFractionDigits: 2)) m³")
-                            .foregroundColor(.secondary)
+                        Text(verbatim: String(
+                            format: NSLocalizedString("Main_Market_Watch_List_Volume_Value", comment: ""),
+                            currencyUnitStyle.format(totalVolume, locale: FormatUtil.appLocale)
+                        ))
+                        .foregroundColor(.secondary)
                     }
                 } header: {
                     Text(NSLocalizedString("Ore_Refinery_Basic_Settings", comment: ""))
@@ -283,7 +288,7 @@ struct OreRefineryCalculatorView: View {
                                 }
                             }
                             .foregroundColor(.accentColor)
-                            .font(.system(size: 14))
+                            .scaledSystemFont(size: 14, relativeTo: .subheadline)
                         }
                     }
                 }
@@ -335,7 +340,7 @@ struct OreRefineryCalculatorView: View {
                 }
             }
         }
-        .sheet(isPresented: $showRegionPicker) {
+        .appSheet(isPresented: $showRegionPicker) {
             MarketRegionPickerView(
                 selectedLocation: $selectedLocation,
                 saveSelection: .constant(false),
@@ -343,7 +348,7 @@ struct OreRefineryCalculatorView: View {
             )
             .presentationDragIndicator(.visible)
         }
-        .sheet(isPresented: $showRefinerySettings) {
+        .appSheet(isPresented: $showRefinerySettings) {
             RefinerySettingsView(
                 systemSecurity: $systemSecurity,
                 structure: $structure,
@@ -356,7 +361,7 @@ struct OreRefineryCalculatorView: View {
             )
             .presentationDragIndicator(.visible)
         }
-        .sheet(item: $refineryResultData) { data in
+        .appSheet(item: $refineryResultData) { data in
             NavigationView {
                 RefineryResultView(
                     databaseManager: databaseManager,
@@ -368,7 +373,7 @@ struct OreRefineryCalculatorView: View {
             }
             .presentationDragIndicator(.visible)
         }
-        .sheet(isPresented: $isShowingItemSelector) {
+        .appSheet(isPresented: $isShowingItemSelector) {
             // TODO: 实现矿石选择器 - 可以复用MarketItemSelectorView但需要限制只显示矿石
             MarketItemSelectorView(
                 databaseManager: databaseManager,
@@ -526,7 +531,7 @@ struct OreRefineryCalculatorView: View {
                     if let price = priceInfo.price {
                         Text(
                             NSLocalizedString("Main_Market_Avg_Price", comment: "")
-                                + FormatUtil.format(price)
+                                + FormatUtil.formatISKAmount(price)
                                 + " ISK"
                         )
                         .font(.caption)
@@ -534,7 +539,7 @@ struct OreRefineryCalculatorView: View {
                         HStack(spacing: 4) {
                             Text(
                                 NSLocalizedString("Main_Market_Total_Price", comment: "")
-                                    + FormatUtil.format(
+                                    + FormatUtil.formatISKAmount(
                                         price * Double(itemQuantities[item.id] ?? 1)
                                     )
                                     + " ISK"
@@ -620,14 +625,14 @@ struct OreRefineryCalculatorView: View {
                             if let price = priceInfo.price {
                                 Text(
                                     NSLocalizedString("Main_Market_Avg_Price", comment: "")
-                                        + FormatUtil.format(price)
+                                        + FormatUtil.formatISKAmount(price)
                                         + " ISK"
                                 )
                                 .font(.caption)
                                 .foregroundColor(.secondary)
                                 Text(
                                     NSLocalizedString("Main_Market_Total_Price", comment: "")
-                                        + FormatUtil.format(
+                                        + FormatUtil.formatISKAmount(
                                             price
                                                 * Double(
                                                     oreItems.first(where: { $0.typeID == item.id })?.quantity ?? 1

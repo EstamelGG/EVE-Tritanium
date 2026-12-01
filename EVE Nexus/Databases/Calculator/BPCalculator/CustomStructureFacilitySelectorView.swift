@@ -232,7 +232,7 @@ struct StructureFacilitySelectorView: View {
                 }
             }
         }
-        .sheet(isPresented: $showStructureSelector) {
+        .appSheet(isPresented: $showStructureSelector) {
             NavigationView {
                 MarketItemSelectorIntegratedView(
                     databaseManager: databaseManager,
@@ -257,7 +257,7 @@ struct StructureFacilitySelectorView: View {
                 .navigationBarTitleDisplayMode(.inline)
             }
         }
-        .sheet(isPresented: $showRigSelector) {
+        .appSheet(isPresented: $showRigSelector) {
             if let structure = selectedStructure {
                 FacilityRigSelectorView(
                     databaseManager: databaseManager,
@@ -283,7 +283,7 @@ struct StructureFacilitySelectorView: View {
                 )
             }
         }
-        .sheet(isPresented: $showSystemSelector) {
+        .appSheet(isPresented: $showSystemSelector) {
             SystemPickerSheet(
                 title: NSLocalizedString(
                     "Structure_Facility_Selector_Select_System", comment: "选择星系"

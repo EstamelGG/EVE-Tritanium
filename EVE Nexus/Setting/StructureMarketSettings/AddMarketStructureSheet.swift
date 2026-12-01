@@ -163,10 +163,10 @@ struct AddMarketStructureSheet: View {
                 }
             }
         }
-        .sheet(isPresented: $showingCharacterSelector) {
+        .appSheet(isPresented: $showingCharacterSelector) {
             CharacterSelectorSheet(selectedCharacter: $selectedCharacter)
         }
-        .sheet(isPresented: $showingStructureSelector) {
+        .appSheet(isPresented: $showingStructureSelector) {
             if let character = selectedCharacter {
                 StructureSelectorSheet(
                     character: character,

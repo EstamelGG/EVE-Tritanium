@@ -1,6 +1,7 @@
 import CommonCrypto
 import SwiftUI
 import UIKit
+import WidgetKit
 
 // MARK: - 数据模型
 
@@ -92,6 +93,17 @@ class CacheManager {
         "github_market_cache", // Jita 订单汇总缓存
     ]
 
+    /// App Group 中与小组件共享的缓存目录
+    func getSharedCacheDirectories() -> [(name: String, url: URL)] {
+        guard let root = fileManager.containerURL(
+            forSecurityApplicationGroupIdentifier: WidgetStore.appGroup
+        ) else { return [] }
+        return [
+            ("Shared/WidgetResources", root.appendingPathComponent("WidgetResources/Samples", isDirectory: true)),
+            ("Shared/WidgetImages", root.appendingPathComponent("WidgetImages", isDirectory: true)),
+        ]
+    }
+
     /// 获取缓存目录列表
     func getCacheDirs() -> [String] {
         return cacheDirs
@@ -159,6 +171,31 @@ class CacheManager {
                 }
             } catch {
                 Logger.error("清理目录失败 - \(dirName): \(error)")
+            }
+        }
+
+        for (dirName, dirPath) in getSharedCacheDirectories() {
+            do {
+                if fileManager.fileExists(atPath: dirPath.path) {
+                    var fileCount = 0
+                    if let enumerator = fileManager.enumerator(
+                        at: dirPath,
+                        includingPropertiesForKeys: [.isRegularFileKey],
+                        options: [.skipsHiddenFiles]
+                    ) {
+                        while let fileURL = enumerator.nextObject() as? URL {
+                            if (try? fileURL.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true {
+                                fileCount += 1
+                            }
+                        }
+                    }
+                    try fileManager.removeItem(at: dirPath)
+                    try fileManager.createDirectory(at: dirPath, withIntermediateDirectories: true)
+                    totalFilesRemoved += fileCount
+                    Logger.success("成功清理并重建共享目录: \(dirName)，删除了 \(fileCount) 个文件")
+                }
+            } catch {
+                Logger.error("清理共享目录失败 - \(dirName): \(error)")
             }
         }
 
@@ -244,17 +281,16 @@ struct SettingView: View {
 
     // MARK: - 属性定义
 
-    @AppStorage("selectedTimeZone") private var selectedTimeZone = "local"
-    @State private var showingTimeZoneView = false
     @AppStorage("selectedTheme") private var selectedTheme: String = "system"
     @AppStorage("enableLogging") private var enableLogging: Bool = false
     @State private var showingCleanCacheAlert = false
     @State private var showingCleanCharacterDatabaseAlert = false
-    @State private var showingLanguageView = false
+    @State private var showingLocalizationSettings = false
     @State private var cacheSize: String = NSLocalizedString("Misc_Calculating", comment: "")
     @ObservedObject var databaseManager: DatabaseManager
     var isLaboratory = false
     @State private var showingLaboratory = false
+    @State private var showingWidgetSettings = false
     @State private var isCleaningCache = false
     @State private var isCleaningCharacterDatabase = false
     @State private var isResettingSDE = false
@@ -296,13 +332,14 @@ struct SettingView: View {
             let fileCountThreshold = 200
             var directoryStats: [DirectoryStats] = []
 
-            // 计算缓存目录大小
+            // 计算缓存目录大小（含 App Group 共享目录）
             let documentPath = fileManager.urls(for: .documentDirectory, in: .userDomainMask)[0]
             // 使用CacheManager中的缓存目录列表（包含StaticDataSet）
-            let cacheDirs = CacheManager.shared.getCacheDirs()
+            let cacheEntries: [(name: String, url: URL)] = CacheManager.shared.getCacheDirs().map {
+                ($0, documentPath.appendingPathComponent($0))
+            } + CacheManager.shared.getSharedCacheDirectories()
 
-            for dirName in cacheDirs {
-                let dirPath = documentPath.appendingPathComponent(dirName)
+            for (dirName, dirPath) in cacheEntries {
                 var dirStats = DirectoryStats(name: dirName)
 
                 if fileManager.fileExists(atPath: dirPath.path),
@@ -424,21 +461,39 @@ struct SettingView: View {
                     action: toggleAppearance
                 ),
                 SettingItem(
-                    title: NSLocalizedString("Main_Setting_Language", comment: ""),
-                    detail: NSLocalizedString("Main_Setting_Select_your_language", comment: ""),
-                    icon: "translate",
-                    action: { showingLanguageView = true }
+                    title: NSLocalizedString("Main_Setting_FontSize", comment: ""),
+                    action: {},
+                    customView: { _ in FontSizeSettingsLink(databaseManager: databaseManager) }
                 ),
                 SettingItem(
-                    title: NSLocalizedString("Main_Setting_TimeZone", comment: ""),
-                    detail: selectedTimeZone == "utc"
-                        ? NSLocalizedString("Main_Setting_TimeZone_EVE", comment: "")
-                        : TimeZoneSettingsView.currentTimeZoneDescription,
+                    title: NSLocalizedString("Main_Setting_Localization", comment: ""),
+                    detail: NSLocalizedString("Main_Setting_Localization_Detail", comment: ""),
                     icon: "globe",
-                    action: { showingTimeZoneView = true }
+                    action: { showingLocalizationSettings = true }
                 ),
             ]
         )
+    }
+
+    private struct FontSizeSettingsLink: View {
+        @AppStorage("selectedFontSize") private var selectedFontSize: AppFontSize = .normal
+        let databaseManager: DatabaseManager
+
+        var body: some View {
+            NavigationLink {
+                FontSizeSettingsView(databaseManager: databaseManager)
+            } label: {
+                HStack {
+                    Text("Main_Setting_FontSize")
+                        .font(.callout)
+                        .foregroundStyle(.primary)
+                    Spacer()
+                    Text(selectedFontSize.title)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
     }
 
     private func toggleAppearance() {
@@ -464,14 +519,14 @@ struct SettingView: View {
                         Text(
                             NSLocalizedString("Main_Setting_Show_Corporation_Affairs", comment: "")
                         )
-                        .font(.system(size: 16))
+                        .font(.callout)
                         .foregroundColor(.primary)
                         Text(
                             NSLocalizedString(
                                 "Main_Setting_Show_Corporation_Affairs_detail", comment: ""
                             )
                         )
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(.gray)
                     }
                 }
@@ -492,7 +547,7 @@ struct SettingView: View {
                                 "Main_Database_Show_Important_Only", comment: "只显示重要属性"
                             )
                         )
-                        .font(.system(size: 16))
+                        .font(.callout)
                         .foregroundColor(.primary)
                         Text(
                             NSLocalizedString(
@@ -500,7 +555,7 @@ struct SettingView: View {
                                 comment: "只显示有display_name的属性"
                             )
                         )
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(.gray)
                     }
                 }
@@ -538,10 +593,10 @@ struct SettingView: View {
                     Toggle(isOn: $useGitHubSDE) {
                         VStack(alignment: .leading) {
                             Text(NSLocalizedString("Main_Setting_Use_GitHub_SDE", comment: "使用 GitHub 更新 SDE"))
-                                .font(.system(size: 16))
+                                .font(.callout)
                                 .foregroundColor(.primary)
                             Text(NSLocalizedString("Main_Setting_Use_GitHub_SDE_Detail", comment: "检查与下载改用 GitHub Release（仅调试）"))
-                                .font(.system(size: 12))
+                                .font(.caption)
                                 .foregroundColor(.gray)
                         }
                     }
@@ -583,6 +638,13 @@ struct SettingView: View {
 
     private func createDiagnosticsGroup() -> SettingGroup {
         var items = [
+            SettingItem(
+                title: String(localized: "Widget_Settings_Title", table: "Widgets", bundle: WidgetLocalization.bundle),
+                detail: String(localized: "Widget_Settings_Detail", table: "Widgets", bundle: WidgetLocalization.bundle),
+                icon: "square.grid.2x2",
+                iconColor: .blue,
+                action: { showingWidgetSettings = true }
+            ),
             SettingItem(
                 title: NSLocalizedString("Main_Setting_ESI_Status", comment: ""),
                 detail: NSLocalizedString("Main_Setting_ESI_Status_Detail", comment: ""),
@@ -631,7 +693,7 @@ struct SettingView: View {
         var body: some View {
             Toggle(isOn: $isEnabled) {
                 Text(NSLocalizedString("Fitting_Default_Collapse_Modules", comment: "默认折叠相同装备"))
-                    .font(.system(size: 16))
+                    .font(.callout)
                     .foregroundColor(.primary)
             }
         }
@@ -682,10 +744,10 @@ struct SettingView: View {
                 Toggle(isOn: $enableLogging) {
                     VStack(alignment: .leading) {
                         Text(NSLocalizedString("Main_Setting_Enable_Logging", comment: ""))
-                            .font(.system(size: 16))
+                            .font(.callout)
                             .foregroundColor(.primary)
                         Text(NSLocalizedString("Main_Setting_Enable_Logging_Detail", comment: ""))
-                            .font(.system(size: 12))
+                            .font(.caption)
                             .foregroundColor(.gray)
                     }
                 }
@@ -831,7 +893,7 @@ struct SettingView: View {
                     HStack {
                         VStack(alignment: .leading) {
                             Text(item.title)
-                                .font(.system(size: 16))
+                                .font(.callout)
                                 .foregroundColor(.primary)
 
                             if item.title == NSLocalizedString("Main_Setting_Clean_Cache", comment: "") && isCalculatingCache {
@@ -839,12 +901,12 @@ struct SettingView: View {
                                     ProgressView()
                                         .scaleEffect(0.8)
                                     Text(item.detail ?? "")
-                                        .font(.system(size: 12))
+                                        .font(.caption)
                                         .foregroundColor(.gray)
                                 }
                             } else if let detail = item.detail {
                                 Text(detail)
-                                    .font(.system(size: 12))
+                                    .font(.caption)
                                     .foregroundColor(.gray)
                             }
                         }
@@ -855,7 +917,7 @@ struct SettingView: View {
                                     .frame(width: 36)
                             } else {
                                 Image(systemName: icon)
-                                    .font(.system(size: 20))
+                                    .font(.title3)
                                     .frame(width: 36)
                                     .foregroundColor(item.iconColor)
                             }
@@ -897,11 +959,11 @@ struct SettingView: View {
             // 类型擦除避免共享页面容器的递归泛型展开。
             AnyView(SettingView(databaseManager: databaseManager, isLaboratory: true))
         }
-        .navigationDestination(isPresented: $showingTimeZoneView) {
-            TimeZoneSettingsView()
+        .navigationDestination(isPresented: $showingWidgetSettings) {
+            WidgetSettingsView()
         }
-        .navigationDestination(isPresented: $showingLanguageView) {
-            SelectLanguageView(databaseManager: databaseManager)
+        .navigationDestination(isPresented: $showingLocalizationSettings) {
+            LocalizationSettingsView(databaseManager: databaseManager)
         }
         .navigationDestination(isPresented: $showingESIStatusView) {
             ESIStatusView()
@@ -924,7 +986,7 @@ struct SettingView: View {
         .navigationDestination(isPresented: $showingNotificationsManagerView) {
             NotificationsManagerView()
         }
-        .sheet(isPresented: $showingTokenScopesView) {
+        .appSheet(isPresented: $showingTokenScopesView) {
             TokenScopesListView()
         }
         .navigationDestination(isPresented: $showingTokenViewerView) {
@@ -986,9 +1048,6 @@ struct SettingView: View {
                 updateAllData()
             } // 从后台返回时更新
         }
-        .onChange(of: selectedTimeZone) { _, _ in
-            updateSettingGroups()
-        }
         .onChange(of: selectedTheme) { _, _ in
             updateSettingGroups() // 主题改变时更新
         }
@@ -998,7 +1057,7 @@ struct SettingView: View {
         .navigationTitle(isLaboratory
             ? NSLocalizedString("Main_Setting_Laboratory_Settings", comment: "实验室设置")
             : NSLocalizedString("Main_Setting_Title", comment: ""))
-        .fullScreenCover(isPresented: $showingLoadingView) {
+        .appFullScreenCover(isPresented: $showingLoadingView) {
             FullScreenCover(progress: unzipProgress)
         }
     }
@@ -1165,9 +1224,9 @@ struct DownloadProgressView: View {
                         Text(hasError
                             ? NSLocalizedString("SDE_Exit", comment: "")
                             : NSLocalizedString("SDE_Done", comment: ""))
-                            .font(.system(size: 16, weight: .medium))
+                            .font(.callout.weight(.medium))
                             .frame(maxWidth: .infinity)
-                            .frame(height: 44)
+                            .frame(minHeight: 44)
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(hasError ? .red : .green)
@@ -1353,7 +1412,7 @@ struct TokenScopesListView: View {
 
                                     // 人物名称
                                     Text(characterAuth.character.CharacterName)
-                                        .font(.system(size: 16))
+                                        .font(.callout)
                                         .foregroundColor(.primary)
 
                                     Spacer()
@@ -1601,7 +1660,7 @@ struct TokenViewerView: View {
                 Logger.error("加载人物头像失败 (ID: \(characterId)): \(error)")
             }
             // 读取 refresh token（Keychain）
-            let refreshToken = try? SecureStorage.shared.loadToken(for: characterId)
+            let refreshToken = try? WidgetCredentialStore.read(characterId)?.refreshToken
             // 读取 access token（内存缓存，不触发刷新）
             let accessToken = await AuthTokenManager.shared.getCachedAccessToken(for: characterId)
             await MainActor.run {
@@ -1665,7 +1724,7 @@ private struct TokenViewerRow: View {
                 // 第一行：人物名 + 过期标记
                 HStack(spacing: 6) {
                     Text(characterAuth.character.CharacterName)
-                        .font(.system(size: 16, weight: .medium))
+                        .font(.callout.weight(.medium))
                         .foregroundColor(.primary)
                     if characterAuth.character.refreshTokenExpired {
                         Text(NSLocalizedString("Token_Viewer_Expired_Tag", comment: "已过期"))
@@ -1712,10 +1771,10 @@ private struct TokenViewerRow: View {
     private func tokenRow(label: String, token: String?) -> some View {
         HStack(spacing: 6) {
             Text(label)
-                .font(.system(size: 12, design: .monospaced))
+                .font(.system(.caption, design: .monospaced))
                 .foregroundColor(.secondary)
             Text(maskToken(token))
-                .font(.system(size: 12, design: .monospaced))
+                .font(.system(.caption, design: .monospaced))
                 .foregroundColor(.secondary)
                 .textSelection(.enabled)
         }
@@ -1732,55 +1791,5 @@ private struct TokenViewerRow: View {
         let prefix = token.prefix(8)
         let suffix = token.suffix(8)
         return "\(prefix)********\(suffix)"
-    }
-}
-
-private struct TimeZoneSettingsView: View {
-    @AppStorage("selectedTimeZone") private var selectedTimeZone = "local"
-    @Environment(\.locale) private var locale
-
-    static var currentTimeZoneDescription: String {
-        let zone = TimeZone.autoupdatingCurrent
-        let name = zone.localizedName(for: zone.isDaylightSavingTime(for: Date()) ? .daylightSaving : .standard, locale: FormatUtil.appLocale) ?? zone.identifier
-        let seconds = zone.secondsFromGMT(for: Date())
-        let offset = String(format: "UTC%@%02d:%02d", seconds >= 0 ? "+" : "−", abs(seconds) / 3600, abs(seconds) % 3600 / 60)
-        return "\(name) · \(offset)"
-    }
-
-    var body: some View {
-        List {
-            Section {
-                option("local", title: NSLocalizedString("Main_Setting_TimeZone_Current", comment: ""), detail: Self.currentTimeZoneDescription)
-                option("utc", title: NSLocalizedString("Main_Setting_TimeZone_EVE", comment: ""), detail: nil)
-            } footer: {
-                Text(NSLocalizedString("Main_Setting_TimeZone_Footer", comment: ""))
-            }
-        }
-        .listStyle(.insetGrouped)
-        .navigationTitle(NSLocalizedString("Main_Setting_TimeZone", comment: ""))
-        .navigationBarTitleDisplayMode(.inline)
-    }
-
-    private func option(_ value: String, title: String, detail: String?) -> some View {
-        Button {
-            selectedTimeZone = value
-        } label: {
-            HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(title).foregroundStyle(.primary)
-                    if let detail {
-                        Text(detail).font(.caption).foregroundStyle(.secondary)
-                    }
-                }
-                Spacer()
-                if selectedTimeZone == value {
-                    Image(systemName: "checkmark").foregroundStyle(.blue).fontWeight(.semibold)
-                }
-            }
-            .padding(.vertical, 4)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selectedTimeZone == value ? .isSelected : [])
     }
 }

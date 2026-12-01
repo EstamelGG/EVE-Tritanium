@@ -257,7 +257,7 @@ struct ShipFittingDronesView: View {
                 .disabled(viewModel.droneAttributes.capacity.total <= 0)
             }
         }
-        .sheet(isPresented: $showingDroneSelector) {
+        .appSheet(isPresented: $showingDroneSelector) {
             DroneSelectorView(
                 databaseManager: viewModel.databaseManager,
                 onSelect: { droneItem in
@@ -265,7 +265,7 @@ struct ShipFittingDronesView: View {
                 }
             )
         }
-        .sheet(isPresented: $showingDroneSettings) {
+        .appSheet(isPresented: $showingDroneSettings) {
             if let droneTypeId = selectedDrone.droneTypeId,
                let droneIndex = viewModel.simulationInput.drones.firstIndex(where: {
                    $0.typeId == droneTypeId

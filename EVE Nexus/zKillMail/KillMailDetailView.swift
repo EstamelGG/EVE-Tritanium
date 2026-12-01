@@ -229,7 +229,7 @@ struct BRKillMailDetailView: View {
         } message: {
             Text(NSLocalizedString("KillMail_ZKB_Link_Copy_Alert_Message", comment: ""))
         }
-        .sheet(item: $victimShipDetailSheetItem) { item in
+        .appSheet(item: $victimShipDetailSheetItem) { item in
             NavigationStack {
                 ItemInfoMap.getItemInfoView(
                     itemID: item.typeId,
@@ -244,7 +244,7 @@ struct BRKillMailDetailView: View {
                 }
             }
         }
-        .sheet(item: $fittingToShow) { item in
+        .appSheet(item: $fittingToShow) { item in
             NavigationStack {
                 ShipFittingView(
                     temporaryFitting: item.fitting,

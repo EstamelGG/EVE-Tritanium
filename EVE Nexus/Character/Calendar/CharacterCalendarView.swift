@@ -61,7 +61,7 @@ struct CharacterCalendarView: View {
             } message: {
                 Text(viewModel.errorMessage)
             }
-            .sheet(isPresented: $showScheduledNotifications) {
+            .appSheet(isPresented: $showScheduledNotifications) {
                 ScheduledNotificationsView()
             }
         }
@@ -470,7 +470,7 @@ struct CalendarEventRow: View {
         .onTapGesture {
             showEventDetail = true
         }
-        .sheet(isPresented: $showEventDetail) {
+        .appSheet(isPresented: $showEventDetail) {
             CalendarEventDetailView(
                 characterId: characterId, eventId: event.event_id, databaseManager: databaseManager
             )

@@ -286,7 +286,7 @@ struct MarketStructureSettingsView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingAddStructureSheet) {
+        .appSheet(isPresented: $showingAddStructureSheet) {
             AddMarketStructureSheet()
         }
         .task {
@@ -447,7 +447,7 @@ struct StructureRowView: View {
         } message: {
             Text(NSLocalizedString("Structure_Orders_Reload_Message", comment: ""))
         }
-        .sheet(isPresented: $showingCharacterChangeSheet) {
+        .appSheet(isPresented: $showingCharacterChangeSheet) {
             CharacterSelectorSheet(selectedCharacter: $pendingCharacter)
         }
         .onChange(of: pendingCharacter) { _, newValue in

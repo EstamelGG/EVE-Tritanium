@@ -95,13 +95,29 @@ extension SDEMemoryStore {
 
     static func loadFactions(_ db: DatabaseManager) {
         var cache: [Int: FactionInfo] = [:]
+        // 旧版 SDE 缺少关联字段时，仍加载派系名称和图标。
+        var corporationColumn = "NULL AS corporation_id"
+        var solarSystemColumn = "NULL AS solar_system_id"
+        if case let .success(columns) = db.executeQuery(
+            "PRAGMA table_info(factions)", useCache: false
+        ) {
+            let columnNames = Set(columns.compactMap { $0["name"] as? String })
+            if columnNames.contains("corporation_id") {
+                corporationColumn = "corporation_id"
+            }
+            if columnNames.contains("solar_system_id") {
+                solarSystemColumn = "solar_system_id"
+            }
+        }
         if case let .success(rows) = db.executeQuery(
-            "SELECT id, iconName, \(nameColumns) FROM factions", useCache: false
+            "SELECT id, iconName, \(corporationColumn), \(solarSystemColumn), \(nameColumns) FROM factions", useCache: false
         ) {
             for row in rows {
                 guard let id = row["id"] as? Int else { continue }
                 cache[id] = FactionInfo(
                     id: id,
+                    corporationID: row["corporation_id"] as? Int,
+                    solarSystemID: row["solar_system_id"] as? Int,
                     names: LocalizedText.from(row: row),
                     iconName: (row["iconName"] as? String) ?? ""
                 )

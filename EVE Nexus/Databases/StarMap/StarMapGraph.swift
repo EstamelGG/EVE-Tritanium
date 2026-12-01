@@ -19,6 +19,7 @@ struct MapNode {
     var position: CGPoint
     var title: String
     var subtitle: String?
+    var subtitleColor: UIColor? = nil
     var accent: UIColor
     var fill: UIColor
     var dimmed: Bool = false
@@ -532,8 +533,8 @@ enum MapGraphRenderer {
             let subFont = UIFont.systemFont(ofSize: node.isExternal ? 7 : 8, weight: .semibold)
             let subAttrs: [NSAttributedString.Key: Any] = [
                 .font: subFont,
-                .foregroundColor: node.isExternal
-                    ? UIColor.white.withAlphaComponent(0.55) : node.accent,
+                .foregroundColor: node.subtitleColor ?? (node.isExternal
+                    ? UIColor.white.withAlphaComponent(0.55) : node.accent),
             ]
             let sub = subtitle as NSString
             let subSize = sub.size(withAttributes: subAttrs)

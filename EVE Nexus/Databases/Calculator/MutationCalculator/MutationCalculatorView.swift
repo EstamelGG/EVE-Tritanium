@@ -131,7 +131,7 @@ struct MutationCalculatorView: View {
         .listStyle(.insetGrouped)
         .navigationTitle(NSLocalizedString("Calculator_Mutation", comment: ""))
         .onAppear(perform: loadPreselectedItemIfNeeded)
-        .sheet(isPresented: $isShowingItemSelector) {
+        .appSheet(isPresented: $isShowingItemSelector) {
             MutatableItemSelectorView(databaseManager: databaseManager) { item in
                 if selectedItem?.id != item.id {
                     selectedItem = item
@@ -142,7 +142,7 @@ struct MutationCalculatorView: View {
             }
             .presentationDragIndicator(.visible)
         }
-        .sheet(isPresented: $isShowingMutaplasmidSelector) {
+        .appSheet(isPresented: $isShowingMutaplasmidSelector) {
             if let selectedItem {
                 NavigationStack {
                     MutaplasmidSelectionView(

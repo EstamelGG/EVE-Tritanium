@@ -204,7 +204,7 @@ struct ShipFittingFightersView: View {
             .environment(\.defaultMinListRowHeight, 0)
         }
         // 轻型舰载机选择器
-        .sheet(isPresented: $showingLightFighterSelector) {
+        .appSheet(isPresented: $showingLightFighterSelector) {
             FighterSelectorView(
                 databaseManager: viewModel.databaseManager,
                 fighterType: .light,
@@ -216,7 +216,7 @@ struct ShipFittingFightersView: View {
             )
         }
         // 重型舰载机选择器
-        .sheet(isPresented: $showingHeavyFighterSelector) {
+        .appSheet(isPresented: $showingHeavyFighterSelector) {
             FighterSelectorView(
                 databaseManager: viewModel.databaseManager,
                 fighterType: .heavy,
@@ -228,7 +228,7 @@ struct ShipFittingFightersView: View {
             )
         }
         // 辅助舰载机选择器
-        .sheet(isPresented: $showingSupportFighterSelector) {
+        .appSheet(isPresented: $showingSupportFighterSelector) {
             FighterSelectorView(
                 databaseManager: viewModel.databaseManager,
                 fighterType: .support,
@@ -240,7 +240,7 @@ struct ShipFittingFightersView: View {
             )
         }
         // 舰载机设置弹窗
-        .sheet(isPresented: $showingFighterSettings) {
+        .appSheet(isPresented: $showingFighterSettings) {
             if selectedFighter.fighterSquad != nil {
                 FighterSettingsView(
                     selectedFighter: selectedFighter,

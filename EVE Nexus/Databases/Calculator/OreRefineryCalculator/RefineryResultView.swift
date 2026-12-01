@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct RefineryResultView: View {
+    @AppStorage(CurrencyUnitStyle.key, store: WidgetMarketWatchlist.defaults)
+    private var currencyUnitStyle = CurrencyUnitStyle.defaultStyle
     @ObservedObject var databaseManager: DatabaseManager
     let taxRate: Double
 
@@ -167,8 +169,11 @@ struct RefineryResultView: View {
                             .scaleEffect(0.7)
                     } else {
                         let totalVolume = calculateTotalOutputVolume()
-                        Text("\(FormatUtil.formatForUI(totalVolume, maxFractionDigits: 2)) m³")
-                            .foregroundColor(.secondary)
+                        Text(verbatim: String(
+                            format: NSLocalizedString("Main_Market_Watch_List_Volume_Value", comment: ""),
+                            currencyUnitStyle.format(totalVolume, locale: FormatUtil.appLocale)
+                        ))
+                        .foregroundColor(.secondary)
                     }
                 }
             } header: {
@@ -270,7 +275,7 @@ struct RefineryResultView: View {
         .refreshable {
             loadPricesAndVolumes()
         }
-        .sheet(isPresented: $showRegionPicker) {
+        .appSheet(isPresented: $showRegionPicker) {
             MarketRegionPickerView(
                 selectedLocation: $selectedLocation,
                 saveSelection: .constant(false),
@@ -331,7 +336,7 @@ struct RefineryResultView: View {
                         let marketPrice = priceData.averagePrice
                         if marketPrice > 0 {
                             Text(
-                                "\(NSLocalizedString("Ore_Refinery_Result_Avg_Price", comment: "")): \(FormatUtil.format(marketPrice)) ISK"
+                                "\(NSLocalizedString("Ore_Refinery_Result_Avg_Price", comment: "")): \(FormatUtil.formatISKAmount(marketPrice)) ISK"
                             )
                             .font(.caption)
                             .foregroundColor(.secondary)
@@ -389,7 +394,7 @@ struct RefineryResultView: View {
                         let marketPrice = priceData.averagePrice
                         if marketPrice > 0 {
                             Text(
-                                "\(NSLocalizedString("Ore_Refinery_Result_Avg_Price", comment: "")): \(FormatUtil.format(marketPrice)) ISK"
+                                "\(NSLocalizedString("Ore_Refinery_Result_Avg_Price", comment: "")): \(FormatUtil.formatISKAmount(marketPrice)) ISK"
                             )
                             .font(.caption)
                             .foregroundColor(.secondary)

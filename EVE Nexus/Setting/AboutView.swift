@@ -122,7 +122,7 @@ struct AboutView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .sheet(isPresented: $showingSDEInfo, onDismiss: {
+        .appSheet(isPresented: $showingSDEInfo, onDismiss: {
             databaseVersionInfo = AppConfiguration.Database.detailedVersionInfo
             reloadSDESource()
         }) {
@@ -159,7 +159,7 @@ struct DatabaseVersionRow: View {
         private var sdeSourceTag: some View {
             if sdeSource == CloudKitMetadata.sourceGitHub {
                 Text(NSLocalizedString("SDE_Source_GitHub", comment: "GitHub"))
-                    .font(.system(size: 11))
+                    .font(.caption2)
                     .foregroundColor(.white)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
@@ -167,7 +167,7 @@ struct DatabaseVersionRow: View {
                     .cornerRadius(4)
             } else if sdeSource == CloudKitMetadata.sourceBundle {
                 Text(NSLocalizedString("Main_About_Database_BuiltIn", comment: ""))
-                    .font(.system(size: 11))
+                    .font(.caption2)
                     .foregroundColor(.white)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
@@ -175,7 +175,7 @@ struct DatabaseVersionRow: View {
                     .cornerRadius(4)
             } else {
                 Text(NSLocalizedString("SDE_Source_CloudKit", comment: "CloudKit"))
-                    .font(.system(size: 11))
+                    .font(.caption2)
                     .foregroundColor(.white)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
@@ -194,12 +194,12 @@ struct DatabaseVersionRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 4) {
                     Text(NSLocalizedString("Main_About_Database_Version", comment: ""))
-                        .font(.system(size: 15))
+                        .font(.subheadline)
                         .foregroundColor(.primary)
 
                     if isUsingBuiltInDatabase {
                         Text(NSLocalizedString("Main_About_Database_BuiltIn", comment: ""))
-                            .font(.system(size: 11))
+                            .font(.caption2)
                             .foregroundColor(.white)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
@@ -214,7 +214,7 @@ struct DatabaseVersionRow: View {
 
                     if hasUpdate {
                         Text(NSLocalizedString("Main_About_Database_Update_Available", comment: ""))
-                            .font(.system(size: 13))
+                            .font(.footnote)
                             .foregroundColor(.orange)
                             .transition(.scale.combined(with: .opacity))
                     }
@@ -223,17 +223,17 @@ struct DatabaseVersionRow: View {
 
                 if let info = versionInfo {
                     Text("\(NSLocalizedString("Main_About_Build_Number", comment: "")): \(info.fullVersion)")
-                        .font(.system(size: 13))
+                        .font(.footnote)
                         .foregroundColor(.gray)
 
                     if info.isPatchVersion, let patchNumber = info.patchNumber {
                         Text("\(NSLocalizedString("Main_About_Patch_Number", comment: "")): \(patchNumber)")
-                            .font(.system(size: 12))
+                            .font(.caption)
                             .foregroundColor(.secondary)
                     }
                 } else {
                     Text(NSLocalizedString("Unknown", comment: ""))
-                        .font(.system(size: 13))
+                        .font(.footnote)
                         .foregroundColor(.gray)
                 }
             }
@@ -280,9 +280,9 @@ struct AboutItemRow: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.title)
-                    .font(.system(size: 15))
+                    .font(.subheadline)
                 Text(item.value)
-                    .font(.system(size: 13))
+                    .font(.footnote)
                     .foregroundColor(.gray)
                     .contextMenu {
                         Button {

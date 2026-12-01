@@ -234,7 +234,7 @@ struct PIAllInOneSystemFinderMainView: View {
         .navigationTitle(
             NSLocalizedString("AllInOne_SystemFinder_Title", comment: "查找 All-in-One 星系")
         )
-        .sheet(isPresented: $showProductSelector) {
+        .appSheet(isPresented: $showProductSelector) {
             NavigationView {
                 AllInOneProductSelectorView(
                     databaseManager: databaseManager,
@@ -243,7 +243,7 @@ struct PIAllInOneSystemFinderMainView: View {
                 )
             }
         }
-        .sheet(isPresented: $showRegionSelector) {
+        .appSheet(isPresented: $showRegionSelector) {
             NavigationView {
                 RegionSearchView(
                     databaseManager: databaseManager,
@@ -252,7 +252,7 @@ struct PIAllInOneSystemFinderMainView: View {
                 )
             }
         }
-        .sheet(isPresented: $showSovereigntySelector) {
+        .appSheet(isPresented: $showSovereigntySelector) {
             NavigationView {
                 SovereigntySelectorView(
                     databaseManager: databaseManager,

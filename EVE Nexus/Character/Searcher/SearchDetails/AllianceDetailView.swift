@@ -140,7 +140,7 @@ struct AllianceDetailView: View {
                                             .clipShape(RoundedRectangle(cornerRadius: 4))
                                     }
                                     Text("\(executorInfo.name)")
-                                        .font(.system(size: 14))
+                                        .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                         .lineLimit(1)
                                 }
                             }
@@ -157,7 +157,7 @@ struct AllianceDetailView: View {
                                     Text(
                                         "\(NSLocalizedString("Creator Corp", comment: "")): \(creatorCorpInfo.name)"
                                     )
-                                    .font(.system(size: 14))
+                                    .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                     .lineLimit(1)
                                 }
                             }
@@ -174,7 +174,7 @@ struct AllianceDetailView: View {
                                     Text(
                                         "\(NSLocalizedString("Creator", comment: "")): \(creatorInfo.name)"
                                     )
-                                    .font(.system(size: 14))
+                                    .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                     .lineLimit(1)
                                 }
                             }

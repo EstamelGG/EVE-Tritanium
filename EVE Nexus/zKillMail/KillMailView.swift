@@ -780,7 +780,7 @@ struct BRKillMailView: View {
                                     }
                                 }) {
                                     Text(NSLocalizedString("KillMail_Load_More", comment: ""))
-                                        .font(.system(size: 14))
+                                        .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                         .foregroundColor(.blue)
                                 }
                             }
@@ -842,7 +842,7 @@ struct BRKillMailCell: View {
 
     @ViewBuilder
     private var totalValueView: some View {
-        let mono = Font.system(size: 12, weight: .medium, design: .monospaced)
+        let mono = Font.system(.caption, design: .monospaced).weight(.medium)
         ZStack(alignment: .trailing) {
             if entity.zkb.totalValue != nil {
                 Text(FormatUtil.formatISK(entity.totalValue))
@@ -901,12 +901,12 @@ struct BRKillMailCell: View {
         let sec = sys?.security ?? 0
         let securityText = Text(formatSystemSecurity(sec))
             .foregroundColor(getSecurityColor(sec))
-            .font(.system(size: 12, weight: .medium))
+            .font(.caption.weight(.medium))
         let systemName = Text(" \(sys?.systemName ?? NSLocalizedString("Unknown", comment: ""))")
-            .font(.system(size: 12, weight: .semibold))
+            .font(.caption.weight(.semibold))
             .foregroundColor(.secondary)
         let regionText = Text(" / \(sys?.regionName ?? NSLocalizedString("Unknown", comment: ""))")
-            .font(.system(size: 12))
+            .font(.caption)
             .foregroundColor(.secondary)
         return securityText + systemName + regionText
     }
@@ -927,11 +927,11 @@ struct BRKillMailCell: View {
                     VStack(alignment: .leading, spacing: 2) {
                         // 飞船名称
                         Text(shipInfo.name)
-                            .font(.system(size: 16, weight: .medium))
+                            .font(.callout.weight(.medium))
 
                         // 显示名称（角色/联盟/军团）
                         Text(entity.displayName)
-                            .font(.system(size: 14))
+                            .scaledSystemFont(size: 14, relativeTo: .subheadline)
                             .foregroundColor(.secondary)
 
                         // 位置信息
@@ -953,7 +953,7 @@ struct BRKillMailCell: View {
                 // 第二行：时间和价值
                 HStack {
                     Text(formatKillMailTime(entity.timestamp))
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(.secondary)
 
                     Spacer()

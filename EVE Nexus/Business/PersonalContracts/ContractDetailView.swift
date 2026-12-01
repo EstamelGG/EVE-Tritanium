@@ -854,7 +854,7 @@ struct ContractDetailView: View {
                 Text(errorMessage)
             }
         }
-        .sheet(item: $detailSheetItem) { item in
+        .appSheet(item: $detailSheetItem) { item in
             if let character = currentCharacter {
                 NavigationStack {
                     Group {

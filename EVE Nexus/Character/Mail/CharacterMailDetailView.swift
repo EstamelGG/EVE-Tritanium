@@ -241,7 +241,7 @@ struct CharacterMailDetailView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             bottomActionBar
         }
-        .sheet(isPresented: $showingComposeView) {
+        .appSheet(isPresented: $showingComposeView) {
             if let detail = viewModel.mailDetail, let type = composeType {
                 NavigationStack {
                     CharacterComposeMailView(
@@ -255,7 +255,7 @@ struct CharacterMailDetailView: View {
                 .interactiveDismissDisabled()
             }
         }
-        .sheet(isPresented: $showingSenderDetail) {
+        .appSheet(isPresented: $showingSenderDetail) {
             if let detail = viewModel.mailDetail {
                 NavigationStack {
                     navigationDestination(

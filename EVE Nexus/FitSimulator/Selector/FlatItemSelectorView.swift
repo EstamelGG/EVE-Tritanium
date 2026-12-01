@@ -230,7 +230,7 @@ struct ItemRowWithInfo: View {
                     .foregroundColor(.blue)
             }
             .buttonStyle(BorderlessButtonStyle())
-            .sheet(isPresented: $showingItemInfo) {
+            .appSheet(isPresented: $showingItemInfo) {
                 NavigationStack {
                     ShowItemInfo(databaseManager: databaseManager, itemID: item.id)
                 }

@@ -62,7 +62,7 @@ struct StructureMarketView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingAddStructureSheet) {
+        .appSheet(isPresented: $showingAddStructureSheet) {
             AddMarketStructureSheet()
         }
         .onDisappear {

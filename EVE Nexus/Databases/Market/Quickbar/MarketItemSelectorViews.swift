@@ -28,6 +28,7 @@ struct MarketItemSelectorView: View {
                 showSelected: showSelected
             )
         }
+        .modifier(AppFontSizeModifier())
     }
 }
 
@@ -516,6 +517,7 @@ struct MarketItemSelectorIntegratedView: View {
                 }
             }
         }
+        .modifier(AppFontSizeModifier())
     }
 
     /// 根据筛选条件获取根目录

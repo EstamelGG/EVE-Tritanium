@@ -20,7 +20,7 @@ struct RichTextView: View {
         result.richText
             .environment(\.openURL, openURLAction)
             .contextMenu { copyContextMenu(result.plainText) }
-            .sheet(item: itemSheetBinding) { item in itemSheetContent(item) }
+            .appSheet(item: itemSheetBinding) { item in itemSheetContent(item) }
             .alert(NSLocalizedString("Misc_OpenLink", comment: ""), isPresented: $showingURLAlert) {
                 Button(NSLocalizedString("Common_Cancel", comment: ""), role: .cancel) {}
                 Button(NSLocalizedString("Misc_Yes", comment: "")) {
@@ -33,8 +33,8 @@ struct RichTextView: View {
                     Text(url.absoluteString)
                 }
             }
-            .sheet(item: fittingSheetBinding) { item in fittingSheetContent(item) }
-            .sheet(item: killReportSheetBinding) { item in killReportSheetContent(item) }
+            .appSheet(item: fittingSheetBinding) { item in fittingSheetContent(item) }
+            .appSheet(item: killReportSheetBinding) { item in killReportSheetContent(item) }
     }
 
     private var openURLAction: OpenURLAction {

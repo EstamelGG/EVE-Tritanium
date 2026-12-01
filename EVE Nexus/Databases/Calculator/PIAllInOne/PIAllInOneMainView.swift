@@ -141,7 +141,7 @@ struct PIAllInOneMainView: View {
             }
         }
         .navigationTitle(NSLocalizedString("Planet_All-in-One_Calc", comment: ""))
-        .sheet(isPresented: $showSystemSelector) {
+        .appSheet(isPresented: $showSystemSelector) {
             SystemPickerSheet(
                 title: NSLocalizedString("System_Search_Title", comment: "选择星系"),
                 currentSelection: selectedSystemID,
@@ -302,7 +302,7 @@ struct AllInOneSinglePlanetProductRowView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(PlainButtonStyle())
-        .sheet(isPresented: $showItemDetail) {
+        .appSheet(isPresented: $showItemDetail) {
             NavigationView {
                 ShowPlanetaryInfo(
                     itemID: product.productId,

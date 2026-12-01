@@ -199,6 +199,7 @@ struct MarketItemTreeSelectorView: View {
         .onDisappear {
             handleViewDisappear()
         }
+        .modifier(AppFontSizeModifier())
     }
 
     // MARK: - 子视图

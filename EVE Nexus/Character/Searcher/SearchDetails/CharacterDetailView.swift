@@ -93,18 +93,18 @@ struct CharacterDetailView: View {
 
                             // 人物名称
                             Text(characterInfo.name)
-                                .font(.system(size: 20, weight: .semibold))
+                                .font(.title3.weight(.semibold))
                                 .lineLimit(1)
 
                             // 人物头衔
                             if let title = characterInfo.title, !title.isEmpty {
                                 Text(title.removeHTMLTags())
-                                    .font(.system(size: 14))
+                                    .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                     .foregroundColor(.secondary)
                                     .padding(.top, 2)
                             } else {
                                 Text("[\(NSLocalizedString("Main_No_Title", comment: ""))]")
-                                    .font(.system(size: 14))
+                                    .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                     .foregroundColor(.secondary)
                                     .lineLimit(1)
                                     .padding(.top, 2)
@@ -123,7 +123,7 @@ struct CharacterDetailView: View {
                                             .clipShape(RoundedRectangle(cornerRadius: 4))
                                     }
                                     Text(corpInfo.name)
-                                        .font(.system(size: 14))
+                                        .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                         .lineLimit(1)
                                 }
                             }
@@ -136,7 +136,7 @@ struct CharacterDetailView: View {
                                         .frame(width: 20, height: 20)
                                         .clipShape(RoundedRectangle(cornerRadius: 4))
                                     Text(allianceInfo.name)
-                                        .font(.system(size: 14))
+                                        .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                         .lineLimit(1)
                                 } else {
                                     Image(systemName: "square.dashed")
@@ -144,7 +144,7 @@ struct CharacterDetailView: View {
                                         .frame(width: 20, height: 20)
                                         .foregroundColor(.gray)
                                     Text("\(NSLocalizedString("No Alliance", comment: ""))")
-                                        .font(.system(size: 14))
+                                        .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                         .foregroundColor(.secondary)
                                         .lineLimit(1)
                                 }

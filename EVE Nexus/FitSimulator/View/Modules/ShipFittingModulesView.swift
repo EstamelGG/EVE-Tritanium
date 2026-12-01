@@ -895,7 +895,7 @@ struct ShipFittingModulesView: View {
                 }
                 .listStyle(InsetGroupedListStyle())
                 // 高槽选择器
-                .sheet(item: $hiSlotSelectorState.slotFlag) { flag in
+                .appSheet(item: $hiSlotSelectorState.slotFlag) { flag in
                     HiSlotEquipmentSelectorView(
                         databaseManager: viewModel.databaseManager,
                         slotFlag: flag,
@@ -921,7 +921,7 @@ struct ShipFittingModulesView: View {
                     )
                 }
                 // 中槽选择器
-                .sheet(item: $medSlotSelectorState.slotFlag) { flag in
+                .appSheet(item: $medSlotSelectorState.slotFlag) { flag in
                     MedSlotEquipmentSelectorView(
                         databaseManager: viewModel.databaseManager,
                         slotFlag: flag,
@@ -947,7 +947,7 @@ struct ShipFittingModulesView: View {
                     )
                 }
                 // 低槽选择器
-                .sheet(item: $lowSlotSelectorState.slotFlag) { flag in
+                .appSheet(item: $lowSlotSelectorState.slotFlag) { flag in
                     LowSlotEquipmentSelectorView(
                         databaseManager: viewModel.databaseManager,
                         slotFlag: flag,
@@ -973,7 +973,7 @@ struct ShipFittingModulesView: View {
                     )
                 }
                 // 改装槽选择器
-                .sheet(item: $rigSlotSelectorState.slotFlag) { flag in
+                .appSheet(item: $rigSlotSelectorState.slotFlag) { flag in
                     RigSlotEquipmentSelectorView(
                         databaseManager: viewModel.databaseManager,
                         shipTypeID: outputShip.typeId,
@@ -1000,7 +1000,7 @@ struct ShipFittingModulesView: View {
                     )
                 }
                 // 子系统槽选择器
-                .sheet(item: $subSysSlotSelectorState.slotFlag) { flag in
+                .appSheet(item: $subSysSlotSelectorState.slotFlag) { flag in
                     SubSysSlotEquipmentSelectorView(
                         databaseManager: viewModel.databaseManager,
                         shipTypeID: outputShip.typeId,
@@ -1017,7 +1017,7 @@ struct ShipFittingModulesView: View {
                     )
                 }
                 // T3D模式选择器
-                .sheet(item: $t3dModeSelectorState.slotFlag) { flag in
+                .appSheet(item: $t3dModeSelectorState.slotFlag) { flag in
                     T3DModeSelectorView(
                         databaseManager: viewModel.databaseManager,
                         slotFlag: flag,
@@ -1034,7 +1034,7 @@ struct ShipFittingModulesView: View {
                     )
                 }
                 // 装备设置视图
-                .sheet(item: $moduleSettingsState.slotFlag) { flag in
+                .appSheet(item: $moduleSettingsState.slotFlag) { flag in
                     if let module = viewModel.simulationInput.modules.first(where: {
                         $0.flag == flag
                     }) {

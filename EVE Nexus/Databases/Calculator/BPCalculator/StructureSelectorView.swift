@@ -84,7 +84,7 @@ struct StructureSelectorView: View {
             loadDefaultStructures()
             loadCustomStructures()
         }
-        .sheet(isPresented: $showFacilitySelector) {
+        .appSheet(isPresented: $showFacilitySelector) {
             StructureFacilitySelectorView(
                 databaseManager: databaseManager,
                 onStructureCreated: { newStructure in
@@ -415,7 +415,7 @@ struct StructureInfoRow: View {
         .onTapGesture {
             onSelect()
         }
-        .sheet(isPresented: $showInfoSheet) {
+        .appSheet(isPresented: $showInfoSheet) {
             StructureInfoDetailView(structure: structure)
         }
     }

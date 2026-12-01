@@ -17,7 +17,7 @@ struct OptimalAttributesSectionHeader: View {
             .buttonStyle(.plain)
             .accessibilityLabel(NSLocalizedString("Main_Skills_Optimal_Attributes_Info_Title", comment: ""))
         }
-        .sheet(isPresented: $showInfo) {
+        .appSheet(isPresented: $showInfo) {
             OptimalAttributesInfoSheet()
         }
     }

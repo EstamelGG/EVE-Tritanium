@@ -179,7 +179,7 @@ struct JumpNavigationView: View {
         } message: {
             Text(NSLocalizedString("Jump_Navigation_Recalculate_Message", comment: ""))
         }
-        .sheet(isPresented: $showingPathResults) {
+        .appSheet(isPresented: $showingPathResults) {
             if !pathResults.isEmpty {
                 NavigationView {
                     JumpPathResultView(
@@ -203,10 +203,10 @@ struct JumpNavigationView: View {
                 didInitialCheck = true
             }
         }
-        .sheet(isPresented: $showingShipSelector) {
+        .appSheet(isPresented: $showingShipSelector) {
             JumpShipSelectorView(selectedShip: $selectedShip, ships: ships)
         }
-        .sheet(isPresented: $showingStartPointSelector) {
+        .appSheet(isPresented: $showingStartPointSelector) {
             SystemPickerSheet(
                 title: NSLocalizedString("Jump_Navigation_Select_Start", comment: ""),
                 currentSelection: startPointId,
@@ -221,7 +221,7 @@ struct JumpNavigationView: View {
                 }
             )
         }
-        .sheet(isPresented: $showingWaypointSelector) {
+        .appSheet(isPresented: $showingWaypointSelector) {
             SystemPickerSheet(
                 title: NSLocalizedString("Jump_Navigation_Add_Waypoint", comment: ""),
                 currentSelection: waypointIds.last,
@@ -240,7 +240,7 @@ struct JumpNavigationView: View {
                 }
             )
         }
-        .sheet(isPresented: $showingAvoidSystemSelector) {
+        .appSheet(isPresented: $showingAvoidSystemSelector) {
             SystemPickerSheet(
                 title: NSLocalizedString("Jump_Navigation_Add_Avoid", comment: ""),
                 currentSelection: nil,
@@ -329,7 +329,7 @@ struct JumpNavigationView: View {
                         HStack {
                             Text(NSLocalizedString("Jump_Navigation_Start_Point", comment: ""))
                                 .foregroundColor(.blue)
-                                .font(.system(size: 14, weight: .medium))
+                                .scaledSystemFont(size: 14, relativeTo: .subheadline, weight: .medium)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
                                 .background(Color.blue.opacity(0.1))
@@ -353,7 +353,7 @@ struct JumpNavigationView: View {
                                 )
                             )
                             .foregroundColor(.green)
-                            .font(.system(size: 14, weight: .medium))
+                            .scaledSystemFont(size: 14, relativeTo: .subheadline, weight: .medium)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
                             .background(Color.green.opacity(0.1))
@@ -400,7 +400,7 @@ struct JumpNavigationView: View {
                         HStack {
                             Text(NSLocalizedString("Jump_Navigation_Avoid", comment: ""))
                                 .foregroundColor(.red)
-                                .font(.system(size: 14, weight: .medium))
+                                .scaledSystemFont(size: 14, relativeTo: .subheadline, weight: .medium)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
                                 .background(Color.red.opacity(0.1))

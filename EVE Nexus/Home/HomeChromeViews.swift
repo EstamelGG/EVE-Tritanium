@@ -231,7 +231,7 @@ struct CloneCountdownView: View {
 
                 if remainingTime <= 0 {
                     Text("Main_Jump_Clones_Ready")
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(.gray)
                         .fixedSize(horizontal: false, vertical: true)
                         .lineLimit(1)
@@ -242,7 +242,7 @@ struct CloneCountdownView: View {
                             FormatUtil.formatCompactDuration(remainingTime, rounding: .ceil)
                         )
                     )
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundColor(.gray)
                     .fixedSize(horizontal: false, vertical: true)
                     .lineLimit(1)
@@ -250,7 +250,7 @@ struct CloneCountdownView: View {
             }
         } else {
             Text("Main_Jump_Clones_Ready")
-                .font(.system(size: 12))
+                .font(.caption)
                 .foregroundColor(.gray)
                 .fixedSize(horizontal: false, vertical: true)
                 .lineLimit(1)
@@ -273,7 +273,7 @@ struct SkillQueueCountdownView: View {
                 if remainingTime <= 0 {
                     // 队列已完成
                     Text(NSLocalizedString("Main_Skills_Queue_Complete", comment: "完成"))
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(.gray)
                         .fixedSize(horizontal: false, vertical: true)
                         .lineLimit(1)
@@ -284,7 +284,7 @@ struct SkillQueueCountdownView: View {
                             skillCount, FormatUtil.formatCompactDuration(remainingTime, rounding: .ceil)
                         )
                     )
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundColor(.gray)
                     .fixedSize(horizontal: false, vertical: true)
                     .lineLimit(1)
@@ -298,14 +298,14 @@ struct SkillQueueCountdownView: View {
                     skillCount
                 )
             )
-            .font(.system(size: 12))
+            .font(.caption)
             .foregroundColor(.gray)
             .fixedSize(horizontal: false, vertical: true)
             .lineLimit(1)
         } else {
             // 空队列
             Text(NSLocalizedString("Main_Skills_Queue_Empty", comment: "技能队列为空"))
-                .font(.system(size: 12))
+                .font(.caption)
                 .foregroundColor(.gray)
                 .fixedSize(horizontal: false, vertical: true)
                 .lineLimit(1)

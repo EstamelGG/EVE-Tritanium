@@ -110,6 +110,8 @@ struct AttributeCompareDetailView: View {
                             isOn: $showOnlyDifferences
                         )
                         .padding(.top, 4)
+
+                        AttributeCompareLayoutPicker()
                     }
                 } header: {
                     Text(NSLocalizedString("Main_Attribute_Compare_Item_List", comment: ""))
@@ -193,7 +195,7 @@ struct AttributeCompareDetailView: View {
                 }
             }
         }
-        .sheet(isPresented: $isShowingItemSelector, onDismiss: {
+        .appSheet(isPresented: $isShowingItemSelector, onDismiss: {
             // 列表编辑结束（点 X 或下拉关闭）：有改动才统一重算，无改动零开销
             if hasListChanges {
                 hasListChanges = false

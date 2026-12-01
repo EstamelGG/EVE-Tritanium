@@ -127,7 +127,7 @@ struct ShipResourcesStatsView: View {
                 Text(NSLocalizedString("Fitting_stat_shipresource", comment: ""))
                     .fontWeight(.semibold)
                     .foregroundColor(.primary)
-                    .font(.system(size: 18))
+                    .scaledSystemFont(size: 18, relativeTo: .headline)
                 Spacer()
             }
         }

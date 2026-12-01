@@ -183,7 +183,7 @@ struct CalendarEventDetailView: View {
                         )
                 )
             }
-            .sheet(isPresented: $showingNotificationTimePicker) {
+            .appSheet(isPresented: $showingNotificationTimePicker) {
                 NotificationTimePickerView(
                     eventTime: viewModel.eventDetail?.eventDate ?? Date(),
                     onTimeSelected: { notificationTime in

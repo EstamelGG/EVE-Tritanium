@@ -342,7 +342,7 @@ struct PIOutputCalculatorView: View {
             }
         }
         .navigationTitle(NSLocalizedString("Main_Planetary_Output", comment: ""))
-        .sheet(isPresented: $showSolarSystemPicker) {
+        .appSheet(isPresented: $showSolarSystemPicker) {
             SystemPickerSheet(
                 title: NSLocalizedString("PI_Output_Select_Solar_System", comment: ""),
                 currentSelection: selectedSolarSystemId,
@@ -359,7 +359,7 @@ struct PIOutputCalculatorView: View {
                 }
             )
         }
-        .sheet(isPresented: $showSovereigntySelector) {
+        .appSheet(isPresented: $showSovereigntySelector) {
             NavigationView {
                 SovereigntySelectorView(
                     databaseManager: DatabaseManager.shared,
