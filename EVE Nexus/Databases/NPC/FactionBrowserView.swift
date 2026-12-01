@@ -419,9 +419,10 @@ struct FactionBrowserView: View {
         if case let .success(rows) = databaseManager.executeQuery(query) {
             for row in rows {
                 // SDE 中仅4大帝国有 shortDescription，其余为 NULL，兜底空串避免整行被丢弃
-                guard let id = row["id"] as? Int,
-                      let iconName = row["iconName"] as? String
+                guard let id = row["id"] as? Int
                 else { continue }
+                let rawIcon = row["iconName"] as? String ?? ""
+                let iconName = rawIcon.isEmpty ? "faction_default" : rawIcon
                 let shortDescription = row["shortDescription"] as? String ?? ""
                 let description = row["description"] as? String ?? ""
                 factions.append(

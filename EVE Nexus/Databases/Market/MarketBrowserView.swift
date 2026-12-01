@@ -180,7 +180,7 @@ struct MarketBaseView<Content: View>: View {
                 }
             }
         }
-        .sheet(item: $quickCompareID) { id in
+        .appSheet(item: $quickCompareID) { id in
             AttributeQuickCompareSheet(databaseManager: databaseManager, marketGroupID: id.id)
         }
     }
@@ -431,7 +431,7 @@ private struct MarketSearchItemsView: View {
                 }
             }
         }
-        .sheet(item: $quickCompareID) { id in
+        .appSheet(item: $quickCompareID) { id in
             AttributeQuickCompareSheet(databaseManager: databaseManager, marketGroupID: id.id)
         }
     }
@@ -622,7 +622,7 @@ struct MarketItemListView: View {
             },
             eligibleMarketGroupIDs: AttributeCompareMarketPolicy.eligibleMarketGroupIDs
         )
-        .sheet(item: $leafQuickCompareID) { id in
+        .appSheet(item: $leafQuickCompareID) { id in
             AttributeQuickCompareSheet(databaseManager: databaseManager, marketGroupID: id.id)
         }
         .toolbar {

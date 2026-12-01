@@ -68,12 +68,12 @@ struct CorporationDetailView: View {
 
                             // 军团名称
                             Text(corporationInfo.name)
-                                .font(.system(size: 20, weight: .semibold))
+                                .font(.title3.weight(.semibold))
                                 .lineLimit(1)
 
                             // 军团代号
                             Text("[\(corporationInfo.ticker)]")
-                                .font(.system(size: 14))
+                                .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                 .foregroundColor(.secondary)
                                 .lineLimit(1)
                                 .padding(.top, 2)
@@ -91,9 +91,9 @@ struct CorporationDetailView: View {
                                             .clipShape(RoundedRectangle(cornerRadius: 4))
                                     }
                                     Text("\(NSLocalizedString("CEO", comment: "")): ")
-                                        .font(.system(size: 14))
+                                        .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                     Text(ceoInfo.name)
-                                        .font(.system(size: 14))
+                                        .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                         .lineLimit(1)
                                 }
                             }
@@ -106,7 +106,7 @@ struct CorporationDetailView: View {
                                         .frame(width: 20, height: 20)
                                         .clipShape(RoundedRectangle(cornerRadius: 4))
                                     Text(allianceInfo.name)
-                                        .font(.system(size: 14))
+                                        .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                         .lineLimit(1)
                                 } else {
                                     Image(systemName: "square.dashed")
@@ -114,7 +114,7 @@ struct CorporationDetailView: View {
                                         .frame(width: 20, height: 20)
                                         .foregroundColor(.gray)
                                     Text("\(NSLocalizedString("No Alliance", comment: ""))")
-                                        .font(.system(size: 14))
+                                        .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                         .foregroundColor(.secondary)
                                         .lineLimit(1)
                                 }
@@ -216,7 +216,7 @@ struct CorporationDetailView: View {
                     )
                     Section(header: Text("\(NSLocalizedString("Description", comment: ""))")) {
                         Text(description)
-                            .font(.system(size: 14))
+                            .scaledSystemFont(size: 14, relativeTo: .subheadline)
                             .contextMenu {
                                 Button {
                                     UIPasteboard.general.string = description
@@ -601,23 +601,23 @@ struct AllianceHistoryRowView: View {
                         ProgressView()
                             .scaleEffect(0.7)
                         Text(NSLocalizedString("Misc_Loading", comment: ""))
-                            .font(.system(size: 12))
+                            .font(.caption)
                             .foregroundColor(.secondary)
                             .lineLimit(1)
                     }
                 } else {
                     Text(allianceNamesCache[allianceId] ?? NSLocalizedString("Unknown", comment: ""))
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .lineLimit(1)
                 }
 
                 // 时间信息
                 HStack(spacing: 4) {
                     Text(FormatUtil.formatHistoryDateRange(start: startDate, end: endDate))
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(.secondary)
                     Text(FormatUtil.formatHistoryDuration(start: startDate, end: endDate))
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(.secondary)
                 }
             }

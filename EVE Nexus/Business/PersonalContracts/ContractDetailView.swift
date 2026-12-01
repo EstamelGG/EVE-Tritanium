@@ -79,29 +79,14 @@ final class ContractDetailViewModel: ObservableObject {
     /// 批量加载物品详细信息
     private func loadItemDetails(for items: [ContractItemInfo]) {
         let typeIds = Set(items.map { $0.type_id })
-        let query = """
-            SELECT type_id, name, desc_id, icon_filename
-            FROM types
-            WHERE type_id IN (\(typeIds.sorted().map { String($0) }.joined(separator: ",")))
-        """
-
-        let result = databaseManager.executeQuery(query)
-        if case let .success(rows) = result {
-            for row in rows {
-                if let typeId = (row["type_id"] as? Int64).map(Int.init)
-                    ?? (row["type_id"] as? Int),
-                    let name = row["name"] as? String,
-                    let iconFileName = row["icon_filename"] as? String
-                {
-                    let description = ItemTextStore.shared.text(for: row["desc_id"] as? String)
-                    itemDetailsCache[typeId] = (
-                        name: name,
-                        description: description,
-                        iconFileName: iconFileName.isEmpty
-                            ? IconManager.defaultItemIcon : iconFileName
-                    )
-                }
-            }
+        itemDetailsCache.removeAll(keepingCapacity: true)
+        for typeId in typeIds {
+            guard let info = SDEMemoryStore.type(for: typeId) else { continue }
+            itemDetailsCache[typeId] = (
+                name: info.name,
+                description: ItemTextStore.shared.text(for: info.descID),
+                iconFileName: info.iconFilename
+            )
         }
         Logger.debug("已缓存 \(itemDetailsCache.count) 个物品信息")
     }
@@ -854,7 +839,7 @@ struct ContractDetailView: View {
                 Text(errorMessage)
             }
         }
-        .sheet(item: $detailSheetItem) { item in
+        .appSheet(item: $detailSheetItem) { item in
             if let character = currentCharacter {
                 NavigationStack {
                     Group {

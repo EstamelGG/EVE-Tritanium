@@ -80,8 +80,8 @@ struct SDEInformationView: View {
                 await checker.checkForUpdates()
                 awaitingInitialCheck = false
             }
-            .sheet(isPresented: $showingChanges) { SDEChangesView() }
-            .sheet(isPresented: $showingInstaller, onDismiss: reload) {
+            .appSheet(isPresented: $showingChanges) { SDEChangesView() }
+            .appSheet(isPresented: $showingInstaller, onDismiss: reload) {
                 DownloadProgressView(
                     iconsState: installer.iconsState,
                     sdeState: installer.sdeState,

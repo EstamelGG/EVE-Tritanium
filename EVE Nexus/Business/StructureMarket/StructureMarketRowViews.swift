@@ -244,7 +244,7 @@ struct GroupItemRowView: View {
                 Spacer()
 
                 HStack(spacing: 4) {
-                    Text(FormatUtil.formatPreciseISK(structurePrice))
+                    Text(FormatUtil.formatISKAmount(structurePrice))
                         .font(.system(.body, design: .monospaced))
                         .foregroundColor(.blue)
 
@@ -268,7 +268,7 @@ struct GroupItemRowView: View {
 
             if let jitaPrice = item.jitaPrice {
                 HStack(spacing: 4) {
-                    Text(FormatUtil.formatPreciseISK(jitaPrice))
+                    Text(FormatUtil.formatISKAmount(jitaPrice))
                         .font(.system(.body, design: .monospaced))
                         .foregroundColor(.blue)
 
@@ -286,7 +286,7 @@ struct GroupItemRowView: View {
         .onTapGesture {
             showJitaMarket = true
         }
-        .sheet(isPresented: $showStructureMarket) {
+        .appSheet(isPresented: $showStructureMarket) {
             if let structureId = item.structureId {
                 NavigationStack {
                     MarketItemDetailView(
@@ -305,7 +305,7 @@ struct GroupItemRowView: View {
                 }
             }
         }
-        .sheet(isPresented: $showJitaMarket) {
+        .appSheet(isPresented: $showJitaMarket) {
             NavigationStack {
                 MarketItemDetailView(
                     databaseManager: DatabaseManager.shared,

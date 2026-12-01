@@ -146,6 +146,8 @@ struct CharacterAvatarWithBadges: View {
 }
 
 struct AccountsView: View {
+    @AppStorage(CurrencyUnitStyle.key, store: WidgetMarketWatchlist.defaults)
+    private var currencyUnitStyle = CurrencyUnitStyle.defaultStyle
     @StateObject private var viewModel: EVELoginViewModel
     let mainViewModel: MainViewModel
     @State private var isEditing = false
@@ -453,7 +455,7 @@ struct AccountsView: View {
                 Text(String(format: NSLocalizedString("Account_Remove_Credentials_Message", comment: ""), character.CharacterName))
             }
         }
-        .sheet(isPresented: $showingSteamLoginSheet) {
+        .appSheet(isPresented: $showingSteamLoginSheet) {
             SteamLoginHelpView()
         }
         .onAppear {
@@ -537,7 +539,11 @@ struct AccountsView: View {
     private var accountSummaryText: String {
         let wallet = NSLocalizedString("Account_Wallet_value", comment: "")
         let sp = NSLocalizedString("Account_Total_SP", comment: "")
-        return "\(wallet) \(FormatUtil.formatISK(loadedWalletSum)) · \(sp) \(FormatUtil.formatForUI(Double(loadedSkillPointSum)))"
+        return "\(wallet) \(FormatUtil.formatISK(loadedWalletSum)) · \(sp) \(formatSkillPoints(loadedSkillPointSum))"
+    }
+
+    private func formatSkillPoints(_ points: Int) -> String {
+        currencyUnitStyle.format(Double(points), locale: FormatUtil.appLocale)
     }
 
     private var accountListHeader: some View {
@@ -659,7 +665,7 @@ struct AccountsView: View {
             isRefreshing: refreshingCharacters.contains(character.CharacterID),
             refreshTokenhasExpired: expiredTokenCharacters.contains(character.CharacterID),
             formatISK: FormatUtil.formatISK,
-            formatSkillPoints: { FormatUtil.formatForUI(Double($0)) },
+            formatSkillPoints: formatSkillPoints,
             formatRemainingTime: formatRemainingTime,
             skillQueue: displayedSkillQueues[character.CharacterID]
         )
@@ -1009,7 +1015,7 @@ struct CharacterRowView: View {
                         .font(.caption)
 
                         // 钱包信息占位
-                        Text("\(NSLocalizedString("Account_Wallet_value", comment: "")): 0.00 ISK")
+                        Text("\(NSLocalizedString("Account_Wallet_value", comment: "")): \(FormatUtil.formatISK(0))")
                             .font(.caption)
                             .foregroundColor(.gray)
                             .redacted(reason: .placeholder)

@@ -201,7 +201,7 @@ struct BRKillMailSearchView: View {
                                         }
                                     }) {
                                         Text(NSLocalizedString("KillMail_Load_More", comment: ""))
-                                            .font(.system(size: 14))
+                                            .scaledSystemFont(size: 14, relativeTo: .subheadline)
                                             .foregroundColor(.blue)
                                     }
                                 }

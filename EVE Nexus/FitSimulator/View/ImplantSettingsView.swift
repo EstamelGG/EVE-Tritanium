@@ -180,7 +180,7 @@ struct ImplantSettingsView: View {
         .onDisappear {
             saveImplantsToConfiguration()
         }
-        .sheet(isPresented: $showingPresetSelector) {
+        .appSheet(isPresented: $showingPresetSelector) {
             ImplantPresetView(
                 databaseManager: databaseManager,
                 onSelectPreset: { typeIds in
@@ -189,7 +189,7 @@ struct ImplantSettingsView: View {
                 }
             )
         }
-        .sheet(isPresented: $showingImplantSelector) {
+        .appSheet(isPresented: $showingImplantSelector) {
             AllImplantsSelector(
                 databaseManager: databaseManager,
                 onSelect: { item, slotNumber in
@@ -197,7 +197,7 @@ struct ImplantSettingsView: View {
                 }
             )
         }
-        .sheet(isPresented: $showingBoosterSelector) {
+        .appSheet(isPresented: $showingBoosterSelector) {
             AllBoosterSelector(
                 databaseManager: databaseManager,
                 onSelect: { item, slotNumber in
@@ -732,7 +732,7 @@ struct ImplantSlotRow: View {
                         .foregroundColor(.blue)
                 }
                 .buttonStyle(BorderlessButtonStyle())
-                .sheet(isPresented: $showingItemInfo) {
+                .appSheet(isPresented: $showingItemInfo) {
                     NavigationStack {
                         ShowItemInfo(databaseManager: databaseManager, itemID: implant.id)
                     }
@@ -754,7 +754,7 @@ struct ImplantSlotRow: View {
         .onTapGesture {
             showingSelector = true
         }
-        .sheet(isPresented: $showingSelector) {
+        .appSheet(isPresented: $showingSelector) {
             ImplantSelectorView(
                 databaseManager: databaseManager,
                 slotNumber: slotNumber,
@@ -816,7 +816,7 @@ struct BoosterSlotRow: View {
         .onTapGesture {
             showingDetail = true
         }
-        .sheet(isPresented: $showingDetail) {
+        .appSheet(isPresented: $showingDetail) {
             BoosterDetailView(
                 proxy: proxy,
                 slotNumber: slotNumber,
@@ -926,7 +926,7 @@ struct BoosterDetailView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingSelector) {
+        .appSheet(isPresented: $showingSelector) {
             BoosterSelectorView(
                 databaseManager: databaseManager,
                 slotNumber: slotNumber,

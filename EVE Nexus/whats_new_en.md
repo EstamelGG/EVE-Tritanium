@@ -550,3 +550,13 @@ Fixes & Improvements:
 6. The standings and contacts tabs now explain whose standing is shown. The contacts tab hides NPC agents
 7. Employment history is cached for 24 hours per character. Pull down to refresh it in the character sheet
 8. Open a character’s combat record from your character sheet or a character search result
+
+# v1.15 Dec 4, 2026
+
+1. Added widget functions in "Setting - Lab": View market prices and trends over the past 3 months, skill training queues, planetary extractor progress, and industry overviews and job lists on your Home Screen.
+2. Personal assets can now be filtered by solar system and grouped by region.
+3. Added info buttons for attributes on the item details and mutation attributes pages.
+4. Star map: added kill and jump counts.
+5. Added dynamic text sizing. Choose from three font sizes in Appearance settings: Smaller, Normal, and Larger.
+6. Market watchlists now show historical trend thumbnails.
+7. Attribute comparison now supports comparing attributes in a table.

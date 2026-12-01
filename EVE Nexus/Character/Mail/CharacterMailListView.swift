@@ -416,7 +416,7 @@ struct CharacterMailListView: View {
                 }
             }
         }
-        .sheet(item: $composeMailData) { data in
+        .appSheet(item: $composeMailData) { data in
             NavigationStack {
                 CharacterComposeMailView(
                     characterId: characterId,

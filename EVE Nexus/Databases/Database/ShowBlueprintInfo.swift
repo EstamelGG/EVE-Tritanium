@@ -249,7 +249,7 @@ struct BlueprintActivityHeader: View {
                         Image(systemName: "doc.on.doc")
                             .font(.system(size: 14))
                         Text(NSLocalizedString("Blueprint_Copy_Materials", comment: ""))
-                            .font(.system(size: 14))
+                            .scaledSystemFont(size: 14, relativeTo: .subheadline)
                     }
                 }
                 .buttonStyle(.borderless)
@@ -263,7 +263,7 @@ struct BlueprintActivityHeader: View {
                             Image(systemName: "doc.on.doc")
                                 .font(.system(size: 14))
                             Text(NSLocalizedString("Blueprint_Copy_Materials_EN", comment: ""))
-                                .font(.system(size: 14))
+                                .scaledSystemFont(size: 14, relativeTo: .subheadline)
                         }
                     }
                     .buttonStyle(.borderless)
@@ -447,7 +447,7 @@ struct ShowBluePrintInfo: View {
                                     "Blueprint_Calculator_Open_Calculator", comment: "打开计算器"
                                 )
                             )
-                            .font(.system(size: 14))
+                            .scaledSystemFont(size: 14, relativeTo: .subheadline)
                         }
                     }
                     .buttonStyle(.borderless)

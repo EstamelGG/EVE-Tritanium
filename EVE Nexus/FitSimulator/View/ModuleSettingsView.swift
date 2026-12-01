@@ -733,7 +733,7 @@ struct ModuleSettingsView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingMutationEditor) {
+        .appSheet(isPresented: $showingMutationEditor) {
             mutationEditorSheet
         }
         .presentationDetents([.fraction(0.81)]) // 设置为屏幕高度的81%

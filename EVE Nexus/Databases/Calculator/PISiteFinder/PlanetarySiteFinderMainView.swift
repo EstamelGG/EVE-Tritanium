@@ -451,7 +451,7 @@ struct PlanetarySiteFinder: View {
             .padding()
         }
         .navigationTitle(NSLocalizedString("Main_Planetary_location_calc", comment: ""))
-        .sheet(isPresented: $showProductSelector) {
+        .appSheet(isPresented: $showProductSelector) {
             NavigationView {
                 MarketItemSelectorIntegratedView(
                     databaseManager: databaseManager,
@@ -474,7 +474,7 @@ struct PlanetarySiteFinder: View {
                 .navigationBarTitleDisplayMode(.inline)
             }
         }
-        .sheet(isPresented: $showRegionSelector) {
+        .appSheet(isPresented: $showRegionSelector) {
             NavigationView {
                 RegionSearchView(
                     databaseManager: databaseManager,
@@ -483,7 +483,7 @@ struct PlanetarySiteFinder: View {
                 )
             }
         }
-        .sheet(isPresented: $showSovereigntySelector) {
+        .appSheet(isPresented: $showSovereigntySelector) {
             NavigationView {
                 SovereigntySelectorView(
                     databaseManager: databaseManager,

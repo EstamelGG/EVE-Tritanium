@@ -725,7 +725,7 @@ struct FittingMainView: View {
             // placement: .navigationBarDrawer(displayMode: .always),
             prompt: NSLocalizedString("Main_Search_Placeholder", comment: "搜索飞船名称...")
         )
-        .sheet(isPresented: $showShipSelector) {
+        .appSheet(isPresented: $showShipSelector) {
             NavigationStack {
                 FittingShipSelectorView(databaseManager: localViewModel.databaseManager) {
                     selectedItem in
@@ -819,7 +819,7 @@ struct FittingMainView: View {
         } message: {
             Text(importErrorMessage)
         }
-        .sheet(
+        .appSheet(
             item: Binding<ShipSelectionItem?>(
                 get: {
                     showingShipSelectionAlert

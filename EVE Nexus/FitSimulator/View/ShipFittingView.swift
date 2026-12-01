@@ -266,7 +266,7 @@ private struct FittingEditorPage: View {
                 }
             }
         }
-        .sheet(isPresented: $showingSettings) {
+        .appSheet(isPresented: $showingSettings) {
             NavigationStack {
                 FittingSettingsView(
                     databaseManager: viewModel.databaseManager,

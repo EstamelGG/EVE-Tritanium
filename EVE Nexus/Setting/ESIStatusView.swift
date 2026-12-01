@@ -297,12 +297,12 @@ struct EndpointStatusRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 // 端点名称
                 Text(endpointDisplayName)
-                    .font(.system(size: 16))
+                    .font(.callout)
 
                 // 路由路径
                 HStack(spacing: 4) {
                     Text(status.route)
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(.gray)
                 }
             }
@@ -311,7 +311,7 @@ struct EndpointStatusRow: View {
 
             // HTTP方法标签
             Text(status.method.uppercased())
-                .font(.system(size: 12, weight: .semibold))
+                .font(.caption.weight(.semibold))
                 .padding(.horizontal, 6)
                 .padding(.vertical, 2)
                 .foregroundColor(.white)

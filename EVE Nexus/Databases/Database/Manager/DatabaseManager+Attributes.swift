@@ -222,9 +222,9 @@ extension DatabaseManager {
         if case let .success(rows) = executeQuery(query, parameters: [attributeID, value]) {
             for row in rows {
                 if let typeID = row["type_id"] as? Int,
-                   let name = row["name"] as? String,
-                   let iconFileName = row["icon_filename"] as? String
+                   let name = row["name"] as? String
                 {
+                    let iconFileName = row["icon_filename"] as? String ?? ""
                     items.append(
                         (
                             typeID: typeID,

@@ -143,7 +143,7 @@ struct ShipFittingPriceView: View {
             Text(NSLocalizedString("Fitting_Price", comment: ""))
                 .fontWeight(.semibold)
                 .foregroundColor(.primary)
-                .font(.system(size: 18))
+                .scaledSystemFont(size: 18, relativeTo: .headline)
         }
         .onAppear {
             if totalPrice == 0 && priceCategories.isEmpty {

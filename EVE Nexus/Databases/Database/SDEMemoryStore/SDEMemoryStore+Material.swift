@@ -98,13 +98,13 @@ extension SDEMemoryStore {
                 if let typeId = row["type_id"] as? Int,
                    let name = row["name"] as? String,
                    let description = row["description"] as? String,
-                   let icon = row["icon"] as? String,
                    let target = row["target"] as? String,
                    let stableTime = row["stable_time"] as? String,
                    let maxStableMass = row["max_stable_mass"] as? String,
                    let maxJumpMass = row["max_jump_mass"] as? String,
                    let sizeType = row["size_type"] as? String
                 {
+                    let icon = row["icon"] as? String ?? ""
                     cache.append(
                         WormholeInfo(
                             id: typeId,

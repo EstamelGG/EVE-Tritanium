@@ -23,7 +23,7 @@ struct SovereigntyRegionsView: View {
     @State private var errorMessage: String?
     @State private var showError = false
 
-    // 势力信息（联盟型走 ESI 联盟端点，派系型走 universe/factions，失败静默降级）
+    // 势力信息（联盟型走 ESI 联盟端点，派系型读取本地 SDE，失败静默降级）
     @State private var entityLogo: UIImage?
     @State private var entityTicker: String?
     @State private var executorCorpInfo: (name: String, icon: Image?)?
@@ -211,7 +211,7 @@ struct SovereigntyRegionsView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 4))
                         }
                         Text(executorInfo.name)
-                            .font(.system(size: 14))
+                            .scaledSystemFont(size: 14, relativeTo: .subheadline)
                             .lineLimit(1)
                     }
                 } else if isEntityInfoLoading {
@@ -232,7 +232,6 @@ struct SovereigntyRegionsView: View {
                     attributeSkeletonRow
                 }
 
-                // 首都星系（派系型）
                 if let capitalSystemName {
                     attributeRow(
                         label: NSLocalizedString("Sovereignty_Capital", comment: "首都星系"),
@@ -278,7 +277,7 @@ struct SovereigntyRegionsView: View {
         }
     }
 
-    /// 属性行：左标签右值（成立时间 / 首都星系共用）
+    /// 属性行：左标签右值（成立时间 / 首都星系）
     private func attributeRow(label: String, value: Text) -> some View {
         HStack {
             Text(label)
@@ -296,7 +295,7 @@ struct SovereigntyRegionsView: View {
         if sovereigntyInfo.isAlliance {
             await loadAllianceInfo(forceRefresh: forceRefresh)
         } else {
-            await loadFactionInfo(forceRefresh: forceRefresh)
+            loadFactionInfo()
         }
     }
 
@@ -348,29 +347,19 @@ struct SovereigntyRegionsView: View {
         }
     }
 
-    /// 派系型：主军团 / 首都星系（universe/factions + 本地 SDE，公开无 token）
-    private func loadFactionInfo(forceRefresh: Bool) async {
-        do {
-            let faction = try await SovereigntyDataAPI.shared.fetchFactionInfo(
-                factionId: sovereigntyInfo.id,
-                forceRefresh: forceRefresh
-            )
-
-            // 首都星系名（本地 SDE 查询）
-            if let systemId = faction?.solar_system_id {
-                capitalSystemName = SDEMemoryStore.solarSystemName(for: systemId)
-            }
-
-            // 主军团（失败仅隐藏该行）
-            if let corpId = faction?.corporation_id {
-                executorCorpInfo = await fetchCorpInfo(
-                    corporationId: corpId,
-                    forceRefresh: forceRefresh
-                )
-            }
-        } catch {
-            Logger.error("加载主权派系信息失败（静默降级）: \(error.localizedDescription)")
+    private func loadFactionInfo() {
+        let faction = SDEMemoryStore.faction(for: sovereigntyInfo.id)
+        capitalSystemName = faction?.solarSystemID.flatMap { SDEMemoryStore.solarSystemName(for: $0) }
+        guard let corporationID = faction?.corporationID,
+              let corporation = SDEMemoryStore.npcCorporation(for: corporationID)
+        else {
+            executorCorpInfo = nil
+            return
         }
+        executorCorpInfo = (
+            name: corporation.name,
+            icon: IconManager.shared.loadImage(for: corporation.iconFilename)
+        )
     }
 
     /// 加载该主权的全部星系并按星域分组

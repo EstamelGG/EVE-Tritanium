@@ -77,7 +77,7 @@ struct ShipFittingCargoView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingItemSelector) {
+        .appSheet(isPresented: $showingItemSelector) {
             MarketItemSelectorWrapper(
                 viewModel: viewModel,
                 onItemSelected: { item in
@@ -85,7 +85,7 @@ struct ShipFittingCargoView: View {
                 }
             )
         }
-        .sheet(isPresented: $showingItemSettings) {
+        .appSheet(isPresented: $showingItemSettings) {
             if let itemTypeId = selectedCargoItem.itemTypeId,
                let itemIndex = viewModel.simulationInput.cargo.items.firstIndex(where: {
                    $0.typeId == itemTypeId

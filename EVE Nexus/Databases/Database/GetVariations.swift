@@ -53,11 +53,11 @@ extension DatabaseManager {
                 guard let id = row["type_id"] as? Int,
                       let name = row["name"] as? String,
                       let enName = row["en_name"] as? String,
-                      let iconFilename = row["icon_filename"] as? String,
                       let categoryId = row["categoryID"] as? Int,
                       let metaGroupId = row["metaGroupID"] as? Int
                 else { continue }
 
+                let iconFilename = row["icon_filename"] as? String ?? ""
                 items.append(
                     DatabaseListItem(
                         id: id,

@@ -17,7 +17,7 @@ struct CharacterEmploymentHistoryView: View {
                 ProgressView()
                     .scaleEffect(0.8)
                 Text(NSLocalizedString("Misc_Loading", comment: ""))
-                    .font(.system(size: 13))
+                    .font(.footnote)
                     .foregroundColor(.secondary)
                 Spacer()
             }
@@ -106,7 +106,7 @@ struct EmploymentHistoryRowView: View {
                         ProgressView()
                             .scaleEffect(0.7)
                         Text(NSLocalizedString("Misc_Loading", comment: ""))
-                            .font(.system(size: 12))
+                            .font(.caption)
                             .foregroundColor(.secondary)
                             .lineLimit(1)
                     }
@@ -129,7 +129,7 @@ struct EmploymentHistoryRowView: View {
                         }
 
                         Text(corporationNamesCache[corporationId] ?? NSLocalizedString("Unknown", comment: ""))
-                            .font(.system(size: 12))
+                            .font(.caption)
                             .lineLimit(1)
                     }
                 }
@@ -139,10 +139,10 @@ struct EmploymentHistoryRowView: View {
 
                 HStack(spacing: 4) {
                     Text(FormatUtil.formatHistoryDateRange(start: startDate, end: endDate))
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(.secondary)
                     Text(FormatUtil.formatHistoryDuration(start: startDate, end: endDate))
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(.secondary)
                 }
             }
@@ -193,7 +193,7 @@ struct EmploymentHistoryRowView: View {
                 Task { await allianceCache.retry() }
             } label: {
                 Text(NSLocalizedString("Misc_Load_Failed", comment: ""))
-                    .font(.system(size: 11))
+                    .font(.caption2)
                     .foregroundColor(.orange)
                     .lineLimit(1)
             }
@@ -211,7 +211,7 @@ struct EmploymentHistoryRowView: View {
 
                 if let name = allianceCache.allianceNames[allianceId] {
                     Text(name)
-                        .font(.system(size: 11))
+                        .font(.caption2)
                         .foregroundColor(.secondary)
                         .lineLimit(1)
                 } else {

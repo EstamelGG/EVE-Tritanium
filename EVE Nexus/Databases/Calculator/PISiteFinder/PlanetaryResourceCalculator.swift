@@ -176,13 +176,15 @@ class PlanetaryResourceCalculator {
             for row in rows {
                 guard let resourceId = row["resource_id"] as? Int,
                       let resourceName = row["resource_name"] as? String,
-                      let iconFileName = row["iconFileName"] as? String,
                       let planetTypeId = (row["planet_type_id"] as? Double).map({ Int($0) })
                       ?? (row["planet_type_id"] as? Int),
                       let planetName = row["planet_name"] as? String
                 else {
                     continue
                 }
+
+                let rawIcon = row["iconFileName"] as? String ?? ""
+                let iconFileName = rawIcon.isEmpty ? IconManager.defaultItemIcon : rawIcon
 
                 // 如果是新的资源，保存之前的结果并开始新的收集
                 if currentResourceId != resourceId {

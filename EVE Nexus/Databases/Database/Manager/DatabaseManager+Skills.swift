@@ -100,7 +100,6 @@ extension DatabaseManager {
             for row in rows {
                 if let typeID = row["typeid"] as? Int,
                    let name = row["typename"] as? String,
-                   let iconFileName = row["typeicon"] as? String,
                    let level = row["required_skill_level"] as? Int,
                    let categoryID = row["categoryID"] as? Int,
                    let categoryName = row["category_name"] as? String
@@ -108,6 +107,7 @@ extension DatabaseManager {
                     // 跳过已处理的物品
                     guard !processedItems.contains(typeID) else { continue }
 
+                    let iconFileName = row["typeicon"] as? String ?? ""
                     let item = (
                         typeID: typeID,
                         name: name,

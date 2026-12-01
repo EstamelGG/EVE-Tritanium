@@ -360,9 +360,9 @@ class AllInOneSystemCalculator {
         if case let .success(rows) = databaseManager.executeQuery(query) {
             for row in rows {
                 if let typeId = row["type_id"] as? Int,
-                   let name = row["name"] as? String,
-                   let iconFileName = row["icon_filename"] as? String
+                   let name = row["name"] as? String
                 {
+                    let iconFileName = row["icon_filename"] as? String ?? ""
                     result[typeId] = (
                         name: name,
                         iconFileName: iconFileName.isEmpty ? "not_found" : iconFileName

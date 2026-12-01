@@ -8,6 +8,8 @@ struct RegionSystemMapView: View {
     let highlightSystemIds: [Int]
 
     @StateObject private var zoom = StarMapZoomController()
+    @StateObject private var information = StarMapSystemInfoStore()
+    @State private var selectedInfo: StarMapSystemInfo = .security
     @State private var systemNodes: [SystemNodeData] = []
     @State private var graph: MapGraph = .empty
     @State private var isLoading = true
@@ -178,6 +180,37 @@ struct RegionSystemMapView: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 HStack(spacing: 14) {
                     Menu {
+                        ForEach(StarMapSystemInfo.allCases) { info in
+                            Button {
+                                selectedInfo = info
+                            } label: {
+                                HStack {
+                                    Text(info.title)
+                                    if selectedInfo == info {
+                                        Image(systemName: "checkmark")
+                                    }
+                                }
+                            }
+                        }
+                        if information.loading {
+                            Text(NSLocalizedString("StarMap_Info_Loading", comment: ""))
+                        } else if information.failed {
+                            Button(NSLocalizedString("StarMap_Retry", comment: "")) {
+                                Task {
+                                    await information.load(selectedInfo)
+                                    rebuildGraph(focus: false)
+                                }
+                            }
+                        }
+                    } label: {
+                        Image(systemName: "info.circle")
+                            .symbolRenderingMode(.hierarchical)
+                    }
+                    .accessibilityLabel(NSLocalizedString("StarMap_Info", comment: ""))
+                    .accessibilityValue(selectedInfo.title)
+                    .disabled(isLoading || systemNodes.isEmpty)
+
+                    Menu {
                         ForEach(PlanetFilter.allCases, id: \.self) { filter in
                             Button {
                                 selectedFilter = filter
@@ -214,6 +247,12 @@ struct RegionSystemMapView: View {
                     .help(NSLocalizedString("StarMap_Reset_View", comment: "Reset View"))
                 }
             }
+        }
+        .task(id: selectedInfo) {
+            rebuildGraph(focus: false)
+            await information.load(selectedInfo)
+            guard !Task.isCancelled else { return }
+            rebuildGraph(focus: false)
         }
         .task {
             guard !didLoad else { return }
@@ -286,6 +325,7 @@ struct RegionSystemMapView: View {
                 self.filteredNodes = matchedNodes
                 self.graphRevision += 1
                 built.revision = self.graphRevision
+                self.selectedInfo.apply(to: &built, systems: nodes, snapshot: self.information.snapshot)
                 self.graph = built
                 self.isLoading = false
                 if self.selectedFilter != .all {
@@ -399,6 +439,7 @@ struct RegionSystemMapView: View {
             incursionSystemIds: invadedSystemIds
         )
         built.revision = graphRevision
+        selectedInfo.apply(to: &built, systems: systemNodes, snapshot: information.snapshot)
         graph = built
 
         if focus, let selectedSystemId {

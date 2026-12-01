@@ -201,7 +201,7 @@ struct ShipRepairStatsView: View {
                     Text(NSLocalizedString("Fitting_stat_tank", comment: ""))
                         .fontWeight(.semibold)
                         .foregroundColor(.primary)
-                        .font(.system(size: 18))
+                        .scaledSystemFont(size: 18, relativeTo: .headline)
                     Spacer()
                 }
             }

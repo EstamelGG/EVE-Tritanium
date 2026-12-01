@@ -95,7 +95,7 @@ struct ShipAllCargoView: View {
                     Text(NSLocalizedString("Fitting_stat_cargo", comment: "货仓属性"))
                         .fontWeight(.semibold)
                         .foregroundColor(.primary)
-                        .font(.system(size: 18))
+                        .scaledSystemFont(size: 18, relativeTo: .headline)
                     Spacer()
                 }
             }

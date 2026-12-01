@@ -536,7 +536,7 @@ struct BlueprintCalculatorView: View {
         .onAppear {
             applyInitParams()
         }
-        .sheet(isPresented: $showBlueprintSelector) {
+        .appSheet(isPresented: $showBlueprintSelector) {
             NavigationView {
                 BlueprintSelectorView(
                     databaseManager: databaseManager,
@@ -551,7 +551,7 @@ struct BlueprintCalculatorView: View {
                 .navigationBarTitleDisplayMode(.inline)
             }
         }
-        .sheet(isPresented: $showStructureSelector) {
+        .appSheet(isPresented: $showStructureSelector) {
             NavigationView {
                 StructureSelectorView(
                     databaseManager: databaseManager,
@@ -570,7 +570,7 @@ struct BlueprintCalculatorView: View {
                 .navigationBarTitleDisplayMode(.inline)
             }
         }
-        .sheet(isPresented: $showSystemSelector) {
+        .appSheet(isPresented: $showSystemSelector) {
             SystemPickerSheet(
                 title: NSLocalizedString(
                     "Structure_Facility_Selector_Select_System", comment: "选择星系"

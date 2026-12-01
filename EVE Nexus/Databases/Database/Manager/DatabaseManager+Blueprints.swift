@@ -12,8 +12,9 @@ extension DatabaseManager {
         return rows.compactMap { row in
             guard let typeID = row["typeID"] as? Int,
                   let typeName = row["typeName"] as? String,
-                  let typeIcon = row["typeIcon"] as? String,
                   let quantity = row["quantity"] as? Int else { return nil }
+            let rawIcon = row["typeIcon"] as? String ?? ""
+            let typeIcon = rawIcon.isEmpty ? IconManager.defaultItemIcon : rawIcon
             return (typeID, typeName, typeIcon, quantity)
         }
     }
@@ -26,8 +27,9 @@ extension DatabaseManager {
         return rows.compactMap { row in
             guard let typeID = row["typeID"] as? Int,
                   let typeName = row["typeName"] as? String,
-                  let typeIcon = row["typeIcon"] as? String,
                   let level = row["level"] as? Int else { return nil }
+            let rawIcon = row["typeIcon"] as? String ?? ""
+            let typeIcon = rawIcon.isEmpty ? IconManager.defaultItemIcon : rawIcon
             return (typeID, typeName, typeIcon, level)
         }
     }
@@ -110,9 +112,10 @@ extension DatabaseManager {
         return rows.compactMap { row in
             guard let typeID = row["typeID"] as? Int,
                   let typeName = row["typeName"] as? String,
-                  let typeIcon = row["typeIcon"] as? String,
                   let quantity = row["quantity"] as? Int,
                   let probability = row["probability"] as? Double else { return nil }
+            let rawIcon = row["typeIcon"] as? String ?? ""
+            let typeIcon = rawIcon.isEmpty ? IconManager.defaultItemIcon : rawIcon
             return (typeID, typeName, typeIcon, quantity, probability)
         }
     }
@@ -308,10 +311,10 @@ extension DatabaseManager {
             for row in rows {
                 if let blueprintID = row["blueprintTypeID"] as? Int,
                    let blueprintName = row["blueprintTypeName"] as? String,
-                   let blueprintIcon = row["blueprintTypeIcon"] as? String,
                    let groupID = row["groupID"] as? Int,
                    let groupName = row["group_name"] as? String
                 {
+                    let blueprintIcon = row["blueprintTypeIcon"] as? String ?? ""
                     // 添加蓝图
                     blueprints.append(
                         (

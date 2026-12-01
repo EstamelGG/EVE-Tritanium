@@ -50,7 +50,7 @@ struct CharacterMailView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingComposeView) {
+        .appSheet(isPresented: $showingComposeView) {
             NavigationStack {
                 CharacterComposeMailView(characterId: characterId)
             }

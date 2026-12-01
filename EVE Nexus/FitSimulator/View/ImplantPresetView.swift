@@ -425,7 +425,7 @@ struct ImplantPresetItemRow: View {
                     .foregroundColor(.blue)
             }
             .buttonStyle(BorderlessButtonStyle())
-            .sheet(isPresented: $showingItemInfo) {
+            .appSheet(isPresented: $showingItemInfo) {
                 NavigationStack {
                     ShowItemInfo(databaseManager: DatabaseManager.shared, itemID: item.typeId)
                 }

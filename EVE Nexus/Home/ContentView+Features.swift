@@ -109,7 +109,7 @@ extension ContentView {
         case .sdeUpdateHint:
             return AnyView(
                 Text(NSLocalizedString("Main_About_SDE_Update_Hint", comment: ""))
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             )
@@ -118,7 +118,7 @@ extension ContentView {
             guard !text.isEmpty, text != "--" else { return nil }
             return AnyView(
                 Text(text)
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .lineLimit(1)
@@ -128,7 +128,7 @@ extension ContentView {
             guard !text.isEmpty, text != "--" else { return nil }
             return AnyView(
                 Text(text)
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .lineLimit(1)
@@ -145,7 +145,7 @@ extension ContentView {
         case .killMailDataSource:
             return AnyView(
                 Text(NSLocalizedString("KillMail_Data_Source", comment: ""))
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .lineLimit(1)

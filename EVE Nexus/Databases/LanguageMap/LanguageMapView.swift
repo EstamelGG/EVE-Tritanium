@@ -143,7 +143,7 @@ struct LanguageMapView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingSettings) {
+        .appSheet(isPresented: $showingSettings) {
             LanguageMapSettingsView()
         }
         .onAppear {

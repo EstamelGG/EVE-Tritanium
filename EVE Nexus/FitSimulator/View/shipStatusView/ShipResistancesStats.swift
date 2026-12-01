@@ -126,7 +126,7 @@ struct ShipResistancesStatsView: View {
                     Text(NSLocalizedString("Fitting_stat_resistances", comment: ""))
                         .fontWeight(.semibold)
                         .foregroundColor(.primary)
-                        .font(.system(size: 18))
+                        .scaledSystemFont(size: 18, relativeTo: .headline)
                     Spacer()
                 }
             }

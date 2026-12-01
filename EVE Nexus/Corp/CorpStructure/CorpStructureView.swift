@@ -51,7 +51,7 @@ struct CorpStructureView: View {
                         )
                         .foregroundColor(.red)
                         .fontWeight(.semibold)
-                        .font(.system(size: 18))
+                        .scaledSystemFont(size: 18, relativeTo: .headline)
                         .textCase(nil)
                     ) {
                         ForEach(viewModel.lowFuelStructuresCache.indices, id: \.self) { index in
@@ -105,7 +105,7 @@ struct CorpStructureView: View {
                 }
             }
         }
-        .sheet(isPresented: $showSettings) {
+        .appSheet(isPresented: $showSettings) {
             NavigationView {
                 Form {
                     Section {

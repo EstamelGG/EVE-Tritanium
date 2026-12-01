@@ -43,8 +43,9 @@ extension DatabaseManager {
         return rows.compactMap { row in
             guard let typeID = row["type_id"] as? Int,
                   let name = row["name"] as? String,
-                  let enName = row["en_name"] as? String,
-                  let iconFileName = row["icon_filename"] as? String else { return nil }
+                  let enName = row["en_name"] as? String else { return nil }
+            let rawIcon = row["icon_filename"] as? String ?? ""
+            let iconFileName = rawIcon.isEmpty ? IconManager.defaultItemIcon : rawIcon
             return NPCItem(typeID: typeID, name: name, enName: enName, iconFileName: iconFileName)
         }
     }

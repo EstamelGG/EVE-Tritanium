@@ -66,14 +66,14 @@ struct IndustrySection: View {
                                         "Main_Database_Applicable_Blueprints", comment: ""
                                     )
                                 )
-                                .font(.system(size: 16))
+                                .font(.callout)
                                 .foregroundColor(.primary)
                                 Text(
                                     NSLocalizedString(
                                         "Main_Database_Applicable_Blueprints_info", comment: ""
                                     )
                                 )
-                                .font(.system(size: 12))
+                                .font(.caption)
                                 .foregroundColor(.gray)
                             }
                             Spacer()

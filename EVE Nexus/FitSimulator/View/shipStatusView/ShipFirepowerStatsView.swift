@@ -875,7 +875,7 @@ struct ShipFirepowerStatsView: View {
                     Text(NSLocalizedString("Fitting_stat_firepower", comment: ""))
                         .fontWeight(.semibold)
                         .foregroundColor(.primary)
-                        .font(.system(size: 18))
+                        .scaledSystemFont(size: 18, relativeTo: .headline)
 
                     Spacer()
 
