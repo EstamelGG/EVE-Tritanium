@@ -453,7 +453,9 @@ struct EVE_NexusApp: App {
     @ViewBuilder
     private var fittingNavigationUITestRoot: some View {
         #if DEBUG
-            if ProcessInfo.processInfo.environment["EVE_FITTING_LOADING_UI_TEST"] == "1" {
+            if ProcessInfo.processInfo.environment["EVE_REPORT_EXPORT_UI_TEST"] == "1" {
+                ReportExportUITestHost()
+            } else if ProcessInfo.processInfo.environment["EVE_FITTING_LOADING_UI_TEST"] == "1" {
                 FittingOnlineLoadingUITestHost()
             } else {
                 FittingNavigationUITestHost()
@@ -467,6 +469,7 @@ struct EVE_NexusApp: App {
         #if DEBUG
             ProcessInfo.processInfo.environment["EVE_FITTING_NAVIGATION_UI_TEST"] == "1"
                 || ProcessInfo.processInfo.environment["EVE_FITTING_LOADING_UI_TEST"] == "1"
+                || ProcessInfo.processInfo.environment["EVE_REPORT_EXPORT_UI_TEST"] == "1"
         #else
             false
         #endif

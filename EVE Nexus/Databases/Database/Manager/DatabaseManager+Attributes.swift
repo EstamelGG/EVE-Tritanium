@@ -28,13 +28,12 @@ extension DatabaseManager {
         if case let .success(rows) = categoryResult {
             for row in rows {
                 guard let id = row["attribute_category_id"] as? Int,
-                      let name = row["name"] as? String,
-                      let description = row["description"] as? String
+                      let name = row["name"] as? String
                 else {
                     continue
                 }
                 categories[id] = DogmaAttributeCategory(
-                    id: id, name: name, description: description
+                    id: id, name: name, description: row["description"] as? String ?? ""
                 )
             }
         }

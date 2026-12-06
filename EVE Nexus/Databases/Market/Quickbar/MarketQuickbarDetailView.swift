@@ -786,12 +786,16 @@ struct MarketQuickbarDetailView: View {
                         .foregroundStyle(.red)
                 }
                 if !isSelectedMarketJita, let comparisonPrice = jitaPrice(for: item.id) {
-                    Text(
-                        NSLocalizedString("Main_Market_Jita_Price_Label", comment: "")
-                            + FormatUtil.formatISKAmount(comparisonPrice) + " ISK"
-                    )
-                    .font(.system(.caption, design: .monospaced))
-                    .foregroundStyle(.secondary)
+                    let difference = (price / comparisonPrice - 1) * 100
+                    let differenceColor: Color = colorSchemeContrast == .increased
+                        ? .primary : (difference > 0 ? .red : (difference < 0 ? .green : .secondary))
+                    let differenceText = Text(verbatim: String(format: "%+.1f%%", difference))
+                        .foregroundColor(differenceColor)
+                    let comparisonLabel = NSLocalizedString("Main_Market_Jita_Price_Label", comment: "")
+                        + FormatUtil.formatISKAmount(comparisonPrice) + " ISK"
+                    Text("\(comparisonLabel) \(differenceText)")
+                        .font(.system(.caption, design: .monospaced))
+                        .foregroundStyle(.secondary)
                 }
             } else {
                 Text("Main_Market_No_Orders")

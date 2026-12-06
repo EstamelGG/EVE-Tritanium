@@ -259,6 +259,10 @@ struct LanguageMapView: View {
             from: SDEMemoryStore.regionNames,
             searchText: searchText, exact: &exact, prefix: &prefix, fuzzy: &fuzzy
         )
+        appendLocalizedMatches(
+            from: SDEMemoryStore.stations.mapValues(\.names),
+            searchText: searchText, exact: &exact, prefix: &prefix, fuzzy: &fuzzy
+        )
 
         // 3) 势力 / NPC 军团 / 目录 / 组（SQL LIKE，无 typeID 精确匹配分支）
         searchLocalizedTable(

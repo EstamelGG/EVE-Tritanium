@@ -205,6 +205,7 @@ struct LPStoreOfferView: View {
 }
 
 struct LPStoreGroupView: View {
+    let corporationName: String
     let categoryName: String
     let offers: [LPStoreOffer]
     let itemInfos: [Int: LPStoreItemInfo]
@@ -259,6 +260,17 @@ struct LPStoreGroupView: View {
             }
         }
         .navigationTitle(categoryName)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                ReportExportButton(title: NSLocalizedString("Report_Export_Category", comment: "")) {
+                    LPStoreImageReport.make(
+                        corporation: corporationName, category: categoryName,
+                        offers: offers, infos: itemInfos
+                    )
+                }
+                .disabled(offers.isEmpty)
+            }
+        }
         .searchable(
             text: $searchText,
             // placement: .navigationBarDrawer(displayMode: .always),
@@ -453,6 +465,7 @@ struct CorporationLPStoreView: View {
                         ForEach(categoryOffers, id: \.category.name) { category in
                             NavigationLink(
                                 destination: LPStoreGroupView(
+                                    corporationName: corporationName,
                                     categoryName: category.category.name,
                                     offers: category.offers,
                                     itemInfos: itemInfos

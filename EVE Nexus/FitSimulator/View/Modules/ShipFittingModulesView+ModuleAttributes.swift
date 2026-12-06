@@ -334,7 +334,10 @@ extension ShipFittingModulesView {
     @ViewBuilder
     private func armorRepairRow(module: SimModule) -> some View {
         let isRemote = isRemoteEquip(module: module)
-        let armorDamageAmount = module.attributesByName["armorDamageAmount"] ?? 0
+        let armorDamageAmount = FittingRepairStatistics.armorRepairAmount(
+            attributes: module.attributesByName, groupID: module.groupID,
+            chargeQuantity: module.charge?.chargeQuantity
+        )
         if armorDamageAmount > 0 {
             HStack(spacing: 4) {
                 IconManager.shared.loadImage(

@@ -1087,6 +1087,26 @@ struct ShowBluePrintInfo: View {
         }
         .listStyle(.insetGrouped)
         .navigationTitle(NSLocalizedString("Blueprint_Info", comment: ""))
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                if let details = itemDetails {
+                    ReportExportButton(title: NSLocalizedString("Report_Export_Item", comment: "")) {
+                        await ItemImageReport.make(
+                            details: details,
+                            groups: databaseManager.loadAttributeGroups(for: blueprintID),
+                            database: databaseManager,
+                            activities: [
+                                (NSLocalizedString("Blueprint_Manufacturing", comment: ""), manufacturing),
+                                (NSLocalizedString("Blueprint_Research_Material", comment: ""), researchMaterial),
+                                (NSLocalizedString("Blueprint_Research_Time", comment: ""), researchTime),
+                                (NSLocalizedString("Blueprint_Copying", comment: ""), copying),
+                                (NSLocalizedString("Blueprint_Invention", comment: ""), invention),
+                            ]
+                        )
+                    }
+                }
+            }
+        }
         .alert(
             NSLocalizedString("Blueprint_Copy_Success", comment: "材料已复制"),
             isPresented: $showingCopyAlert

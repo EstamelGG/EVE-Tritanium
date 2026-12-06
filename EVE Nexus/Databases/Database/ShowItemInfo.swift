@@ -137,6 +137,16 @@ struct ShowItemInfo: View {
         .navigationBarBackButtonHidden(false)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
+                if let details = itemDetails {
+                    ReportExportButton(title: NSLocalizedString("Report_Export_Item", comment: "")) {
+                        await ItemImageReport.make(
+                            details: details, groups: attributeGroups, database: databaseManager,
+                            modifiedAttributes: modifiedAttributes
+                        )
+                    }
+                }
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
                 if showFittingButton, let details = itemDetails, SDEMemoryStore.isSimulatableShip(itemID) {
                     NavigationLink {
                         ShipFittingView(
