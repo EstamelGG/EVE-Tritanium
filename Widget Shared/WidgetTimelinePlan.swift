@@ -5,18 +5,17 @@ enum WidgetTimelinePlan {
     static let maximumEntries = 64
 
     static func dates(in snapshot: WidgetSnapshot, kind: NexusWidgetKind, rowLimit: Int, at now: Date) -> [Date] {
+        if kind == .planets {
+            return planetDates(in: snapshot, rowLimit: rowLimit, at: now)
+        }
         let changes: [Date] = switch kind {
-        case .market: []
+        case .market, .planets: []
         case .skills:
             snapshot.characters.prefix(rowLimit).flatMap { row in
                 let expiry = row.skillQueueExpiresAt ?? .distantFuture
                 return (row.skills ?? []).flatMap { [$0.start, $0.finish].compactMap(\.self) }
                     .filter { $0 <= expiry } + [expiry]
             }
-        case .planets:
-            snapshot.planetRows.prefix(rowLimit).flatMap { $0.planets ?? [] }
-                .compactMap { $0.cycle(at: now) }
-                .flatMap { [$0.start.addingTimeInterval($0.duration * 0.9), $0.end] }
         case .industryOverview:
             snapshot.jobs.filter { $0.status == .active }.flatMap {
                 [$0.end.addingTimeInterval(-WidgetIndustryJob.soonInterval), $0.end]
@@ -31,7 +30,7 @@ enum WidgetTimelinePlan {
         // Round changes forward, never mark a job ready before its actual end.
         for date in future {
             let slot = ceil(date.timeIntervalSince(now) / step) * step
-            let next = kind == .planets ? date : now.addingTimeInterval(slot)
+            let next = now.addingTimeInterval(slot)
             if dates.last != next {
                 dates.append(next)
             }
@@ -45,9 +44,6 @@ enum WidgetTimelinePlan {
                 .filter { !$0.isPaused }.compactMap(\.finish).max()
         case .industryList:
             snapshot.jobs.prefix(rowLimit).filter { $0.status == .active }.map(\.end).max()
-        case .planets:
-            snapshot.planetRows.prefix(rowLimit).flatMap { $0.planets ?? [] }
-                .compactMap { $0.cycle(at: now)?.end }.max()
         default: nil
         }
         if let progressEnd {
@@ -59,6 +55,22 @@ enum WidgetTimelinePlan {
             }
         }
         return Array(Set(dates).sorted().prefix(maximumEntries))
+    }
+
+    // The system advances the timer rings. Only a color change requires a
+    // new view. Coalesce dense transitions at the last event in each bucket
+    // so a colony is never marked expired early.
+    private static func planetDates(in snapshot: WidgetSnapshot, rowLimit: Int, at now: Date) -> [Date] {
+        let until = now.addingTimeInterval(WidgetSyncSource.planets.interval)
+        let changes = Set(snapshot.planetRows.prefix(rowLimit).flatMap { $0.planets ?? [] }
+            .compactMap { $0.cycle(at: now) }
+            .flatMap { [$0.start.addingTimeInterval($0.duration * 0.9), $0.end] }
+            .filter { $0 > now && $0 <= until })
+        if changes.count <= 4 { return [now] + changes.sorted() }
+        let groups = Dictionary(grouping: changes) {
+            ceil($0.timeIntervalSince(now) / (15 * 60))
+        }
+        return [now] + groups.values.compactMap { $0.max() }.sorted()
     }
 
     static func reloadDate(

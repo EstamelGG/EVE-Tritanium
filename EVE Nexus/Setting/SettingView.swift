@@ -290,6 +290,7 @@ struct SettingView: View {
     @ObservedObject var databaseManager: DatabaseManager
     var isLaboratory = false
     @State private var showingLaboratory = false
+    @State private var showingCloudSync = false
     @State private var showingWidgetSettings = false
     @State private var isCleaningCache = false
     @State private var isCleaningCharacterDatabase = false
@@ -416,6 +417,15 @@ struct SettingView: View {
     private func updateSettingGroups() {
         if isLaboratory {
             settingGroups = [
+                SettingGroup(
+                    header: cloudText("data"),
+                    items: [
+                        SettingItem(
+                            title: cloudText("title"), detail: cloudText("subtitle"),
+                            icon: "icloud", action: { showingCloudSync = true }
+                        ),
+                    ]
+                ),
                 createDiagnosticsGroup(),
                 createLogsGroup(),
                 createDataRepairGroup(),
@@ -439,7 +449,7 @@ struct SettingView: View {
             items: [
                 SettingItem(
                     title: NSLocalizedString("Main_Setting_Laboratory_Settings", comment: "实验室设置"),
-                    detail: NSLocalizedString("Main_Setting_Laboratory_Detail", comment: "诊断、调试与数据修复"),
+                    detail: NSLocalizedString("Main_Setting_Laboratory_Detail", comment: "云同步、诊断、调试与数据修复"),
                     icon: "chevron.right",
                     action: { showingLaboratory = true }
                 ),
@@ -510,11 +520,14 @@ struct SettingView: View {
     }
 
     private struct CorporationAffairsToggle: View {
-        @AppStorage("showCorporationAffairs") private var showCorporationAffairs: Bool = false
+        @AppStorage(HomeFeaturePreferences.corporationKey) private var showCorporationAffairs: Bool = false
 
         var body: some View {
             HStack {
-                Toggle(isOn: $showCorporationAffairs) {
+                Toggle(isOn: Binding(get: { showCorporationAffairs }, set: { value in
+                    showCorporationAffairs = value
+                    CloudCollection.homeFeatures.localDataChanged()
+                })) {
                     VStack(alignment: .leading) {
                         Text(
                             NSLocalizedString("Main_Setting_Show_Corporation_Affairs", comment: "")
@@ -955,6 +968,9 @@ struct SettingView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .navigationDestination(isPresented: $showingCloudSync) {
+            CloudSyncView()
+        }
         .navigationDestination(isPresented: $showingLaboratory) {
             // 类型擦除避免共享页面容器的递归泛型展开。
             AnyView(SettingView(databaseManager: databaseManager, isLaboratory: true))

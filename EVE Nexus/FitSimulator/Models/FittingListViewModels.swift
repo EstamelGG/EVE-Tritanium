@@ -195,6 +195,8 @@ final class LocalFittingViewModel: ObservableObject {
         let fittingsDirectory = documentsDirectory.appendingPathComponent("Fitting")
         var deleted: Set<String> = []
         errorMessage = nil
+        CloudCollection.fittings.fileLock.lock()
+        defer { CloudCollection.fittings.fileLock.unlock() }
         for fileName in Set(fileNames).sorted() {
             do {
                 let fileURL = fittingsDirectory.appendingPathComponent(fileName)
@@ -205,6 +207,9 @@ final class LocalFittingViewModel: ObservableObject {
             } catch {
                 Logger.error("删除装配文件失败 \(fileName): \(error.localizedDescription)")
             }
+        }
+        if !deleted.isEmpty {
+            CloudCollection.fittings.localDataChanged()
         }
         if deleted.count != Set(fileNames).count {
             errorMessage = NSLocalizedString("Error_Delete_Fitting", comment: "")

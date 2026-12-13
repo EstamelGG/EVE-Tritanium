@@ -94,7 +94,7 @@ struct NexusWidgetView: View {
     @ViewBuilder
     private func content(_ snapshot: WidgetSnapshot, size: CGSize) -> some View {
         let rowHeight = min(52, max(0, size.height - rowSpacing * CGFloat(rowLimit - 1)) / CGFloat(rowLimit))
-        let dataRows = WidgetRows(date: entry.date, locale: locale)
+        let dataRows = WidgetRows(date: entry.date, locale: locale, staticPreview: previewFamily != nil)
         switch kind {
         case .market:
             if snapshot.market.isEmpty {

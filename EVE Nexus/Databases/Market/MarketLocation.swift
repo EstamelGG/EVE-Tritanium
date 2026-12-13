@@ -43,12 +43,12 @@ enum MarketLocation: Equatable, Codable {
 
     /// 从持久化字符串解析（兼容旧格式 "region_id:-103..."，负数同样解析为建筑）
     init?(persistedString: String) {
-        let components = persistedString.split(separator: "_")
-        guard components.count == 3, components[1] == "id" else { return nil }
-        if components[0] == "region", let id = Int(components[2]) {
+        let components = persistedString.split(omittingEmptySubsequences: false) { $0 == "_" || $0 == ":" }
+        guard components.count == 3, components[1] == "id", let id = Int(components[2]), id != Int.min else { return nil }
+        if components[0] == "region" {
             self.init(virtualRegionID: id)
-        } else if components[0] == "structure", let id = Int64(components[2]) {
-            self = .structure(id)
+        } else if components[0] == "structure", id > 0 {
+            self = .structure(Int64(id))
         } else {
             return nil
         }

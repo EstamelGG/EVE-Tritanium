@@ -1,0 +1,196 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "scope": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Full sync includes skill plans, fittings, market watchlists and structures, attribute comparisons, favorite killmails and home settings."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Полная синхронизация включает планы навыков, оснащения, рыночные списки и сооружения, сравнения характеристик, избранные отчёты об уничтожении и настройки главного экрана."}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"完整同步包括技能计划、本地装配、市场关注列表、市场建筑、属性对比、击杀收藏和首页设置。"}}
+    }},
+    "status": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Sync status"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Состояние синхронизации"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"同步状态"}}
+    }},
+    "syncing": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Syncing…"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Синхронизация…"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"同步中…"}}
+    }},
+    "synced": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Synced"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Синхронизировано"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"已同步"}}
+    }},
+    "incomplete": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Incomplete"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Не завершено"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"未完成"}}
+    }},
+    "pending": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Pending"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Ожидание"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"等待同步"}}
+    }},
+    "updateRequired": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"App update required"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Требуется обновление приложения"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"请更新应用"}}
+    }},
+    "newerDocuments": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"%@ uses a newer format. Update the app to read and sync this data."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Для данных «%@» используется новый формат. Обновите приложение для чтения и синхронизации."}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"「%@」使用了更高版本的数据格式，请更新应用后再读取和同步。"}}
+    }},
+    "title": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Cloud Sync"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Облачная синхронизация"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"云同步"}}
+    }},
+    "subtitle": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Sync character access and personal data"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Доступ к персонажам и личные данные"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"同步人物授权和个人数据"}}
+    }},
+    "data": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Personal data"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Личные данные"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"个人数据"}}
+    }},
+    "enabled": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Enable Cloud Sync"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Включить синхронизацию"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"启用云同步"}}
+    }},
+    "tokens": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"ESI credentials"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Учётные данные ESI"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"ESI 凭据"}}
+    }},
+    "tokensSubtitle": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Sync ESI tokens for characters you’ve signed in with"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Синхронизировать токены ESI авторизованных персонажей"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"同步已经登陆的角色的 ESI Token"}}
+    }},
+    "verify": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Allow iCloud Keychain to sync your ESI refresh tokens."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Разрешите синхронизацию токенов обновления ESI через Связку ключей iCloud."}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"验证身份后，允许通过 iCloud 钥匙串同步人物的 ESI Refresh Token。"}}
+    }},
+    "authFailed": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Identity verification did not finish. Token sync is off."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Личность не подтверждена. Синхронизация токенов выключена."}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"未完成身份验证，ESI Token 同步保持关闭。"}}
+    }},
+    "plans": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Skill plans"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Планы навыков"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"技能计划"}}
+    }},
+    "fittings": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Local fittings"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Локальные оснащения"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"本地装配"}}
+    }},
+    "market": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Market watchlists"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Списки наблюдения за рынком"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"市场关注列表"}}
+    }},
+    "marketStructures": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Saved market structures"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Сохранённые торговые сооружения"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"已保存的市场建筑"}}
+    }},
+    "attributes": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Attribute comparison lists"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Списки сравнения атрибутов"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"属性关注列表"}}
+    }},
+    "killmails": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Killboard favorites"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Избранные отчёты об уничтожении"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"KB 关注列表"}}
+    }},
+    "homeFeatures": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Home feature visibility and pins"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Видимость и закрепление функций на главной"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"首页功能开关与置顶"}}
+    }},
+    "marketLimit": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Merged market watchlist exceeds %ld item types. Remove some items and retry."}},
+      "ru":{"stringUnit":{"state":"translated","value":"В объединённом списке рынка больше %ld видов предметов. Сократите список и повторите попытку."}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"市场关注列表合并后超过 %ld 种物品，请精简列表后重试。"}}
+    }},
+    "backups": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Conflict backups"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Копии при конфликтах"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"冲突备份"}}
+    }},
+    "cloudVersion": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"iCloud"}},
+      "ru":{"stringUnit":{"state":"translated","value":"iCloud"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"云端"}}
+    }},
+    "localVersion": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"This device"}},
+      "ru":{"stringUnit":{"state":"translated","value":"На устройстве"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"本机"}}
+    }},
+    "replace": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Restore this backup? The current version will be backed up first."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Восстановить копию? Текущая версия будет сохранена."}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"恢复这份备份？替换前会备份当前版本。"}}
+    }},
+    "restore": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Restore"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Восстановить"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"恢复"}}
+    }},
+    "restoreFailed": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Couldn’t restore the backup. Try again."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Не удалось восстановить копию. Повторите попытку."}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"恢复失败，请重试。"}}
+    }},
+    "now": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Sync now"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Синхронизировать сейчас"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"立即同步"}}
+    }},
+    "last": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Last successful check"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Последняя успешная проверка"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"上次检查成功"}}
+    }},
+    "changed": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Apple Account changed. Sync paused. To use this account, switch Cloud Sync off and on again."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Аккаунт Apple изменился. Синхронизация приостановлена. Чтобы использовать этот аккаунт, выключите и снова включите синхронизацию."}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"Apple 账户已更换，云同步已暂停。如需使用新账户，请关闭后重新开启云同步。"}}
+    }},
+    "unavailable": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Cannot connect to iCloud. Check your account and connection."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Нет доступа к iCloud. Проверьте аккаунт и подключение к сети."}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"无法连接 iCloud，请检查 Apple 账户登录状态和网络连接。"}}
+    }},
+    "keychainError": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Could not read the synced credentials. Check iCloud Keychain."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Не удалось прочитать токены. Проверьте Связку ключей iCloud."}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"无法读取同步的凭据，请检查 iCloud 钥匙串。"}}
+    }},
+    "failed": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Could not sync %@. Try again."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Не удалось синхронизировать %@. Повторите попытку."}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"%@同步失败，请重试。"}}
+    }},
+    "result": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"Restored access for %ld. Kept local sign-ins for %ld."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Восстановлено персонажей: %ld. Сохранено отдельных авторизаций: %ld."}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"已恢复 %ld 个人物，另有 %ld 个人物保留本机独立授权。"}}
+    }},
+    "tokenFailures": {"extractionState":"manual","localizations":{
+      "en":{"stringUnit":{"state":"translated","value":"ESI token sync failures (%ld). Retry or sign in again."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Ошибка синхронизации токенов у %ld персонажей. Повторите попытку или войдите снова."}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"%ld 个人物的授权同步失败，请重试或重新登录。"}}
+    }}
+  },
+  "version": "1.0"
+}

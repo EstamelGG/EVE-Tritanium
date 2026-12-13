@@ -131,6 +131,9 @@ struct MarketQuickbarView: View {
             .task {
                 quickbars = MarketQuickbarManager.shared.loadQuickbars()
             }
+            .onReceive(NotificationCenter.default.publisher(for: CloudCollection.market.didChange)) { _ in
+                quickbars = MarketQuickbarManager.shared.loadQuickbars()
+            }
     }
 
     /// 列表主体：长按拖动排序（onMove），导航/滑动/长按菜单

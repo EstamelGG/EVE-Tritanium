@@ -20,16 +20,11 @@ struct ShipRepairStatsView: View {
             return (0, 0, 0)
         }
         let shieldBonus = module.attributesByName["shieldBonus"] ?? 0
-        var armorBonus = module.attributesByName["armorDamageAmount"] ?? 0
+        let armorBonus = FittingRepairStatistics.armorRepairAmount(
+            attributes: module.attributesByName, groupID: module.groupID,
+            chargeQuantity: module.charge?.chargeQuantity
+        )
         let hullBonus = module.attributesByName["structureDamageAmount"] ?? 0
-
-        // 处理特殊装备: 辅助装甲维修器 (GroupID: 1199)
-        if module.groupID == 1199 {
-            if let charge = module.charge, let chargeQty = charge.chargeQuantity, chargeQty > 0 {
-                let multiplier = module.attributesByName["chargedArmorDamageMultiplier"] ?? 1.0
-                armorBonus *= multiplier
-            }
-        }
 
         return (shieldBonus, armorBonus, hullBonus)
     }

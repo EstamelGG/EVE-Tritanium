@@ -9,12 +9,12 @@ struct ContentView: View {
     @StateObject var viewModel = MainViewModel()
     @ObservedObject var databaseManager: DatabaseManager
     @AppStorage("currentCharacterId") var currentCharacterId: Int = 0
-    @AppStorage("showCorporationAffairs") var showCorporationAffairs: Bool = false
+    @AppStorage(HomeFeaturePreferences.corporationKey) var showCorporationAffairs: Bool = false
     @AppStorage("lastVersion") var lastVersion: String = ""
 
     // 功能自定义相关状态
-    @AppStorage("hiddenFeatures") var hiddenFeaturesData: Data = .init()
-    @AppStorage("pinnedFeatures") var pinnedFeaturesData: Data = .init()
+    @AppStorage(HomeFeaturePreferences.hiddenKey) var hiddenFeaturesData: Data = .init()
+    @AppStorage(HomeFeaturePreferences.pinnedKey) var pinnedFeaturesData: Data = .init()
     @State var isCustomizeMode: Bool = false
     @State var hiddenFeatures: Set<String> = []
     @State var pinnedFeatures: [String] = [] // 使用数组保持顺序
@@ -147,6 +147,12 @@ struct ContentView: View {
 
             // 检查应用版本更新
             checkAppVersionUpdate()
+        }
+        .onChange(of: hiddenFeaturesData) { _, _ in
+            loadHiddenFeatures()
+        }
+        .onChange(of: pinnedFeaturesData) { _, _ in
+            loadPinnedFeatures()
         }
         .onReceive(
             NotificationCenter.default.publisher(for: NSNotification.Name("LanguageChanged"))

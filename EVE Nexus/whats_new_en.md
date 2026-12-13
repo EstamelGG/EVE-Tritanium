@@ -560,3 +560,10 @@ Fixes & Improvements:
 5. Added dynamic text sizing. Choose from three font sizes in Appearance settings: Smaller, Normal, and Larger.
 6. Market watchlists now show historical trend thumbnails.
 7. Attribute comparison now supports comparing attributes in a table.
+
+# v1.16 December 13, 2026
+
+1. Added Cloud Sync under Settings → Laboratory Settings. Enable it to sync all personal data. ESI token sync has a separate switch. Both switches are off by default.
+2. Added image export for item and blueprint details, including item renders, descriptions, attributes, and blueprint industry information.
+3. Added image export for LP store categories, showing each offer’s required currencies and materials.
+4. Fixed the fitting simulator’s equipment list not showing the increased repair amount for loaded Ancillary Armor Repairers.

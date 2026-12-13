@@ -1,14 +1,34 @@
 import Foundation
 import SwiftUI
 
+enum HomeFeaturePreferences {
+    static let hiddenKey = "hiddenFeatures"
+    static let pinnedKey = "pinnedFeatures"
+    static let corporationKey = "showCorporationAffairs"
+
+    static func hiddenIDs(from data: Data) throws -> Set<String> {
+        guard !data.isEmpty else { return [] }
+        return try JSONDecoder().decode(Set<String>.self, from: data)
+    }
+
+    static func canHide(_ id: String) -> Bool {
+        FeatureRegistry.descriptor(forRaw: id)?.participatesInHiding == true
+    }
+
+    static func pinnedIDs(from data: Data) throws -> [String] {
+        guard !data.isEmpty else { return [] }
+        return try JSONDecoder().decode([String].self, from: data)
+    }
+
+    static func canPin(_ id: String) -> Bool {
+        FeatureRegistry.descriptor(forRaw: id)?.showSelectionCircle == true
+    }
+}
+
 extension ContentView {
     func loadHiddenFeatures() {
         do {
-            if !hiddenFeaturesData.isEmpty {
-                hiddenFeatures = try JSONDecoder().decode(
-                    Set<String>.self, from: hiddenFeaturesData
-                )
-            }
+            hiddenFeatures = try HomeFeaturePreferences.hiddenIDs(from: hiddenFeaturesData)
         } catch {
             Logger.error("加载隐藏功能列表失败: \(error)")
             hiddenFeatures = []
@@ -18,6 +38,7 @@ extension ContentView {
     func saveHiddenFeatures() {
         do {
             hiddenFeaturesData = try JSONEncoder().encode(hiddenFeatures)
+            CloudCollection.homeFeatures.localDataChanged()
         } catch {
             Logger.error("保存隐藏功能列表失败: \(error)")
         }
@@ -25,11 +46,7 @@ extension ContentView {
 
     func loadPinnedFeatures() {
         do {
-            if !pinnedFeaturesData.isEmpty {
-                pinnedFeatures = try JSONDecoder().decode(
-                    [String].self, from: pinnedFeaturesData
-                )
-            }
+            pinnedFeatures = try HomeFeaturePreferences.pinnedIDs(from: pinnedFeaturesData)
         } catch {
             Logger.error("加载置顶功能列表失败: \(error)")
             pinnedFeatures = []
@@ -39,6 +56,7 @@ extension ContentView {
     func savePinnedFeatures() {
         do {
             pinnedFeaturesData = try JSONEncoder().encode(pinnedFeatures)
+            CloudCollection.homeFeatures.localDataChanged()
         } catch {
             Logger.error("保存置顶功能列表失败: \(error)")
         }

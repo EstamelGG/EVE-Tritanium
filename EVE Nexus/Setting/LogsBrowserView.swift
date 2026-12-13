@@ -4,6 +4,8 @@ import PulseUI
 import SwiftUI
 
 struct LogsBrowserView: View {
+    @Environment(\.scenePhase) private var scenePhase
+
     /// 使用 Logger 的 store 来显示日志
     private var loggerStore: LoggerStore {
         Logger.shared.loggerStore
@@ -16,5 +18,12 @@ struct LogsBrowserView: View {
         ConsoleView(store: loggerStore, mode: .all)
             .navigationTitle(NSLocalizedString("Main_Setting_Logs_Browser_Title", comment: ""))
             .navigationBarTitleDisplayMode(.large)
+            .task(id: scenePhase) {
+                guard scenePhase == .active else { return }
+                while !Task.isCancelled {
+                    Logger.importWidgetLogs()
+                    try? await Task.sleep(for: .seconds(5))
+                }
+            }
     }
 }

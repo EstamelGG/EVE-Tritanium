@@ -144,6 +144,7 @@ struct LocalFittingItem: Codable {
 }
 
 struct LocalFitting: Codable {
+    private(set) var schemaVersion = DocumentSchema.current
     let description: String
     let fitting_id: UUID
     let items: [LocalFittingItem]
@@ -156,7 +157,7 @@ struct LocalFitting: Codable {
     let environment_type_id: Int? // 环境typeId（可选）
 
     private enum CodingKeys: String, CodingKey {
-        case description, fitting_id, items, name, ship_type_id, drones, fighters, cargo
+        case schemaVersion, description, fitting_id, items, name, ship_type_id, drones, fighters, cargo
         case implants, environment_type_id
     }
 
@@ -184,15 +185,16 @@ struct LocalFitting: Codable {
         self.environment_type_id = environment_type_id
     }
 
-    /// 兼容解码：新版 fitting_id 为 UUID 字符串；旧版为时间戳 Int，
-    /// 解码时生成新 UUID（持久化层检测到文件名与新 ID 不一致时会重写迁移）
     init(from decoder: Decoder) throws {
+        try DocumentSchema.check(decoder)
         let container = try decoder.container(keyedBy: CodingKeys.self)
         description = try container.decode(String.self, forKey: .description)
         if let uuid = try? container.decode(UUID.self, forKey: .fitting_id) {
             fitting_id = uuid
+        } else if let legacy = try? container.decode(Int64.self, forKey: .fitting_id) {
+            fitting_id = .legacyDocumentID("fitting:\(legacy)")
         } else {
-            fitting_id = UUID()
+            throw CocoaError(.fileReadCorruptFile)
         }
         items = try container.decode([LocalFittingItem].self, forKey: .items)
         name = try container.decode(String.self, forKey: .name)

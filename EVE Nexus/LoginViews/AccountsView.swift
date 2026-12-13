@@ -495,6 +495,10 @@ struct AccountsView: View {
         ) { notification in
             // 同步 token 过期状态（后台 API 调用触发 token 过期/恢复时实时更新 UI）
             if let character = notification.userInfo?["character"] as? EVECharacterInfo {
+                if !viewModel.characters.contains(where: { $0.CharacterID == character.CharacterID }) {
+                    viewModel.characters.append(character)
+                    Task { await viewModel.loadCharacterPortrait(characterId: character.CharacterID) }
+                }
                 if character.refreshTokenExpired {
                     expiredTokenCharacters.insert(character.CharacterID)
                 } else {

@@ -42,10 +42,12 @@ enum AttributeCompareMarketPolicy {
 
 /// 属性对比列表项目
 struct AttributeCompare: Identifiable, Codable {
+    private(set) var schemaVersion = DocumentSchema.current
     let id: UUID
     var name: String
     var items: [AttributeCompareItem]
     var lastUpdated: Date
+    var revisions: WatchlistRevisions?
 
     init(
         id: UUID = UUID(), name: String, items: [AttributeCompareItem] = []
@@ -54,6 +56,16 @@ struct AttributeCompare: Identifiable, Codable {
         self.name = name
         self.items = items
         lastUpdated = Date()
+    }
+
+    init(from decoder: Decoder) throws {
+        try DocumentSchema.check(decoder)
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        items = try container.decode([AttributeCompareItem].self, forKey: .items)
+        lastUpdated = try container.decode(Date.self, forKey: .lastUpdated)
+        revisions = try container.decodeIfPresent(WatchlistRevisions.self, forKey: .revisions)
     }
 }
 
@@ -90,14 +102,14 @@ class AttributeCompareManager {
     }
 
     func saveCompare(_ compare: AttributeCompare) {
+        CloudCollection.attributes.fileLock.lock()
+        defer { CloudCollection.attributes.fileLock.unlock() }
         let fileName = "attribute_compare_\(compare.id).json"
         let fileURL = compareDirectory.appendingPathComponent(fileName)
 
         do {
-            let encoder = JSONEncoder()
-            encoder.dateEncodingStrategy = .formatted(DateFormatter.iso8601Full)
-            let data = try encoder.encode(compare)
-            try data.write(to: fileURL)
+            try compare.saveWatchlist(to: fileURL)
+            CloudCollection.attributes.localDataChanged()
             Logger.debug("保存属性对比列表成功: \(fileName)")
         } catch {
             Logger.error("保存属性对比列表失败: \(error)")
@@ -105,6 +117,8 @@ class AttributeCompareManager {
     }
 
     func loadCompares() -> [AttributeCompare] {
+        CloudCollection.attributes.fileLock.lock()
+        defer { CloudCollection.attributes.fileLock.unlock() }
         let fileManager = FileManager.default
 
         do {
@@ -127,7 +141,6 @@ class AttributeCompareManager {
                     return try decoder.decode(AttributeCompare.self, from: data)
                 } catch {
                     Logger.error("读取属性对比列表失败: \(error)")
-                    try? FileManager.default.removeItem(at: url)
                     return nil
                 }
             }
@@ -145,9 +158,8 @@ class AttributeCompareManager {
 
     /// 保存手动拖动排序
     func saveManualOrder(_ compares: [AttributeCompare]) {
-        UserDefaults.standard.set(
-            compares.map(\.id.uuidString), forKey: Self.manualOrderKey
-        )
+        CloudCollection.attributes.saveOrder(compares.map(\.id.uuidString))
+        CloudCollection.attributes.localDataChanged()
     }
 
     /// 应用手动排序：已记录顺序的按记录排，未记录的（新列表）按更新时间升序追加在末尾
@@ -168,11 +180,14 @@ class AttributeCompareManager {
     }
 
     func deleteCompare(_ compare: AttributeCompare) {
+        CloudCollection.attributes.fileLock.lock()
+        defer { CloudCollection.attributes.fileLock.unlock() }
         let fileName = "attribute_compare_\(compare.id).json"
         let fileURL = compareDirectory.appendingPathComponent(fileName)
 
         do {
             try FileManager.default.removeItem(at: fileURL)
+            CloudCollection.attributes.localDataChanged()
             Logger.debug("删除属性对比列表成功: \(fileName)")
         } catch {
             Logger.error("删除属性对比列表失败: \(error)")

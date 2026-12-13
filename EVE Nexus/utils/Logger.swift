@@ -20,8 +20,19 @@ class Logger {
 
     /// 静态初始化方法，应在应用启动时调用
     static func configure() {
-        // Pulse 会在首次访问 LoggerStore 时自动初始化
-        // 不需要额外的配置
+        importWidgetLogs()
+    }
+
+    static func importWidgetLogs(from buffer: WidgetLogBuffer = .shared) {
+        DispatchQueue.global(qos: .utility).async {
+            do {
+                for entry in try buffer.drain() {
+                    entry.store(in: shared.loggerStore, source: "Extension")
+                }
+            } catch {
+                warning("读取小组件日志失败: \(WidgetLog.reason(error))")
+            }
+        }
     }
 
     private init() {
@@ -285,5 +296,24 @@ class Logger {
 
     deinit {
         NotificationCenter.default.removeObserver(self)
+    }
+}
+
+extension WidgetLog {
+    func emit() {
+        store(in: Logger.shared.loggerStore, source: "App")
+    }
+
+    func store(in store: LoggerStore, source: String) {
+        let pulseLevel: LoggerStore.Level = switch level {
+        case .debug: .debug
+        case .info: .info
+        case .warning: .warning
+        case .error: .error
+        }
+        store.storeMessage(
+            createdAt: date, label: "com.eve.nexus.widget", level: pulseLevel,
+            message: "[Widget][\(source)] \(message)", file: file, function: function, line: line
+        )
     }
 }

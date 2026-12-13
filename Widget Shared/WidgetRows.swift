@@ -4,6 +4,7 @@ import WidgetKit
 struct WidgetRows {
     let date: Date
     var locale = WidgetLocalization.locale
+    var staticPreview = false
 
     func skill(
         _ character: WidgetCharacter, height: CGFloat, portrait: some View, name: some View,
@@ -104,19 +105,38 @@ struct WidgetRows {
         let cycle = planet.cycle(at: date)
         let progress = planet.extractorProgress(at: date)
         let isExpired = progress == 1
-        let iconSize = showsProgress ? max(1, size - 6) : size
+        let iconSize = showsProgress ? max(1, size * 0.74) : size
         let activeCycle = cycle.flatMap { $0.duration > 0 && !isExpired ? $0 : nil }
         let accessibilityValue: Text = if showsProgress, planet.hasExtractor, let activeCycle {
-            Text(
-                .dateRange(endingAt: activeCycle.end),
-                format: .components(style: .narrow, fields: [.day, .hour, .minute])
-            )
+            Text(activeCycle.end, format: .dateTime.month().day().hour().minute())
         } else if showsProgress, planet.hasExtractor, isExpired {
             Text(1, format: .percent)
         } else {
             Text("")
         }
         return ZStack {
+            if showsProgress, let progress {
+                let color = PlanetaryExtractorProgressColors.fill(isExpired: isExpired, remainingFraction: 1 - progress)
+                if let activeCycle, !staticPreview {
+                    ProgressView(timerInterval: activeCycle.start ... activeCycle.end, countsDown: false) {
+                        EmptyView()
+                    } currentValueLabel: {
+                        EmptyView()
+                    }
+                    .progressViewStyle(.circular)
+                    .tint(color)
+                    .frame(width: size, height: size)
+                    .widgetAccentable(progress >= 0.9)
+                } else {
+                    // ImageRenderer has no WidgetKit clock. Freeze the ring at
+                    // the preview date, and draw a full ring for expired cycles.
+                    Circle().strokeBorder(.secondary.opacity(0.2), lineWidth: 2)
+                    ringSegment(0, progress, lineWidth: 2)
+                        .stroke(color, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                        .widgetAccentable(progress >= 0.9)
+                }
+            }
             WidgetIcon(
                 data: nil,
                 symbol: "globe",
@@ -124,20 +144,6 @@ struct WidgetRows {
                 fallbackAsset: planet.iconAsset ?? NexusWidgetKind.planets.iconAsset
             )
             .clipShape(.circle)
-            if showsProgress, let progress {
-                let stroke = StrokeStyle(lineWidth: 2, lineCap: .round)
-                ringSegment(0, 1, lineWidth: 2)
-                    .stroke(.secondary.opacity(0.2), style: stroke)
-                ringSegment(0, progress, lineWidth: 2)
-                    .stroke(
-                        PlanetaryExtractorProgressColors.fill(
-                            isExpired: isExpired, remainingFraction: 1 - progress
-                        ),
-                        style: stroke
-                    )
-                    .rotationEffect(.degrees(-90))
-                    .widgetAccentable(progress >= 0.9)
-            }
         }
         .frame(width: size, height: size)
         .accessibilityElement(children: .ignore)

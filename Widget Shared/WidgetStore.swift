@@ -28,6 +28,9 @@ struct WidgetRecord: Codable {
     var attemptedAt: Date
     var retryAfter: Date
     var failure: WidgetRefreshFailure?
+    // App colony lists and individual details have different cache lifetimes.
+    var planetListDate: Date?
+    var planetDetailDates: [Int: Date]?
 }
 
 struct WidgetResource: Hashable {

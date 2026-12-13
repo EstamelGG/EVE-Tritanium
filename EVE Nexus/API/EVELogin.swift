@@ -353,6 +353,7 @@ class EVELogin {
     private var session: URLSession!
     private let charactersKey = "EVECharacters"
     private let characterOrderKey = "EVECharacterOrder"
+    private let characterWriteLock = NSLock()
     private let databaseManager: DatabaseManager
 
     private static let defaultConfig = ESIConfig(
@@ -402,12 +403,20 @@ class EVELogin {
 
     /// 保存角色信息
     func saveCharacterInfo(_ character: EVECharacterInfo) async throws {
+        try characterWriteLock.withLock {
+            try storeCharacterInfo(character)
+        }
+        Task { @MainActor in
+            WidgetRefreshService.shared.reconcileCharacters()
+        }
+    }
+
+    private func storeCharacterInfo(_ character: EVECharacterInfo) throws {
         Logger.info(
             "开始保存角色信息 - 角色: \(character.CharacterName) (\(character.CharacterID))"
         )
 
-        var characters = loadCharacters()
-        var isNewCharacter = false
+        var characters = try readCharacters()
 
         // 检查是否已存在该角色
         if let index = characters.firstIndex(where: {
@@ -429,33 +438,15 @@ class EVELogin {
                     lastTokenUpdateTime: Date()
                 )
             )
-            isNewCharacter = true
             Logger.info("添加新角色信息")
         }
 
         // 保存到 UserDefaults
-        if let encodedData = try? JSONEncoder().encode(characters) {
-            Logger.info(
-                "正在缓存个人信息数据, key: \(charactersKey), 数据大小: \(encodedData.count) bytes"
-            )
-            UserDefaults.standard.set(encodedData, forKey: charactersKey)
-        }
-
-        // 如果是新角色，更新角色顺序
-        if isNewCharacter {
-            // 获取现有的角色顺序
-            var characterOrder =
-                UserDefaults.standard.array(forKey: characterOrderKey) as? [Int] ?? []
-            // 将新角色添加到顺序列表末尾
-            characterOrder.append(character.CharacterID)
-            // 保存更新后的顺序
-            Logger.info(
-                "正在缓存角色顺序数据, key: \(characterOrderKey), 数据大小: \(characterOrder.count) bytes"
-            )
-            UserDefaults.standard.set(characterOrder, forKey: characterOrderKey)
-        }
-        Task { @MainActor in
-            WidgetRefreshService.shared.reconcileCharacters()
+        let encodedData = try JSONEncoder().encode(characters)
+        UserDefaults.standard.set(encodedData, forKey: charactersKey)
+        let order = characters.map(\.character.CharacterID)
+        if UserDefaults.standard.array(forKey: characterOrderKey) as? [Int] != order {
+            UserDefaults.standard.set(order, forKey: characterOrderKey)
         }
     }
 
@@ -536,56 +527,38 @@ class EVELogin {
 
     /// 加载保存的角色列表
     func loadCharacters() -> [CharacterAuth] {
-        guard let data = UserDefaults.standard.data(forKey: charactersKey) else {
-            return []
-        }
-
         do {
-            var characters = try JSONDecoder().decode([CharacterAuth].self, from: data)
-
-            // 获取保存的顺序
-            if let savedOrder = UserDefaults.standard.array(forKey: characterOrderKey) as? [Int] {
-                // 创建一个字典，用于快速查找角色
-                let characterDict = Dictionary(
-                    uniqueKeysWithValues: characters.map { ($0.character.CharacterID, $0) }
-                )
-
-                // 按保存的顺序重新排列角色
-                characters = savedOrder.compactMap { characterDict[$0] }
-
-                // 添加可能存在的新角色（不在已保存顺序中的角色）
-                let savedCharacterIds = Set(savedOrder)
-                let unsortedCharacters = characters.filter {
-                    !savedCharacterIds.contains($0.character.CharacterID)
-                }
-                characters.append(contentsOf: unsortedCharacters)
-            }
-
-            return characters
+            return try readCharacters()
         } catch {
             Logger.error("加载角色信息失败: \(error)")
             return []
         }
     }
 
+    private func readCharacters() throws -> [CharacterAuth] {
+        guard let data = UserDefaults.standard.data(forKey: charactersKey) else { return [] }
+        let characters = try JSONDecoder().decode([CharacterAuth].self, from: data)
+        let savedOrder = UserDefaults.standard.array(forKey: characterOrderKey) as? [Int] ?? []
+        var byID = Dictionary(
+            characters.map { ($0.character.CharacterID, $0) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let ordered = savedOrder.compactMap { byID.removeValue(forKey: $0) }
+        return ordered + characters.compactMap { byID.removeValue(forKey: $0.character.CharacterID) }
+    }
+
     /// 移除角色
     func removeCharacter(characterId: Int) {
         Logger.info("开始移除角色 (ID: \(characterId))")
 
-        // 1. 从 UserDefaults 中移除角色信息
-        var characters = loadCharacters()
-        characters.removeAll { $0.character.CharacterID == characterId }
-
-        if let encodedData = try? JSONEncoder().encode(characters) {
-            Logger.info("正在更新角色列表缓存, key: \(charactersKey)")
-            UserDefaults.standard.set(encodedData, forKey: charactersKey)
+        characterWriteLock.withLock {
+            guard var characters = try? readCharacters() else { return }
+            characters.removeAll { $0.character.CharacterID == characterId }
+            if let encodedData = try? JSONEncoder().encode(characters) {
+                UserDefaults.standard.set(encodedData, forKey: charactersKey)
+                UserDefaults.standard.set(characters.map(\.character.CharacterID), forKey: characterOrderKey)
+            }
         }
-
-        // 2. 从角色顺序列表中移除
-        var characterOrder = UserDefaults.standard.array(forKey: characterOrderKey) as? [Int] ?? []
-        characterOrder.removeAll { $0 == characterId }
-        Logger.info("正在更新角色顺序缓存, key: \(characterOrderKey)")
-        UserDefaults.standard.set(characterOrder, forKey: characterOrderKey)
 
         // 3. 清除 AuthTokenManager 中的缓存
         Task {
@@ -632,7 +605,9 @@ class EVELogin {
         Logger.info(
             "正在缓存角色顺序数据, key: \(characterOrderKey), 数据大小: \(uniqueCharacterIds.count) bytes"
         )
-        UserDefaults.standard.set(uniqueCharacterIds, forKey: characterOrderKey)
+        characterWriteLock.withLock {
+            UserDefaults.standard.set(uniqueCharacterIds, forKey: characterOrderKey)
+        }
         UserDefaults.standard.synchronize()
         Task { @MainActor in
             WidgetRefreshService.shared.reconcileCharacters()
@@ -702,6 +677,8 @@ class EVELogin {
 
     /// 更新角色的 refreshTokenExpired 状态
     func updateCharacterRefreshTokenExpiredStatus(characterId: Int, expired: Bool) {
+        characterWriteLock.lock()
+        defer { characterWriteLock.unlock() }
         var characters = loadCharacters()
         if let index = characters.firstIndex(where: { $0.character.CharacterID == characterId }) {
             var updatedCharacter = characters[index].character

@@ -2,7 +2,7 @@ import SwiftUI
 
 // MARK: - 数据模型
 
-struct MarketStructure: Identifiable, Codable {
+struct MarketStructure: Identifiable, Codable, Equatable {
     var id = UUID()
     let structureId: Int
     let structureName: String
@@ -14,12 +14,17 @@ struct MarketStructure: Identifiable, Codable {
     let security: Double
     let addedDate: Date
     let structureTypeId: Int?
+    var modifiedAt: Date?
+
+    var cloudID: UUID {
+        .legacyDocumentID("marketStructure:\(structureId)")
+    }
 
     init(
         id: UUID = UUID(),
         structureId: Int, structureName: String, characterId: Int, characterName: String,
         systemId: Int, regionId: Int, security: Double, addedDate: Date = Date(),
-        structureTypeId: Int? = nil
+        structureTypeId: Int? = nil, modifiedAt: Date? = nil
     ) {
         self.id = id
         self.structureId = structureId
@@ -31,6 +36,7 @@ struct MarketStructure: Identifiable, Codable {
         self.security = security
         self.addedDate = addedDate
         self.structureTypeId = structureTypeId
+        self.modifiedAt = modifiedAt
     }
 
     var iconFileName: String {
@@ -59,54 +65,25 @@ class MarketStructureManager: ObservableObject {
     /// 防止重入（非 @Published，仅逻辑控制）
     private var _isRefreshing = false
 
-    private let fileManager = FileManager.default
-    private let documentsDirectory: URL
-    private let structureDirectory: URL
-    private let configFilePath: URL
-
     private init() {
-        documentsDirectory = fileManager.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        structureDirectory = documentsDirectory.appendingPathComponent("Structure_Market")
-        configFilePath = structureDirectory.appendingPathComponent("selected_structures.json")
-
-        createDirectoryIfNeeded()
         loadStructures()
     }
 
-    private func createDirectoryIfNeeded() {
-        if !fileManager.fileExists(atPath: structureDirectory.path) {
-            do {
-                try fileManager.createDirectory(
-                    at: structureDirectory, withIntermediateDirectories: true
-                )
-                Logger.info("创建市场建筑目录: \(structureDirectory.path)")
-            } catch {
-                Logger.error("创建市场建筑目录失败: \(error)")
-            }
-        }
-    }
-
     func loadStructures() {
-        guard fileManager.fileExists(atPath: configFilePath.path) else {
-            structures = []
-            return
-        }
-
         do {
-            let data = try Data(contentsOf: configFilePath)
-            // 不再按 addedDate 排序，保留用户拖动调整后的顺序
-            structures = try JSONDecoder().decode([MarketStructure].self, from: data)
+            structures = try MarketStructureStore.load(root: .documentsDirectory)
             Logger.info("加载了 \(structures.count) 个市场建筑")
         } catch {
             Logger.error("加载市场建筑失败: \(error)")
-            structures = []
         }
     }
 
-    func saveStructures() {
+    private func saveStructures(orderChanged: Bool = false) {
         do {
-            let data = try JSONEncoder().encode(structures)
-            try data.write(to: configFilePath)
+            try MarketStructureStore.save(
+                structures, root: .documentsDirectory, defaults: .standard, orderDate: orderChanged ? Date() : nil
+            )
+            CloudCollection.marketStructures.localDataChanged()
             Logger.info("保存了 \(structures.count) 个市场建筑")
         } catch {
             Logger.error("保存市场建筑失败: \(error)")
@@ -116,13 +93,13 @@ class MarketStructureManager: ObservableObject {
     func addStructure(_ structure: MarketStructure) {
         if !structures.contains(where: { $0.structureId == structure.structureId }) {
             structures.append(structure)
-            saveStructures()
+            saveStructures(orderChanged: true)
         }
     }
 
     func removeStructure(_ structure: MarketStructure) {
         structures.removeAll { $0.id == structure.id }
-        saveStructures()
+        saveStructures(orderChanged: true)
     }
 
     /// 更换建筑所属角色（仅修改本地保存的 characterId/characterName，不刷新 ESI）
@@ -132,6 +109,7 @@ class MarketStructureManager: ObservableObject {
         }
         structures[index].characterId = newCharacterId
         structures[index].characterName = newCharacterName
+        structures[index].modifiedAt = Date()
         saveStructures()
         Logger.info("已更换建筑 \(structureId) 的角色为 \(newCharacterName)(\(newCharacterId))")
     }
@@ -139,18 +117,16 @@ class MarketStructureManager: ObservableObject {
     /// 调整建筑顺序（拖动排序），持久化保存以便在各市场选择器中复用
     func moveStructure(from source: IndexSet, to destination: Int) {
         structures.move(fromOffsets: source, toOffset: destination)
-        saveStructures()
+        saveStructures(orderChanged: true)
     }
 
     /// 强制刷新单个已保存建筑的基本信息
     @MainActor
     func refreshStructureInfo(structureId: Int, characterId: Int) async {
-        guard let index = structures.firstIndex(where: { $0.structureId == structureId }) else {
-            return
-        }
-        structures[index] = await Self.fetchUpdatedStructure(
-            from: structures[index], characterId: characterId
-        )
+        guard let original = structures.first(where: { $0.structureId == structureId }) else { return }
+        let updated = await Self.fetchUpdatedStructure(from: original, characterId: characterId)
+        guard updated != original, let index = structures.firstIndex(of: original) else { return }
+        structures[index] = updated
         saveStructures()
     }
 
@@ -181,8 +157,16 @@ class MarketStructureManager: ObservableObject {
             }
         }
 
-        structures = refreshed
-        saveStructures()
+        var updated = structures
+        for (original, replacement) in zip(current, refreshed) where original != replacement {
+            if let index = updated.firstIndex(of: original) {
+                updated[index] = replacement
+            }
+        }
+        if updated != structures {
+            structures = updated
+            saveStructures()
+        }
         lastStructureInfoRefresh = Date()
         Logger.info("已刷新 \(refreshed.count) 个市场建筑信息")
     }
@@ -210,7 +194,8 @@ class MarketStructureManager: ObservableObject {
                 regionId: systemInfo?.regionId ?? structure.regionId,
                 security: systemInfo?.security ?? structure.security,
                 addedDate: structure.addedDate,
-                structureTypeId: info.type_id
+                structureTypeId: info.type_id,
+                modifiedAt: structure.modifiedAt
             )
         } catch {
             Logger.error("刷新建筑信息失败 - ID: \(structure.structureId), 错误: \(error)")

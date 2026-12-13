@@ -1,7 +1,7 @@
 import Foundation
 
 extension FitConvert {
-    private static let fittingPersistenceLock = NSRecursiveLock()
+    private static let fittingPersistenceLock = CloudCollection.fittings.fileLock
 
     private static func fittingDirectory(_ directory: URL?) throws -> URL {
         if let directory {
@@ -137,6 +137,10 @@ extension FitConvert {
         defer { fittingPersistenceLock.unlock() }
         let directory = try fittingDirectory(directory)
         let existing = try loadAllLocalFittings(directory: directory)
+        let filename = "local_fitting_\(fitting.fitting_id.uuidString).json"
+        guard !existing.unreadable.contains(where: { $0.fileName.caseInsensitiveCompare(filename) == .orderedSame }) else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
         let names = existing.fittings.filter {
             $0.ship_type_id == fitting.ship_type_id && $0.fitting_id != fitting.fitting_id
         }.map(\.name) + existing.unreadable.filter {
@@ -146,6 +150,7 @@ extension FitConvert {
             fitting.name, occupied: Set(names.map(FittingNamePolicy.key))
         ))
         try writeFitting(saved, directory: directory)
+        CloudCollection.fittings.localDataChanged()
         return saved
     }
 
@@ -205,9 +210,11 @@ extension FitConvert {
         var unreadable: [UnreadableFitting] = []
         for fileURL in fileURLs {
             do {
-                let data = try Data(contentsOf: fileURL)
+                let data = try CloudCollection.fittings.migrateDocument(Data(contentsOf: fileURL), at: fileURL, rename: false).data
                 let fitting = try JSONDecoder().decode(LocalFitting.self, from: data)
                 snapshots.append((fileURL, data, fitting))
+            } catch DocumentFormatError.newerVersion {
+                throw DocumentFormatError.newerVersion
             } catch {
                 let meta = salvageMetadata(fromFile: fileURL)
                 unreadable.append(UnreadableFitting(
@@ -280,6 +287,9 @@ extension FitConvert {
                 try snapshot.data.write(to: backup.appendingPathComponent(snapshot.url.lastPathComponent), options: .atomic)
             }
         }
+        let originalDates = try Dictionary(uniqueKeysWithValues: plans.filter(\.changed).map {
+            try ($0.source, $0.source.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate)
+        })
         for plan in plans where plan.changed {
             // Change only identity and name; preserve unrecognized fields in hand-written files.
             guard var json = try JSONSerialization.jsonObject(with: plan.data) as? [String: Any] else {
@@ -287,8 +297,11 @@ extension FitConvert {
             }
             json["fitting_id"] = plan.fitting.fitting_id.uuidString
             json["name"] = plan.fitting.name
-            try JSONSerialization.data(withJSONObject: json, options: .prettyPrinted)
+            try JSONSerialization.data(withJSONObject: json, options: [.prettyPrinted, .sortedKeys])
                 .write(to: plan.target, options: .atomic)
+            if let date = originalDates[plan.source] ?? nil {
+                try fileManager.setAttributes([.modificationDate: date], ofItemAtPath: plan.target.path)
+            }
         }
 
         // All targets are durable before obsolete source names are cleaned up.

@@ -45,9 +45,9 @@ enum WidgetBackgroundRefresh {
 
     private static func recordSubmission(at date: Date, error: Error?) {
         if let error {
-            NSLog("Widget background refresh request rejected: %@", (error as NSError).description)
+            WidgetLog.write(.error, "后台刷新请求被拒绝: \(WidgetLog.reason(error))")
         } else {
-            NSLog("Widget background refresh requested, earliest: %@", date as NSDate)
+            WidgetLog.write(.info, "已申请后台刷新，最早执行时间 \(date)")
         }
     }
 }
