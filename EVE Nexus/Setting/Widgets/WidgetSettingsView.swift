@@ -134,20 +134,13 @@ struct WidgetConfigurationView: View {
     }
 
     private var characterSettings: some View {
-        let characters = service.characters
-        let expired = Set(characters.filter(\.refreshTokenExpired).map(\.CharacterID))
-        return MultiCharacterSelectionSection(
-            availableCharacters: characters.map { ($0.CharacterID, $0.CharacterName) },
+        CharacterPreviewSelectionSection(
+            kind: kind,
             selectedCharacterIds: Binding(
                 get: { service.selectedIDs(for: kind) },
                 set: { service.setSelectedIDs($0, for: kind) }
-            ),
-            showsSelectAllFirst: true
-        ) { id, name in
-            WidgetCharacterPreviewRow(
-                kind: kind, characterID: id, name: name, isExpired: expired.contains(id)
             )
-        }
+        )
     }
 
     private var marketSettings: some View {

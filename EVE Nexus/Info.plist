@@ -27,6 +27,8 @@
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Verify your identity before enabling ESI token sync in iCloud Keychain.</string>
 	<key>SDEMinimumAppVersion</key>
 	<string>1.14</string>
 	<key>SDERecordType</key>

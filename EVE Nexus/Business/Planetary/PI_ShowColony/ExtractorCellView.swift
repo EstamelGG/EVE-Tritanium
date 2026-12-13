@@ -82,6 +82,21 @@ struct ExtractorYieldChartView: View {
         return FormatUtil.formatClockDuration(cycleElapsed)
     }
 
+    @ViewBuilder
+    private func currentTimeMarker(width: CGFloat) -> some View {
+        if let position = ExtractorYieldCalculator.chartPosition(
+            installTime: installTime, expiryTime: expiryTime, at: isLive ? currentTime : .now
+        ) {
+            let x = CGFloat(position) * width
+            Path { path in
+                path.move(to: CGPoint(x: x, y: 0))
+                path.addLine(to: CGPoint(x: x, y: chartHeight))
+            }
+            .stroke(Color.gray, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+            .allowsHitTesting(false)
+        }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             // 图表区域
@@ -148,6 +163,8 @@ struct ExtractorYieldChartView: View {
                                     )
                             }
                         }
+
+                        currentTimeMarker(width: geometry.size.width)
                     }
                 }
                 .frame(height: chartHeight)

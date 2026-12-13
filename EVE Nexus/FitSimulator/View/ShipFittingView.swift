@@ -330,9 +330,13 @@ private struct FittingEditorPage: View {
         }
 
         do {
-            let filePath = try FitConvert.localFittingFileURL(fittingId: fittingId)
-            try FileManager.default.removeItem(at: filePath)
+            let filePath = try CloudCollection.fittings.fileLock.withLock {
+                let path = try FitConvert.localFittingFileURL(fittingId: fittingId)
+                try FileManager.default.removeItem(at: path)
+                return path
+            }
             Logger.info("本地配置文件删除成功: \(filePath.path)")
+            CloudCollection.fittings.localDataChanged()
             dismiss()
         } catch {
             Logger.error("删除本地配置文件失败: \(error.localizedDescription)")

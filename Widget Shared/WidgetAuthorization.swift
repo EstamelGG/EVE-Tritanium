@@ -12,6 +12,8 @@ struct WidgetCredential: Codable {
     var accessToken: String?
     var expiresAt: Date?
     var clientID: String
+    var syncRevision: UUID?
+    var invalidGrant: Bool?
 
     func usableAccessToken(at date: Date) -> String? {
         guard let expiresAt, expiresAt > date.addingTimeInterval(60) else { return nil }
@@ -104,7 +106,11 @@ actor WidgetAuthorization {
     func install(_ credential: WidgetCredential, id: Int) async throws {
         let lock = try await WidgetFileLock.acquire("auth-\(id)")
         defer { withExtendedLifetime(lock) {} }
-        try WidgetCredentialStore.write(credential, id: id)
+        var updated = credential
+        if updated.syncRevision == nil {
+            updated.syncRevision = try? WidgetCredentialStore.read(id)?.syncRevision
+        }
+        try WidgetCredentialStore.write(updated, id: id)
     }
 
     /// Called by the app before credential checks. Never replaces a shared token,
@@ -137,12 +143,34 @@ actor WidgetAuthorization {
     ) async throws -> String {
         let lock = try await WidgetFileLock.acquire("auth-\(id)", timeout: max(0, deadline.timeIntervalSinceNow))
         defer { withExtendedLifetime(lock) {} }
-        guard var credential = try WidgetCredentialStore.read(id),
+        guard let credential = try WidgetCredentialStore.read(id),
               !credential.refreshToken.isEmpty else { throw WidgetAuthorizationError.needsLogin }
         if let token = credential.usableAccessToken(at: Date()), token != rejectedToken {
             return token
         }
+        let updated = try await renewStored(credential, id: id, deadline: deadline, holding: lock)
+        guard let token = updated.accessToken else { throw WidgetAuthorizationError.invalidResponse }
+        return token
+    }
 
+    func renewStored(
+        _ credential: WidgetCredential, id: Int, deadline: Date, holding lock: WidgetFileLock
+    ) async throws -> WidgetCredential {
+        defer { withExtendedLifetime(lock) {} }
+        do {
+            let updated = try await renewed(credential, deadline: deadline)
+            try WidgetCredentialStore.write(updated, id: id)
+            return updated
+        } catch WidgetAuthorizationError.needsLogin {
+            try WidgetCredentialStore.write(
+                .init(refreshToken: "", clientID: "", syncRevision: credential.syncRevision, invalidGrant: true), id: id
+            )
+            throw WidgetAuthorizationError.needsLogin
+        }
+    }
+
+    func renewed(_ original: WidgetCredential, deadline: Date) async throws -> WidgetCredential {
+        var credential = original
         guard Date() < deadline else { throw URLError(.timedOut) }
         var request = URLRequest(url: URL(string: "https://login.eveonline.com/v2/oauth/token")!)
         request.httpMethod = "POST"
@@ -156,7 +184,6 @@ actor WidgetAuthorization {
         if response.statusCode == 400,
            (try? JSONDecoder().decode(OAuthFailure.self, from: data).error) == "invalid_grant"
         {
-            try WidgetCredentialStore.write(.init(refreshToken: "", clientID: ""), id: id)
             throw WidgetAuthorizationError.needsLogin
         }
         guard response.statusCode == 200 else { throw WidgetAuthorizationError.invalidResponse }
@@ -165,8 +192,7 @@ actor WidgetAuthorization {
         credential.accessToken = token.access_token
         credential.expiresAt = Date().addingTimeInterval(token.expires_in)
         credential.refreshToken = token.refresh_token ?? credential.refreshToken
-        try WidgetCredentialStore.write(credential, id: id)
-        return token.access_token
+        return credential
     }
 
     static func form(_ fields: [String: String]) -> Data {

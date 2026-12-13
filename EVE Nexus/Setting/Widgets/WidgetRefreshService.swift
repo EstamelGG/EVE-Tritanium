@@ -10,6 +10,8 @@ final class WidgetRefreshService: ObservableObject {
     @Published private(set) var snapshot = WidgetSnapshot()
     @Published private(set) var storageError = false
     private var refreshTask: Task<Void, Never>?
+    private var planetCacheTask: Task<Void, Never>?
+    private var pendingPlanetIDs: Set<Int> = []
     private var observer: NSObjectProtocol?
 
     var characters: [EVECharacterInfo] {
@@ -73,15 +75,33 @@ final class WidgetRefreshService: ObservableObject {
         }
         let task = Task {
             reconcileCharacters()
-            let installed = await (try? WidgetCenter.shared.currentConfigurations()) ?? []
+            // Cache hits in CharacterPlanetaryAPI don't post AppDataUpdate.
+            // Seed the extension before starting any network refresh.
+            let visible = selectedIDs(for: .planets)
+            let ids = snapshot.characters.filter { !$0.needsLogin && visible.contains($0.id) }.prefix(9).map(\.id)
+            await sharePlanetCache(for: Set(ids))
+            guard !Task.isCancelled else { return }
+            let installed: [WidgetInfo]
+            do {
+                installed = try await WidgetCenter.shared.currentConfigurations()
+            } catch {
+                WidgetLog.write(.warning, "读取已安装小组件失败: \(WidgetLog.reason(error))")
+                installed = []
+            }
             var limits: [NexusWidgetKind: Int] = [:]
             for info in installed {
                 guard let kind = NexusWidgetKind(rawValue: info.kind) else { continue }
                 limits[kind] = max(limits[kind] ?? 0, info.family.nexusRowLimit)
             }
+            WidgetLog.write(.debug, "\(foreground ? "前台" : "后台")刷新，已安装 \(installed.count) 个小组件")
             await withTaskGroup(of: Void.self) { group in
                 for (kind, limit) in limits {
-                    group.addTask { await WidgetRepository.shared.refresh(kind: kind, rowLimit: limit) }
+                    group.addTask {
+                        await WidgetRepository.shared.refresh(kind: kind, rowLimit: limit)
+                        if kind == .planets, !Task.isCancelled {
+                            WidgetCenter.shared.reloadTimelines(ofKind: kind.rawValue)
+                        }
+                    }
                 }
             }
             guard !Task.isCancelled else { return }
@@ -89,7 +109,7 @@ final class WidgetRefreshService: ObservableObject {
             if foreground {
                 await cacheImages()
             }
-            reload(Set(limits.keys))
+            reload(Set(limits.keys).subtracting([.planets]))
         }
         refreshTask = task
         let backgroundID = foreground
@@ -105,6 +125,9 @@ final class WidgetRefreshService: ObservableObject {
     }
 
     func refreshPreview(characterID: Int, kind: NexusWidgetKind) async {
+        if kind == .planets {
+            await sharePlanetCache(for: [characterID])
+        }
         await WidgetRepository.shared.refresh(kind: kind, rowLimit: 9, characterID: characterID)
         guard !Task.isCancelled else { return }
         await relocalize(reloading: false)
@@ -135,13 +158,43 @@ final class WidgetRefreshService: ObservableObject {
             storageError = false
         } catch {
             storageError = true
-            Logger.error("无法保存小组件配置: \(error)")
+            WidgetLog.write(.error, "无法保存小组件配置: \(WidgetLog.reason(error))")
         }
     }
 
     private func reload(_ kinds: Set<NexusWidgetKind>) {
         for kind in kinds {
             WidgetCenter.shared.reloadTimelines(ofKind: kind.rawValue)
+        }
+    }
+
+    private func sharePlanetCache(for ids: Set<Int>) async {
+        var changed = false
+        for id in ids {
+            guard !Task.isCancelled else { return }
+            do {
+                if try await WidgetPlanetCache.share(characterID: id) {
+                    changed = true
+                }
+            } catch {
+                WidgetLog.write(.error, "无法共享殖民地缓存: \(WidgetLog.reason(error))")
+            }
+        }
+        guard changed else { return }
+        await relocalize(reloading: false)
+        reload([.planets])
+    }
+
+    /// A single app refresh can publish dozens of colony notifications.
+    private func queuePlanetCacheUpdate(_ id: Int) {
+        pendingPlanetIDs.insert(id)
+        guard planetCacheTask == nil else { return }
+        planetCacheTask = Task {
+            try? await Task.sleep(for: .milliseconds(400))
+            let ids = pendingPlanetIDs
+            pendingPlanetIDs.removeAll()
+            planetCacheTask = nil
+            await sharePlanetCache(for: ids)
         }
     }
 
@@ -176,37 +229,8 @@ final class WidgetRefreshService: ObservableObject {
                 name: ItemInfoMap.typeName(for: $0.blueprint_type_id)
             ) })
         case let .colonies(characterID, _, _), let .colony(characterID, _, _, _):
-            id = characterID
-            guard let colonies = CharacterPlanetaryAPI.cachedColonies(characterID: id),
-                  let listDate = CharacterPlanetaryAPI.cachedColoniesAt(characterID: id) else { return }
-            var planets: [WidgetPlanet] = []
-            var stamps = [listDate]
-            let formatter = ISO8601DateFormatter()
-            for colony in colonies.sorted(by: { $0.planetId < $1.planetId }).prefix(6) {
-                guard let detail = CharacterPlanetaryAPI.cachedColony(
-                    characterID: id,
-                    planetID: colony.planetId,
-                    allowExpired: false
-                ),
-                    let stamp = CharacterPlanetaryAPI.cachedColonyAt(characterID: id, planetID: colony.planetId)
-                else { return }
-                let pins = detail.pins.map { pin in
-                    WidgetRepository.Pin(
-                        extractor_details: pin.extractorDetails != nil || ItemInfoMap.typeInfo(for: pin.typeId)?
-                            .groupID == 1063 ? .init() : nil,
-                        install_time: pin.installTime.flatMap(formatter.date(from:)),
-                        expiry_time: pin.expiryTime.flatMap(formatter.date(from:))
-                    )
-                }
-                planets.append(WidgetRepository.planet(
-                    .init(planet_id: colony.planetId, planet_type: colony.planetType),
-                    pins: pins,
-                    name: nil
-                ))
-                stamps.append(stamp)
-            }
-            date = stamps.min()!
-            value = .planets(planets)
+            queuePlanetCacheUpdate(characterID)
+            return
         }
         if value.source != .quotes, value.source != .history {
             guard characters.contains(where: { $0.CharacterID == id && !$0.refreshTokenExpired }) else { return }
@@ -217,7 +241,7 @@ final class WidgetRefreshService: ObservableObject {
             reload(value.source.widgets)
         } catch {
             storageError = true
-            Logger.error("无法保存小组件资源: \(error)")
+            WidgetLog.write(.error, "无法保存小组件资源: \(WidgetLog.reason(error))")
         }
     }
 

@@ -16,10 +16,22 @@ struct PlannedSkill: Identifiable {
 }
 
 struct SkillPlanData: Codable {
+    private(set) var schemaVersion = DocumentSchema.current
     let id: UUID? // 可选，用于支持旧版本文件
     let name: String
     let lastUpdated: Date
     var skills: [String] // 格式: "type_id:level"
+}
+
+extension SkillPlanData {
+    init(from decoder: Decoder) throws {
+        try DocumentSchema.check(decoder)
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decodeIfPresent(UUID.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        lastUpdated = try container.decode(Date.self, forKey: .lastUpdated)
+        skills = try container.decode([String].self, forKey: .skills)
+    }
 }
 
 class SkillPlanFileManager {
@@ -37,9 +49,7 @@ class SkillPlanFileManager {
 
     private let skillPlansDirectory: URL
 
-    /// UUID -> 文件URL的映射缓存
-    private var planFileMapping: [UUID: URL] = [:]
-    private let saveLock = NSLock()
+    private let saveLock = CloudCollection.plans.fileLock
 
     private func createSkillPlansDirectory() {
         do {
@@ -55,9 +65,9 @@ class SkillPlanFileManager {
     func saveSkillPlan(characterId _: Int, plan: SkillPlan, databaseManager _: DatabaseManager) throws -> SkillPlan {
         saveLock.lock()
         defer { saveLock.unlock() }
-        let existingPlans = try loadPlanRecords().map(\.data)
+        let existingPlans = try loadPlanRecords()
         try SkillPlanNaming.validate(
-            plan.name, planID: plan.id, existingPlans: existingPlans.map { ($0.id, $0.name) }
+            plan.name, planID: plan.id, existingPlans: existingPlans.map { ($0.data.id, $0.data.name) }
         )
 
         let inputSkills = plan.skills.map { (skillId: $0.skillID, level: $0.targetLevel) }
@@ -68,39 +78,17 @@ class SkillPlanFileManager {
             corrected: correctedSkills, existing: plan.skills
         )
 
-        // 优先使用映射中的路径（保留原文件名格式）
-        // 如果映射中没有，说明是新建的计划，使用新格式
-        let fileURL: URL
-        if let existingURL = planFileMapping[plan.id] {
-            fileURL = existingURL
-            Logger.debug("使用已有文件路径: \(fileURL.lastPathComponent)")
-        } else {
-            let fileName = "\(plan.id).json"
-            fileURL = skillPlansDirectory.appendingPathComponent(fileName)
-            // 新建文件时才更新映射
-            planFileMapping[plan.id] = fileURL
-            Logger.debug("创建新文件: \(fileName)")
-        }
+        let fileURL = existingPlans.first { $0.data.id == plan.id }?.url
+            ?? skillPlansDirectory.appendingPathComponent("\(plan.id).json")
 
         let correctedSkillStrings = correctedSkills.map { "\($0.skillId):\($0.level)" }
 
-        // 检查文件是否存在，如果存在则读取当前内容进行对比
         if FileManager.default.fileExists(atPath: fileURL.path) {
-            do {
-                let existingData = try Data(contentsOf: fileURL)
-                let decoder = JSONDecoder()
-                decoder.dateDecodingStrategy = .formatted(DateFormatter.iso8601Full)
-                let existingPlanData = try decoder.decode(SkillPlanData.self, from: existingData)
-
-                // 比较内容是否相同（除了lastUpdated）
-                if existingPlanData.name == correctedPlan.name,
-                   Set(existingPlanData.skills) == Set(correctedSkillStrings)
-                {
-                    Logger.debug("技能计划内容未变化，跳过保存: \(fileURL.lastPathComponent)")
-                    return correctedPlan
-                }
-            } catch {
-                Logger.error("读取现有技能计划失败: \(error)")
+            guard let existing = existingPlans.first(where: { $0.url == fileURL && $0.data.id == plan.id }) else {
+                throw CocoaError(.fileWriteFileExists)
+            }
+            if existing.data.name == correctedPlan.name, existing.data.skills == correctedSkillStrings {
+                return correctedPlan
             }
         }
 
@@ -116,7 +104,8 @@ class SkillPlanFileManager {
             let encoder = JSONEncoder()
             encoder.dateEncodingStrategy = .formatted(DateFormatter.iso8601Full)
             let data = try encoder.encode(planData)
-            try data.write(to: fileURL)
+            try data.write(to: fileURL, options: .atomic)
+            CloudCollection.plans.localDataChanged()
             // 写盘成功后将内存中的计划时间同步为落盘时间，避免列表行的“更新时间”滞后
             correctedPlan.lastUpdated = planData.lastUpdated
             Logger.debug("保存技能计划成功: \(fileURL.lastPathComponent)")
@@ -136,9 +125,6 @@ class SkillPlanFileManager {
         defer { saveLock.unlock() }
         let fileManager = FileManager.default
 
-        // 清空之前的映射
-        planFileMapping.removeAll()
-
         do {
             Logger.debug("开始加载技能计划，角色ID: \(characterId)")
             let files = try fileManager.contentsOfDirectory(
@@ -146,7 +132,6 @@ class SkillPlanFileManager {
             )
             Logger.debug("找到文件数量: \(files.count)")
 
-            // 预处理：迁移和清理旧文件
             preprocessFiles(files)
             try renameDuplicatePlans()
 
@@ -170,15 +155,10 @@ class SkillPlanFileManager {
                     // 从文件内容中读取 UUID（预处理后所有文件都应该有 UUID）
                     guard let validPlanId = planData.id else {
                         Logger.error("文件缺少 UUID（预处理可能失败）: \(url.lastPathComponent)")
-                        try? FileManager.default.removeItem(at: url)
                         return nil
                     }
 
                     Logger.debug("从文件内容中读取 UUID: \(validPlanId)")
-
-                    // 建立UUID到文件URL的映射
-                    self.planFileMapping[validPlanId] = url
-                    Logger.debug("建立文件映射: \(validPlanId) -> \(url.lastPathComponent)")
 
                     // 将技能字符串转换为 PlannedSkill 列表（文件已在保存时修正）
                     let skills = planData.skills.compactMap { skillString -> PlannedSkill? in
@@ -225,7 +205,6 @@ class SkillPlanFileManager {
                             Logger.error("未知解码错误: \(decodingError)")
                         }
                     }
-                    try? FileManager.default.removeItem(at: url)
                     return nil
                 }
             }
@@ -268,131 +247,56 @@ class SkillPlanFileManager {
     }
 
     private func renameDuplicatePlans() throws {
-        let records = try loadPlanRecords()
+        let records = try loadPlanRecords().sorted {
+            ($0.data.id?.uuidString ?? $0.url.lastPathComponent) < ($1.data.id?.uuidString ?? $1.url.lastPathComponent)
+        }
         let names = SkillPlanNaming.uniqueNames(for: records.map { $0.data.name })
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .formatted(DateFormatter.iso8601Full)
         for (record, name) in zip(records, names) where record.data.name != name {
-            let renamed = SkillPlanData(
-                id: record.data.id, name: name,
-                lastUpdated: record.data.lastUpdated, skills: record.data.skills
+            _ = try Self.updateMetadata(
+                Data(contentsOf: record.url), at: record.url, field: "name", value: name, fallback: record.data.lastUpdated
             )
-            try encoder.encode(renamed).write(to: record.url, options: .atomic)
             Logger.info("技能计划重名，自动重命名: \(record.data.name) → \(name)")
         }
     }
 
     func deleteSkillPlan(characterId _: Int, plan: SkillPlan) {
-        // 从映射中获取文件URL
-        guard let fileURL = planFileMapping[plan.id] else {
-            Logger.error("映射中未找到技能计划: \(plan.name) (ID: \(plan.id)) - 这不应该发生！")
-            return
-        }
-
+        saveLock.lock()
+        defer { saveLock.unlock() }
         do {
+            guard let fileURL = try loadPlanRecords().first(where: { $0.data.id == plan.id })?.url else { return }
             try FileManager.default.removeItem(at: fileURL)
+            CloudCollection.plans.localDataChanged()
             Logger.debug("删除技能计划成功: \(fileURL.lastPathComponent)")
-            // 从映射中移除
-            planFileMapping.removeValue(forKey: plan.id)
         } catch {
-            Logger.error("删除技能计划失败: \(fileURL.lastPathComponent) - \(error)")
-            // 即使删除失败也从映射中移除，避免映射与实际文件不一致
-            planFileMapping.removeValue(forKey: plan.id)
+            Logger.error("删除技能计划失败: \(plan.id) - \(error)")
         }
     }
 
-    /// 预处理文件：迁移旧格式文件，删除无效文件
+    private static func updateMetadata(
+        _ data: Data, at url: URL, field: String, value: String, fallback: Date
+    ) throws -> Data {
+        guard var json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        json[field] = value
+        let migrated = try JSONSerialization.data(withJSONObject: json, options: .sortedKeys)
+        let date = try url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate ?? fallback
+        guard try Data(contentsOf: url) == data else { throw CocoaError(.fileWriteFileExists) }
+        try migrated.write(to: url, options: .atomic)
+        try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: url.path)
+        return migrated
+    }
+
     private func preprocessFiles(_ files: [URL]) {
-        Logger.debug("[预处理] 开始检查和迁移文件")
-
-        let jsonFiles = files.filter { $0.pathExtension == "json" }
-        var filesToMigrate: [URL] = []
-        var filesToDelete: [URL] = []
-
-        // 第一轮：尝试按新格式解析（必须有 UUID）
-        for url in jsonFiles {
+        for url in files where url.pathExtension == "json" {
             do {
                 let data = try Data(contentsOf: url)
-                let decoder = JSONDecoder()
-                decoder.dateDecodingStrategy = .formatted(DateFormatter.iso8601Full)
-                let planData = try decoder.decode(SkillPlanData.self, from: data)
-
-                if planData.id != nil {
-                    // 新格式文件，跳过
-                    Logger.success("[预处理] 新格式文件: \(url.lastPathComponent)")
-                } else {
-                    // 文件可以解析，但没有 UUID，需要迁移
-                    filesToMigrate.append(url)
-                    Logger.debug("[预处理] 需要迁移: \(url.lastPathComponent)")
+                if try JSONDecoder().decode(DocumentSchema.self, from: data).version < DocumentSchema.current {
+                    _ = try CloudCollection.plans.migrateDocument(data, at: url)
                 }
             } catch {
-                // 无法解析为新格式，可能是旧格式或损坏的文件
-                filesToMigrate.append(url)
-                Logger.debug("[预处理] 需要尝试迁移: \(url.lastPathComponent)")
+                Logger.error("无法迁移技能计划，保留原文件: \(url.lastPathComponent) - \(error)")
             }
-        }
-
-        // 第二轮：迁移或删除
-        for url in filesToMigrate {
-            do {
-                let data = try Data(contentsOf: url)
-                let decoder = JSONDecoder()
-                decoder.dateDecodingStrategy = .formatted(DateFormatter.iso8601Full)
-
-                // 定义旧格式的 SkillPlanData（UUID 可选）
-                struct OldSkillPlanData: Codable {
-                    let name: String
-                    let lastUpdated: Date
-                    var skills: [String]
-                }
-
-                let oldPlanData = try decoder.decode(OldSkillPlanData.self, from: data)
-
-                // 成功解析旧格式，生成新 UUID 并保存为新文件
-                let newUUID = UUID()
-                let newPlanData = SkillPlanData(
-                    id: newUUID,
-                    name: oldPlanData.name,
-                    lastUpdated: oldPlanData.lastUpdated,
-                    skills: oldPlanData.skills
-                )
-
-                // 保存为新格式文件
-                let newFileName = "\(newUUID).json"
-                let newFileURL = skillPlansDirectory.appendingPathComponent(newFileName)
-
-                let encoder = JSONEncoder()
-                encoder.dateEncodingStrategy = .formatted(DateFormatter.iso8601Full)
-                let newData = try encoder.encode(newPlanData)
-                try newData.write(to: newFileURL)
-
-                Logger.success("[预处理] 迁移成功: \(url.lastPathComponent) → \(newFileName)")
-
-                // 删除旧文件
-                try FileManager.default.removeItem(at: url)
-                Logger.debug("[预处理] 删除旧文件: \(url.lastPathComponent)")
-
-            } catch {
-                // 无法解析，删除损坏的文件
-                filesToDelete.append(url)
-                Logger.error("[预处理] 无法解析，将删除: \(url.lastPathComponent) - \(error)")
-            }
-        }
-
-        // 第三轮：删除无效文件
-        for url in filesToDelete {
-            do {
-                try FileManager.default.removeItem(at: url)
-                Logger.debug("[预处理] 删除无效文件: \(url.lastPathComponent)")
-            } catch {
-                Logger.error("[预处理] 删除失败: \(url.lastPathComponent) - \(error)")
-            }
-        }
-
-        if !filesToMigrate.isEmpty || !filesToDelete.isEmpty {
-            Logger.success("[预处理] 完成 - 迁移: \(filesToMigrate.count - filesToDelete.count), 删除: \(filesToDelete.count)")
-        } else {
-            Logger.debug("[预处理] 无需处理的文件")
         }
     }
 }
@@ -609,6 +513,9 @@ struct SkillPlanView: View {
                 characterId: characterId,
                 learnedSkills: learnedSkills
             )
+        }
+        .onReceive(NotificationCenter.default.publisher(for: CloudCollection.plans.didChange)) { _ in
+            skillPlans = SkillPlanFileManager.shared.loadSkillPlans(characterId: characterId, learnedSkills: learnedSkills)
         }
     }
 

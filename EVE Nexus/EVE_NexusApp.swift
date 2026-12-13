@@ -1,3 +1,4 @@
+import CloudKit
 import Foundation
 import SwiftUI
 import UserNotifications
@@ -26,6 +27,7 @@ struct EVE_NexusApp: App {
     @StateObject private var databaseManager = DatabaseManager()
     @StateObject private var rateLimitAlertManager = RateLimitAlertManager.shared
     @State private var isInitialized = false
+    @State private var newerDocuments = [CloudCollection]()
     /// 开屏加载状态
     @State private var startupStage: StartupStage = .checking
     @State private var startupProgress: Double?
@@ -363,6 +365,9 @@ struct EVE_NexusApp: App {
         }
 
         let dbManager = databaseManager
+        async let migration = Task.detached(priority: .userInitiated) {
+            DocumentMigration.run()
+        }.value
         async let mainDBDuration: Duration = Task.detached(priority: .userInitiated) { () -> Duration in
             let duration = ContinuousClock().measure {
                 dbManager.loadDatabase { completed, total in
@@ -402,6 +407,7 @@ struct EVE_NexusApp: App {
         let charDBMs = ms(await charDBDuration)
         Logger.info("角色数据库加载完成 (\(charDBMs)ms)")
 
+        let unsupported = await migration
         let totalMs = ms(stageStart.duration(to: clock.now))
         Logger.info("数据库阶段加载完成: 总耗时 \(totalMs)ms (主库 \(mainDBMs)ms / 文本 \(itemTextMs)ms / 角色库 \(charDBMs)ms)")
 
@@ -415,6 +421,7 @@ struct EVE_NexusApp: App {
                 }
             }
 
+            newerDocuments = unsupported
             isInitialized = true
         }
 
@@ -453,7 +460,9 @@ struct EVE_NexusApp: App {
     @ViewBuilder
     private var fittingNavigationUITestRoot: some View {
         #if DEBUG
-            if ProcessInfo.processInfo.environment["EVE_FITTING_LOADING_UI_TEST"] == "1" {
+            if ProcessInfo.processInfo.environment["EVE_REPORT_EXPORT_UI_TEST"] == "1" {
+                ReportExportUITestHost()
+            } else if ProcessInfo.processInfo.environment["EVE_FITTING_LOADING_UI_TEST"] == "1" {
                 FittingOnlineLoadingUITestHost()
             } else {
                 FittingNavigationUITestHost()
@@ -467,6 +476,7 @@ struct EVE_NexusApp: App {
         #if DEBUG
             ProcessInfo.processInfo.environment["EVE_FITTING_NAVIGATION_UI_TEST"] == "1"
                 || ProcessInfo.processInfo.environment["EVE_FITTING_LOADING_UI_TEST"] == "1"
+                || ProcessInfo.processInfo.environment["EVE_REPORT_EXPORT_UI_TEST"] == "1"
         #else
             false
         #endif
@@ -479,6 +489,24 @@ struct EVE_NexusApp: App {
             } else if isInitialized {
                 ContentView(databaseManager: databaseManager)
                     .transition(.opacity)
+                    .alert(cloudText("updateRequired"), isPresented: Binding(
+                        get: { !newerDocuments.isEmpty },
+                        set: {
+                            if !$0 {
+                                newerDocuments = []
+                            }
+                        }
+                    )) {
+                        Button("Common_Done", role: .cancel) {}
+                    } message: {
+                        Text(String(format: cloudText("newerDocuments"), newerDocuments.map { cloudText($0.rawValue) }.joined(separator: ", ")))
+                    }
+                    .onChange(of: scenePhase, initial: true) { _, phase in
+                        CloudSyncController.shared.setForeground(phase == .active)
+                    }
+                    .onReceive(NotificationCenter.default.publisher(for: .CKAccountChanged)) { _ in
+                        CloudSyncController.shared.schedule()
+                    }
                     .task(id: scenePhase == .active) {
                         guard scenePhase == .active else { return }
                         while !Task.isCancelled {
@@ -487,6 +515,9 @@ struct EVE_NexusApp: App {
                         }
                     }
                     .onChange(of: scenePhase) { _, phase in
+                        if phase == .active {
+                            Logger.importWidgetLogs()
+                        }
                         if phase == .background {
                             BackgroundTaskManager.shared.scheduleDataRefresh()
                         }

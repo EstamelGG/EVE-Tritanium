@@ -131,6 +131,9 @@ struct AttributeCompareView: View {
             .task {
                 compares = AttributeCompareManager.shared.loadCompares()
             }
+            .onReceive(NotificationCenter.default.publisher(for: CloudCollection.attributes.didChange)) { _ in
+                compares = AttributeCompareManager.shared.loadCompares()
+            }
     }
 
     /// 列表主体：长按拖动排序（onMove），导航/滑动/长按菜单

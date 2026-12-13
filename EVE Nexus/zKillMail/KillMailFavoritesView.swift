@@ -52,6 +52,17 @@ final class KillMailFavoritesStore: ObservableObject {
         records.contains { $0.killmailId == killmailId }
     }
 
+    func applySyncedFavorites(_ incoming: [FavoriteKillMailRecord]) {
+        let existing = Dictionary(records.map { ($0.killmailId, $0) }, uniquingKeysWith: { first, _ in first })
+        records = Self.recordsSortedByKillmailId(incoming.map { record in
+            if let cached = existing[record.killmailId], cached.hash == record.hash {
+                return cached
+            }
+            return record
+        })
+        persist()
+    }
+
     func add(
         killmailId: Int,
         hash: String,
@@ -73,6 +84,7 @@ final class KillMailFavoritesStore: ObservableObject {
         )
         records = next
         persist()
+        CloudCollection.killmails.localDataChanged()
     }
 
     func remove(killmailId: Int) {
@@ -84,6 +96,7 @@ final class KillMailFavoritesStore: ObservableObject {
         guard !killmailIds.isEmpty else { return }
         records.removeAll { killmailIds.contains($0.killmailId) }
         persist()
+        CloudCollection.killmails.localDataChanged()
     }
 
     func toggle(

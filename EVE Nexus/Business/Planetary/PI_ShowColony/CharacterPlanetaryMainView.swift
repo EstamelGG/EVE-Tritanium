@@ -1451,8 +1451,8 @@ struct PlanetarySettingsSheet: View {
 
                 // 只有在多人物模式开启时才显示角色选择
                 if viewModel.multiCharacterMode {
-                    MultiCharacterSelectionSection(
-                        availableCharacters: viewModel.availableCharacters,
+                    CharacterPreviewSelectionSection(
+                        kind: .planets,
                         selectedCharacterIds: $viewModel.selectedCharacterIds
                     )
                 }

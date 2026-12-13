@@ -95,6 +95,12 @@ class ExtractorYieldCalculator {
         return Int(totalSeconds / Double(cycleTime)) - 1
     }
 
+    static func chartPosition(installTime: String, expiryTime: String, at time: Date) -> Double? {
+        guard let start = parsedDate(installTime), let end = parsedDate(expiryTime),
+              end > start, time >= start, time <= end else { return nil }
+        return time.timeIntervalSince(start) / end.timeIntervalSince(start)
+    }
+
     static func getCurrentCycle(installTime: String, expiryTime: String, cycleTime: Int, currentTime: Date = Date()) -> Int {
         guard let installDate = parsedDate(installTime),
               let expiryDate = parsedDate(expiryTime)

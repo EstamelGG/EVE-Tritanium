@@ -9,6 +9,20 @@ struct ShowMutationInfo: View {
     @State private var applicableItems: [(typeID: Int, name: String, iconFileName: String)] = []
     @State private var resultingItem: (typeID: Int, name: String, iconFileName: String)?
 
+    private var exportSections: [ReportSection] {
+        var sections = [ReportSection(title: NSLocalizedString("Main_Database_Mutation_Attribute", comment: ""), rows: mutationAttributes.map {
+            ReportRow(cells: [$0.name, "\(formatValue($0.minValue)) ~ \(formatValue($0.maxValue))"], icon: $0.iconFileName)
+        }), ReportSection(title: NSLocalizedString("Main_Database_Mutation_Source", comment: ""), columns: [1], rows: applicableItems.map {
+            ReportRow(cells: [$0.name], icon: $0.iconFileName)
+        })]
+        if let resultingItem {
+            sections.append(ReportSection(title: NSLocalizedString("Main_Database_Mutation_Results", comment: ""), columns: [1], rows: [
+                ReportRow(cells: [resultingItem.name], icon: resultingItem.iconFileName),
+            ]))
+        }
+        return sections
+    }
+
     var body: some View {
         List {
             if let itemDetails {
@@ -110,6 +124,18 @@ struct ShowMutationInfo: View {
         }
         .listStyle(.insetGrouped)
         .navigationTitle(NSLocalizedString("Item_Info", comment: ""))
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                if let details = itemDetails {
+                    ReportExportButton(title: NSLocalizedString("Report_Export_Item", comment: "")) {
+                        await ItemImageReport.make(
+                            details: details, groups: databaseManager.loadAttributeGroups(for: itemID),
+                            database: databaseManager, additionalSections: exportSections
+                        )
+                    }
+                }
+            }
+        }
         .onAppear {
             itemDetails = databaseManager.getItemDetails(for: itemID)
             loadMutationData()

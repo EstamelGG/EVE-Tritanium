@@ -1,6 +1,27 @@
 import SwiftUI
 
-struct WidgetCharacterPreviewRow: View {
+struct CharacterPreviewSelectionSection: View {
+    let kind: NexusWidgetKind
+    @Binding var selectedCharacterIds: Set<Int>
+    @ObservedObject private var service = WidgetRefreshService.shared
+
+    var body: some View {
+        let characters = service.characters
+        let expired = Set(characters.filter(\.refreshTokenExpired).map(\.CharacterID))
+        MultiCharacterSelectionSection(
+            availableCharacters: characters.map { ($0.CharacterID, $0.CharacterName) },
+            selectedCharacterIds: $selectedCharacterIds,
+            showsSelectAllFirst: true
+        ) { id, name in
+            WidgetCharacterPreviewRow(
+                kind: kind, characterID: id, name: name, isExpired: expired.contains(id)
+            )
+            .monospacedDigit()
+        }
+    }
+}
+
+private struct WidgetCharacterPreviewRow: View {
     let kind: NexusWidgetKind
     let characterID: Int
     let name: String
@@ -21,7 +42,7 @@ struct WidgetCharacterPreviewRow: View {
     }
 
     private var characterName: some View {
-        CharacterNameText(characterId: characterID, name: name)
+        CharacterNameText(name: name, isExpired: isExpired)
     }
 
     var body: some View {

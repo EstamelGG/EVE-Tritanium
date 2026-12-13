@@ -50,8 +50,8 @@ struct IndustrySettingsSheet: View {
 
                 // 只有在多人物模式开启时才显示角色选择
                 if viewModel.multiCharacterMode {
-                    MultiCharacterSelectionSection(
-                        availableCharacters: viewModel.availableCharacters,
+                    CharacterPreviewSelectionSection(
+                        kind: .industryOverview,
                         selectedCharacterIds: $viewModel.selectedCharacterIds
                     )
                 }

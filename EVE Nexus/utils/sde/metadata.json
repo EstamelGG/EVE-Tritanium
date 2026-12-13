@@ -1,8 +1,8 @@
 {
-  "icon_version": 18,
-  "icon_sha256": "cdd4c17130c35d1235f1aba310e85cf59b4d2f5a4bdece26244d1684d9bca0df",
-  "sde_sha256": "c30fbc1d28943a8c7f997597b976adb0c4fea2419fcea1e6d29fa1433ae472e2",
-  "build_number": 3714173,
+  "icon_version": 20,
+  "icon_sha256": "6df7d01885e80d3c486224b04df06cbcd8e39f38b55c5651deb9c216873891a0",
+  "sde_sha256": "747a765bc9cc15b09882fc320cd5aaa6e9751b31cbf6910d2511385028c4c043",
+  "build_number": 3820848,
   "patch_number": 0,
-  "release_date": "2026-11-18T11:22:46Z"
+  "release_date": "2026-12-11T11:07:25Z"
 }

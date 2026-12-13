@@ -28,11 +28,30 @@ final class WidgetRefreshDesignTests: XCTestCase {
         let planet = WidgetPlanet(id: 1, hasExtractor: true, cycles: [cycle])
         let snapshot = WidgetSnapshot(characters: [.init(id: 1, name: "Fixture", planets: [planet], planetsAt: now)])
         let dates = WidgetTimelinePlan.dates(in: snapshot, kind: .planets, rowLimit: 3, at: now)
-        XCTAssertTrue(dates.contains(now.addingTimeInterval(300)))
+        XCTAssertEqual(dates.count, 3, "Only the current, warning and expired colors require timeline entries")
         XCTAssertTrue(dates.contains(cycle.start.addingTimeInterval(cycle.duration * 0.9)))
         XCTAssertTrue(dates.contains(cycle.end))
         XCTAssertEqual(dates.last, cycle.end)
         XCTAssertEqual(dates, Array(Set(dates)).sorted())
+    }
+
+    func testThirtySixActivePlanetsNeedOneEntryUntilAColorChanges() {
+        func timeline(end: (Int) -> TimeInterval) -> [Date] {
+            let rows = (0 ..< 6).map { row in
+                let planets = (0 ..< 6).map { index in
+                    let id = row * 6 + index
+                    return WidgetPlanet(id: id, hasExtractor: true, cycles: [
+                        DateInterval(start: now.addingTimeInterval(-3600), end: now.addingTimeInterval(end(id))),
+                    ])
+                }
+                return WidgetCharacter(id: row, name: "Fixture", planets: planets, planetsAt: now)
+            }
+            return WidgetTimelinePlan.dates(in: .init(characters: rows), kind: .planets, rowLimit: 6, at: now)
+        }
+        XCTAssertEqual(timeline { _ in 86400 }, [now])
+        let dense = timeline { Double($0 + 1) * 100 }
+        XCTAssertLessThanOrEqual(dense.count, 5)
+        XCTAssertEqual(dense.last, now.addingTimeInterval(3600))
     }
 
     func testCompactWidgetCountdownUsesAtMostTwoUnitsWithoutSeconds() {
@@ -317,6 +336,7 @@ final class WidgetRefreshDesignTests: XCTestCase {
         XCTAssertEqual(try WidgetCredentialStore.read(id)?.refreshToken, "fixture-rotated")
         try await first.revoke(id)
         XCTAssertEqual(try WidgetCredentialStore.read(id)?.refreshToken, "")
+        XCTAssertNil(try WidgetCredentialStore.read(id)?.invalidGrant)
         do {
             _ = try await second.accessToken(for: id)
             XCTFail("Revoked credentials must not be refreshed")
@@ -451,6 +471,7 @@ final class WidgetRefreshDesignTests: XCTestCase {
         await AuthTokenManager(authorization: authorization).validateStoredCredentials()
         XCTAssertEqual(EVELogin.shared.getCharacterByID(id)?.character.refreshTokenExpired, true)
         XCTAssertEqual(try WidgetCredentialStore.read(id)?.refreshToken, "")
+        XCTAssertEqual(try WidgetCredentialStore.read(id)?.invalidGrant, true)
         let available = try await authorization.prepareExistingCredential(for: id, clientID: "fixture-client")
         XCTAssertFalse(available)
         XCTAssertNil(try WidgetCredentialStore.privateToken(id))
@@ -480,6 +501,154 @@ final class WidgetRefreshDesignTests: XCTestCase {
         XCTAssertEqual(WidgetFixtureProtocol.requestCount, 0)
     }
 
+    func testSystemPlaceholderContainsNeitherDemoNorAccountData() {
+        let entry = NexusWidgetEntry.placeholder(at: now)
+        XCTAssertTrue(entry.isPlaceholder)
+        XCTAssertNil(entry.snapshot)
+    }
+
+    func testExistingAppColonyFilesSeedWidgetEvenWhenExpired() async throws {
+        let store = try store()
+        let id = Int.random(in: 10_000_000_000 ... 99_999_999_999)
+        try store.saveCatalog(.init(accounts: [.init(id: id, name: "Fixture", needsLogin: false)]))
+        let directory = URL.documentsDirectory.appendingPathComponent("Planetary", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let list = directory.appendingPathComponent("\(id)_planetary.json")
+        let detail = directory.appendingPathComponent("character_\(id)_planet_1.json")
+        addTeardownBlock {
+            try? FileManager.default.removeItem(at: list)
+            try? FileManager.default.removeItem(at: detail)
+        }
+        let colony = CharacterPlanetaryInfo(
+            lastUpdate: "2026-01-01T00:00:00Z", numPins: 1, ownerId: id, planetId: 1,
+            planetType: "lava", solarSystemId: 1, upgradeLevel: 1
+        )
+        try JSONEncoder().encode([colony]).write(to: list)
+        let payload = """
+        {"detail":{"links":[],"routes":[],"pins":[{"pin_id":1,"latitude":0,"longitude":0,"type_id":1,
+        "extractor_details":{"heads":[]},"install_time":"2026-01-01T01:00:00Z","expiry_time":"2026-01-01T02:00:00Z"}]},
+        "fetched_at":"2026-01-01T01:30:00Z"}
+        """
+        try Data(payload.utf8).write(to: detail)
+        let changed = try await WidgetPlanetCache.share(characterID: id, store: store)
+        XCTAssertTrue(changed)
+        let row = try XCTUnwrap(store.snapshot(kind: .planets).planetRows.first)
+        XCTAssertEqual(row.planets?.first?.planetType, "lava")
+        XCTAssertEqual(row.planets?.first?.cycles.first?.duration, 3600)
+        XCTAssertEqual(row.planetsAt, ISO8601DateFormatter().date(from: "2026-01-01T01:30:00Z"))
+        let repeated = try await WidgetPlanetCache.share(characterID: id, store: store)
+        XCTAssertFalse(repeated)
+        try await store.accept(.planets([]), id: id, at: Date())
+        let older = try await WidgetPlanetCache.share(characterID: id, store: store)
+        XCTAssertFalse(older)
+        XCTAssertEqual(store.snapshot(kind: .planets).planetRows.first?.planets, [])
+    }
+
+    func testPartialAppCacheShowsIconsAndOnlyFetchesMissingDetail() async throws {
+        let store = try store()
+        let id = 990_099
+        try store.saveCatalog(.init(accounts: [.init(id: id, name: "Fixture", needsLogin: false)]))
+        let date = Date().addingTimeInterval(-300)
+        let planets = [
+            WidgetPlanet(id: 1, planetType: "temperate", hasExtractor: false, cycles: []),
+            WidgetPlanet(id: 2, planetType: "barren", hasExtractor: false, cycles: []),
+        ]
+        let changed = try await WidgetPlanetCache.save(
+            planets, listedAt: date, detailDates: [1: date], characterID: id, store: store
+        )
+        XCTAssertTrue(changed)
+        let initial = try XCTUnwrap(store.snapshot(kind: .planets).planetRows.first)
+        XCTAssertEqual(initial.planets, planets)
+        XCTAssertNil(initial.planetsAt)
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [WidgetFixtureProtocol.self]
+        WidgetFixtureProtocol.configure(failSecondPage: false)
+        let repository = WidgetRepository(
+            session: URLSession(configuration: configuration), store: store,
+            snapshotLoader: { store.snapshot(kind: $0, rowLimit: $1) },
+            tokenProvider: { _, _, _ in "fixture-access" }
+        )
+        let refreshed = await repository.timelineSnapshot(kind: .planets, rowLimit: 3)
+        XCTAssertEqual(WidgetFixtureProtocol.requestCount, 2, "Only the list and the second detail are needed")
+        XCTAssertEqual(refreshed.planetRows.first?.planets?.map(\.hasExtractor), [false, true])
+        XCTAssertEqual(refreshed.planetRows.first?.planetsAt, date)
+        let incomplete = try await WidgetPlanetCache.save(
+            planets, listedAt: Date(), detailDates: [:], characterID: id, store: store
+        )
+        XCTAssertFalse(incomplete)
+    }
+
+    func testAppDetailRefreshDoesNotResurrectAnOldColonyList() async throws {
+        let store = try store()
+        let id = 990_100
+        try store.saveCatalog(.init(accounts: [.init(id: id, name: "Fixture", needsLogin: false)]))
+        let previous = WidgetPlanet(id: 1, hasExtractor: false, cycles: [])
+        let updated = WidgetPlanet(id: 1, hasExtractor: true, cycles: [])
+        let removed = WidgetPlanet(id: 2, hasExtractor: false, cycles: [])
+        try await store.accept(.planets([previous]), id: id, at: now)
+        let newer = now.addingTimeInterval(120)
+        let changed = try await WidgetPlanetCache.save(
+            [updated, removed], listedAt: now.addingTimeInterval(-86400), detailDates: [1: newer, 2: newer],
+            characterID: id, store: store
+        )
+        XCTAssertTrue(changed)
+        let result = try XCTUnwrap(store.snapshot(kind: .planets).planetRows.first)
+        XCTAssertEqual(result.planets, [updated])
+        XCTAssertEqual(result.planetsAt, now)
+    }
+
+    func testSlowPlanetTimelineKeepsExpiredExtractorsAndOriginalSyncTime() async throws {
+        let store = try store()
+        let old = Date().addingTimeInterval(-3 * 86400)
+        let planet = WidgetPlanet(
+            id: 1, planetType: "ice", hasExtractor: true,
+            cycles: [DateInterval(start: old, duration: 3600)]
+        )
+        try store.saveCatalog(.init(accounts: [.init(id: 990_097, name: "Fixture", needsLogin: false)]))
+        try await store.accept(.planets([planet]), id: 990_097, at: old)
+        let repository = WidgetRepository(
+            store: store,
+            snapshotLoader: { store.snapshot(kind: $0, rowLimit: $1) },
+            tokenProvider: { _, _, _ in
+                try await Task.sleep(for: .seconds(10))
+                throw URLError(.timedOut)
+            }
+        )
+        let start = Date()
+        let snapshot = await repository.timelineSnapshot(kind: .planets, rowLimit: 3, cachedPlanetTimeout: 0.1)
+        let date = Date()
+        XCTAssertLessThan(date.timeIntervalSince(start), 2)
+        XCTAssertEqual(snapshot.planetRows.first?.planets, [planet])
+        XCTAssertEqual(snapshot.lastSync(for: .planets, rowLimit: 3), old)
+        XCTAssertEqual(snapshot.planetRows.first?.planets?.first?.extractorProgress(at: date), 1)
+        XCTAssertEqual(WidgetTimelinePlan.dates(in: snapshot, kind: .planets, rowLimit: 3, at: date), [date])
+        XCTAssertEqual(WidgetTimelinePlan.reloadDate(in: snapshot, kind: .planets, rowLimit: 3, at: date),
+                       date.addingTimeInterval(15 * 60))
+    }
+
+    func testPlanetTimelineLoadsCompleteOrderedDetailsWithoutCache() async throws {
+        let store = try store()
+        try store.saveCatalog(.init(
+            accounts: [.init(id: 990_098, name: "Fixture", needsLogin: false)],
+            planetNames: [1: "Fixture 1", 2: "Fixture 2"]
+        ))
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [WidgetFixtureProtocol.self]
+        WidgetFixtureProtocol.configure(failSecondPage: false)
+        let repository = WidgetRepository(
+            session: URLSession(configuration: configuration), store: store,
+            snapshotLoader: { store.snapshot(kind: $0, rowLimit: $1) },
+            tokenProvider: { _, _, deadline in
+                XCTAssertGreaterThan(deadline.timeIntervalSinceNow, 8)
+                return "fixture-access"
+            }
+        )
+        let snapshot = await repository.timelineSnapshot(kind: .planets, rowLimit: 3)
+        XCTAssertEqual(snapshot.planetRows.first?.planets?.map(\.id), [1, 2])
+        XCTAssertNotNil(snapshot.lastSync(for: .planets, rowLimit: 3))
+        XCTAssertEqual(WidgetFixtureProtocol.requestCount, 3)
+    }
+
     func testPartialPlanetFailureDoesNotAdvanceSyncTime() async throws {
         let store = try store()
         let old = Date().addingTimeInterval(-7200)
@@ -490,12 +659,6 @@ final class WidgetRefreshDesignTests: XCTestCase {
             hasExtractor: true,
             cycles: []
         ) }
-        let snapshot = WidgetSnapshot(characters: [.init(
-            id: 990_096,
-            name: "Fixture",
-            planets: planets,
-            planetsAt: old
-        )])
         try store.saveCatalog(.init(
             accounts: [.init(id: 990_096, name: "Fixture", needsLogin: false)],
             planetNames: [1: "Fixture 1", 2: "Fixture 2"]
@@ -506,10 +669,9 @@ final class WidgetRefreshDesignTests: XCTestCase {
         WidgetFixtureProtocol.configure(failSecondPage: true)
         let refresher = WidgetRepository(
             session: URLSession(configuration: configuration), store: store,
-            snapshotLoader: { _, _ in snapshot }, tokenProvider: { _, _, _ in "fixture-access" }
+            snapshotLoader: { store.snapshot(kind: $0, rowLimit: $1) }, tokenProvider: { _, _, _ in "fixture-access" }
         )
-        await refresher.refresh(kind: .planets, rowLimit: 3)
-        let result = store.snapshot()
+        let result = await refresher.timelineSnapshot(kind: .planets, rowLimit: 3)
         XCTAssertEqual(result.characters[0].planetsAt, old)
         XCTAssertEqual(result.characters[0].planets, planets)
         XCTAssertEqual(store.read(.init(source: .planets, id: 990_096))?.failure, .unavailable)

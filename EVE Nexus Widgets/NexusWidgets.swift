@@ -1,6 +1,16 @@
 import SwiftUI
 import WidgetKit
 
+extension WidgetLog {
+    func emit() {
+        do {
+            try WidgetLogBuffer.shared.append(self)
+        } catch {
+            NSLog("Widget log buffer unavailable: %@", Self.reason(error))
+        }
+    }
+}
+
 @main
 struct NexusWidgets: WidgetBundle {
     var body: some Widget {
@@ -65,13 +75,13 @@ struct NexusWidgetProvider: TimelineProvider {
     let kind: NexusWidgetKind
 
     func placeholder(in context: Context) -> NexusWidgetEntry {
-        let now = Date()
-        return NexusWidgetEntry(date: now, snapshot: .preview(at: now))
+        .placeholder(at: Date())
     }
 
     func getSnapshot(in context: Context, completion: @escaping (NexusWidgetEntry) -> Void) {
         let now = Date()
-        let snapshot = context.isPreview ? WidgetSnapshot.preview(at: now) : selectedSnapshot(in: context)
+        let snapshot = context.isPreview ? WidgetSnapshot.preview(at: now)
+            : WidgetPresentation.load(kind: kind, rowLimit: context.family.nexusRowLimit)
         completion(NexusWidgetEntry(
             date: now, snapshot: snapshot, marketTrendColors: kind == .market ? .current : .defaultStyle
         ))
@@ -80,9 +90,8 @@ struct NexusWidgetProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<NexusWidgetEntry>) -> Void) {
         let rowLimit = context.family.nexusRowLimit
         Task {
-            await WidgetRepository.shared.refresh(kind: kind, rowLimit: rowLimit)
+            let snapshot = await WidgetRepository.shared.timelineSnapshot(kind: kind, rowLimit: rowLimit)
             let now = Date()
-            let snapshot = WidgetPresentation.load(kind: kind, rowLimit: rowLimit)
             let entries = WidgetTimelinePlan.dates(in: snapshot, kind: kind, rowLimit: rowLimit, at: now).map {
                 NexusWidgetEntry(
                     date: $0, snapshot: snapshot,
@@ -90,12 +99,9 @@ struct NexusWidgetProvider: TimelineProvider {
                 )
             }
             let reload = WidgetTimelinePlan.reloadDate(in: snapshot, kind: kind, rowLimit: rowLimit, at: now)
+            WidgetLog.write(.info, "\(kind.rawValue) 时间线生成完成，条目 \(entries.count)，下次请求刷新 \(reload)")
             completion(Timeline(entries: entries, policy: .after(reload)))
         }
-    }
-
-    private func selectedSnapshot(in context: Context) -> WidgetSnapshot? {
-        WidgetPresentation.load(kind: kind, rowLimit: context.family.nexusRowLimit)
     }
 }
 

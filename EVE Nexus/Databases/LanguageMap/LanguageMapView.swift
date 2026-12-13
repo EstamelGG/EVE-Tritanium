@@ -1,6 +1,41 @@
 import SwiftUI
 
 struct LanguageMapView: View {
+    private enum SearchCategory: String, CaseIterable, Hashable {
+        case item
+        case system
+        case constellation
+        case region
+        case station
+        case faction
+        case npcCorporation
+        case category
+        case group
+
+        var title: String {
+            switch self {
+            case .item:
+                return NSLocalizedString("Main_Language_Map_Type_Item", comment: "物品")
+            case .system:
+                return NSLocalizedString("Main_Language_Map_Type_System", comment: "星系")
+            case .constellation:
+                return NSLocalizedString("Main_Language_Map_Type_Constellation", comment: "星座")
+            case .region:
+                return NSLocalizedString("Main_Language_Map_Type_Region", comment: "星域")
+            case .station:
+                return NSLocalizedString("Main_Language_Map_Type_Station", comment: "空间站")
+            case .faction:
+                return NSLocalizedString("Main_Language_Map_Type_Faction", comment: "势力")
+            case .npcCorporation:
+                return NSLocalizedString("Main_Language_Map_Type_NPC_Corp", comment: "NPC军团")
+            case .category:
+                return NSLocalizedString("Main_Language_Map_Type_Category", comment: "物品目录")
+            case .group:
+                return NSLocalizedString("Main_Language_Map_Type_Group", comment: "物品组")
+            }
+        }
+    }
+
     // State 属性
     @State private var exactMatchResults: [(id: Int, names: [String: String])] = [] // 完全匹配结果
     @State private var prefixMatchResults: [(id: Int, names: [String: String])] = [] // 前缀匹配结果
@@ -9,6 +44,8 @@ struct LanguageMapView: View {
     @State private var isSearchActive = false
     @State private var hasTypeIdMatch = false
     @State private var showingSettings = false
+    @State private var showingCategoryFilter = false
+    @State private var selectedCategories: Set<SearchCategory> = Set(SearchCategory.allCases)
     @State private var selectedLanguages: [String] = LanguageMapConstants
         .languageMapDefaultLanguages
 
@@ -133,6 +170,11 @@ struct LanguageMapView: View {
                 hasTypeIdMatch = false
             }
         }
+        .onChange(of: selectedCategories) { _, _ in
+            if !searchText.isEmpty {
+                performSearch()
+            }
+        }
         .navigationTitle(NSLocalizedString("Main_Language_Map", comment: ""))
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -142,6 +184,21 @@ struct LanguageMapView: View {
                     Image(systemName: "gear")
                 }
             }
+            if #available(iOS 26.0, *) {
+                // 与市场关注列表一致，让筛选按钮紧邻底部搜索框右侧。
+                DefaultToolbarItem(kind: .search, placement: .bottomBar)
+                ToolbarSpacer(.flexible, placement: .bottomBar)
+                ToolbarItem(placement: .bottomBar) {
+                    categoryFilterButton
+                }
+            } else {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    categoryFilterButton
+                }
+            }
+        }
+        .appSheet(isPresented: $showingCategoryFilter) {
+            categoryFilterView
         }
         .appSheet(isPresented: $showingSettings) {
             LanguageMapSettingsView()
@@ -152,6 +209,82 @@ struct LanguageMapView: View {
                 UserDefaults.standard.stringArray(forKey: LanguageMapConstants.languageMapDefaultsKey)
                     ?? LanguageMapConstants.languageMapDefaultLanguages
         }
+    }
+
+    private var categoryFilterView: some View {
+        NavigationView {
+            List {
+                Section(
+                    header: HStack {
+                        Text(NSLocalizedString("Main_Language_Map_Filter", comment: "筛选类别"))
+                        Spacer()
+                        Button {
+                            if selectedCategories.count == SearchCategory.allCases.count {
+                                selectedCategories = []
+                            } else {
+                                selectedCategories = Set(SearchCategory.allCases)
+                            }
+                        } label: {
+                            HStack(spacing: 4) {
+                                Text(NSLocalizedString("Industry_Filter_Select_All", comment: "全选"))
+                                    .font(.caption)
+                                if selectedCategories.count == SearchCategory.allCases.count {
+                                    Image(systemName: "checkmark.circle.fill")
+                                        .foregroundColor(.blue)
+                                } else {
+                                    Image(systemName: "circle")
+                                        .foregroundColor(.secondary)
+                                }
+                            }
+                            .foregroundColor(.blue)
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                    }
+                ) {
+                    ForEach(SearchCategory.allCases, id: \.self) { category in
+                        Button {
+                            if selectedCategories.contains(category) {
+                                selectedCategories.remove(category)
+                            } else {
+                                selectedCategories.insert(category)
+                            }
+                        } label: {
+                            HStack {
+                                Text(category.title)
+                                    .foregroundColor(.primary)
+                                Spacer()
+                                if selectedCategories.contains(category) {
+                                    Image(systemName: "checkmark")
+                                        .foregroundColor(.blue)
+                                }
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                    }
+                }
+            }
+            .navigationTitle(NSLocalizedString("Misc_Filter", comment: "筛选"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button(NSLocalizedString("Misc_Done", comment: "完成")) {
+                        showingCategoryFilter = false
+                    }
+                }
+            }
+        }
+    }
+
+    private var categoryFilterButton: some View {
+        Button {
+            showingCategoryFilter = true
+        } label: {
+            Image(systemName: selectedCategories.count == SearchCategory.allCases.count
+                ? "line.3.horizontal.decrease.circle"
+                : "line.3.horizontal.decrease.circle.fill")
+        }
+        .accessibilityLabel(NSLocalizedString("Main_Language_Map_Filter", comment: "筛选类别"))
     }
 
     /// 提取结果行视图为单独的组件
@@ -238,45 +371,51 @@ struct LanguageMapView: View {
         let typeIdToSearch = Int(searchText)
 
         // 1) 物品（types）：支持 typeID 精确匹配分支
-        searchLocalizedTable(
-            tableName: "types", idColumn: "type_id", searchText: searchText,
-            typeIdMatch: typeIdToSearch, exact: &exact, prefix: &prefix, fuzzy: &fuzzy
-        )
-        if typeIdToSearch != nil, !exact.isEmpty {
-            hasTypeIdMatch = true
+        if selectedCategories.contains(.item) {
+            searchLocalizedTable(
+                tableName: "types", idColumn: "type_id", searchText: searchText,
+                typeIdMatch: typeIdToSearch, exact: &exact, prefix: &prefix, fuzzy: &fuzzy
+            )
+            if typeIdToSearch != nil, !exact.isEmpty {
+                hasTypeIdMatch = true
+            }
         }
 
         // 2) 星系 / 星座 / 星域（内存 LocalizedText 字典遍历）
-        appendLocalizedMatches(
-            from: SDEMemoryStore.solarSystemNames,
-            searchText: searchText, exact: &exact, prefix: &prefix, fuzzy: &fuzzy
-        )
-        appendLocalizedMatches(
-            from: SDEMemoryStore.constellationNames,
-            searchText: searchText, exact: &exact, prefix: &prefix, fuzzy: &fuzzy
-        )
-        appendLocalizedMatches(
-            from: SDEMemoryStore.regionNames,
-            searchText: searchText, exact: &exact, prefix: &prefix, fuzzy: &fuzzy
-        )
+        if selectedCategories.contains(.system) {
+            appendLocalizedMatches(from: SDEMemoryStore.solarSystemNames, searchText: searchText,
+                                   exact: &exact, prefix: &prefix, fuzzy: &fuzzy)
+        }
+        if selectedCategories.contains(.constellation) {
+            appendLocalizedMatches(from: SDEMemoryStore.constellationNames, searchText: searchText,
+                                   exact: &exact, prefix: &prefix, fuzzy: &fuzzy)
+        }
+        if selectedCategories.contains(.region) {
+            appendLocalizedMatches(from: SDEMemoryStore.regionNames, searchText: searchText,
+                                   exact: &exact, prefix: &prefix, fuzzy: &fuzzy)
+        }
+        if selectedCategories.contains(.station) {
+            appendLocalizedMatches(from: SDEMemoryStore.stations.mapValues(\.names), searchText: searchText,
+                                   exact: &exact, prefix: &prefix, fuzzy: &fuzzy)
+        }
 
         // 3) 势力 / NPC 军团 / 目录 / 组（SQL LIKE，无 typeID 精确匹配分支）
-        searchLocalizedTable(
-            tableName: "factions", idColumn: "id", searchText: searchText,
-            typeIdMatch: nil, exact: &exact, prefix: &prefix, fuzzy: &fuzzy
-        )
-        searchLocalizedTable(
-            tableName: "npcCorporations", idColumn: "corporation_id", searchText: searchText,
-            typeIdMatch: nil, exact: &exact, prefix: &prefix, fuzzy: &fuzzy
-        )
-        searchLocalizedTable(
-            tableName: "categories", idColumn: "category_id", searchText: searchText,
-            typeIdMatch: nil, exact: &exact, prefix: &prefix, fuzzy: &fuzzy
-        )
-        searchLocalizedTable(
-            tableName: "groups", idColumn: "group_id", searchText: searchText,
-            typeIdMatch: nil, exact: &exact, prefix: &prefix, fuzzy: &fuzzy
-        )
+        if selectedCategories.contains(.faction) {
+            searchLocalizedTable(tableName: "factions", idColumn: "id", searchText: searchText,
+                                 typeIdMatch: nil, exact: &exact, prefix: &prefix, fuzzy: &fuzzy)
+        }
+        if selectedCategories.contains(.npcCorporation) {
+            searchLocalizedTable(tableName: "npcCorporations", idColumn: "corporation_id", searchText: searchText,
+                                 typeIdMatch: nil, exact: &exact, prefix: &prefix, fuzzy: &fuzzy)
+        }
+        if selectedCategories.contains(.category) {
+            searchLocalizedTable(tableName: "categories", idColumn: "category_id", searchText: searchText,
+                                 typeIdMatch: nil, exact: &exact, prefix: &prefix, fuzzy: &fuzzy)
+        }
+        if selectedCategories.contains(.group) {
+            searchLocalizedTable(tableName: "groups", idColumn: "group_id", searchText: searchText,
+                                 typeIdMatch: nil, exact: &exact, prefix: &prefix, fuzzy: &fuzzy)
+        }
 
         exactMatchResults = exact
         prefixMatchResults = prefix

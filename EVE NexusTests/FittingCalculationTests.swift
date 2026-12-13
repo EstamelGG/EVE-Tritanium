@@ -4,6 +4,28 @@ import XCTest
 final class FittingCalculationTests: XCTestCase {
     private let db = DatabaseManager.shared
 
+    func testAncillaryArmorRepairUsesLoadedChargeMultiplier() {
+        let attributes = ["armorDamageAmount": 180.0, "chargedArmorDamageMultiplier": 3.0]
+        XCTAssertEqual(FittingRepairStatistics.armorRepairAmount(
+            attributes: attributes, groupID: 1199, chargeQuantity: 8), 540)
+        XCTAssertEqual(FittingRepairStatistics.armorRepairAmount(
+            attributes: attributes, groupID: 1199, chargeQuantity: 1), 540)
+        for quantity: Int? in [0, nil, -1] {
+            XCTAssertEqual(FittingRepairStatistics.armorRepairAmount(
+                attributes: attributes, groupID: 1199, chargeQuantity: quantity), 180)
+        }
+    }
+
+    func testArmorRepairIgnoresChargeMultiplierForOtherGroupsAndMissingAttributes() {
+        XCTAssertEqual(FittingRepairStatistics.armorRepairAmount(
+            attributes: ["armorDamageAmount": 180, "chargedArmorDamageMultiplier": 3],
+            groupID: 62, chargeQuantity: 8), 180)
+        XCTAssertEqual(FittingRepairStatistics.armorRepairAmount(
+            attributes: ["armorDamageAmount": 180], groupID: 1199, chargeQuantity: 8), 180)
+        XCTAssertEqual(FittingRepairStatistics.armorRepairAmount(
+            attributes: ["chargedArmorDamageMultiplier": 3], groupID: 1199, chargeQuantity: 8), 0)
+    }
+
     func testEnvironmentSummaryRelativePercent() throws {
         XCTAssertEqual(try XCTUnwrap(EnvironmentEffectSummary.relativePercent(operation: 4, value: 1.5)), 50, accuracy: 0.0001)
         XCTAssertEqual(try XCTUnwrap(EnvironmentEffectSummary.relativePercent(operation: 4, value: 0.7)), -30, accuracy: 0.0001)

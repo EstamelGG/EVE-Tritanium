@@ -251,6 +251,14 @@ class CharacterPlanetaryAPI {
         checkMergedPlanetCache(characterId: characterID, planetId: planetID, allowExpired: allowExpired)?.detail
     }
 
+    /// Read the payload and its original timestamp together, even when stale.
+    static func cachedColonySample(characterID: Int, planetID: Int) -> (detail: PlanetaryDetail, date: Date)? {
+        let file = colonyCacheURL(characterID: characterID, planetID: planetID)
+        guard let cached = readPlanetCache(file), let date = cached.fetchedAt ?? file.cacheModificationDate
+        else { return nil }
+        return (cached.detail, date)
+    }
+
     /// 保存计算结果到缓存（更新合并后的缓存）
     @PlanetaryCacheWriter
     static func savePlanetaryDetailCalculations(
@@ -353,28 +361,17 @@ class CharacterPlanetaryAPI {
 
     // MARK: - Planet Cache Management
 
-    /// 检查合并后的缓存（统一使用 CachedPlanetaryDetail 格式）
-    private static func checkMergedPlanetCache(characterId: Int, planetId: Int, allowExpired: Bool = false, maxCacheAge: TimeInterval? = nil) -> (detail: PlanetaryDetail, cachedResults: CachedPlanetaryResults?)? {
-        let fileManager = FileManager.default
-
-        let cacheFile = colonyCacheURL(characterID: characterId, planetID: planetId)
-
-        guard fileManager.fileExists(atPath: cacheFile.path) else {
-            return nil
-        }
-
-        // 读取缓存数据
-        guard let data = try? Data(contentsOf: cacheFile) else {
-            return nil
-        }
-
+    private static func readPlanetCache(_ file: URL) -> CachedPlanetaryDetail? {
+        guard let data = try? Data(contentsOf: file) else { return nil }
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
+        return try? decoder.decode(CachedPlanetaryDetail.self, from: data)
+    }
 
-        // 读取 CachedPlanetaryDetail 格式
-        guard let cachedDetail = try? decoder.decode(CachedPlanetaryDetail.self, from: data) else {
-            return nil
-        }
+    /// 检查合并后的缓存（统一使用 CachedPlanetaryDetail 格式）
+    private static func checkMergedPlanetCache(characterId: Int, planetId: Int, allowExpired: Bool = false, maxCacheAge: TimeInterval? = nil) -> (detail: PlanetaryDetail, cachedResults: CachedPlanetaryResults?)? {
+        let cacheFile = colonyCacheURL(characterID: characterId, planetID: planetId)
+        guard let cachedDetail = readPlanetCache(cacheFile) else { return nil }
 
         guard allowExpired || (cachedDetail.fetchedAt ?? cacheFile.cacheModificationDate)
             .map({ Date().timeIntervalSince($0) < (maxCacheAge ?? planetaryDetailCacheExpiration) }) == true else { return nil }

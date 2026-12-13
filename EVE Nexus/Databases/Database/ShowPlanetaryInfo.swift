@@ -16,6 +16,24 @@ struct ShowPlanetaryInfo: View {
 
     private let rowInsets = EdgeInsets(top: 4, leading: 18, bottom: 4, trailing: 18)
 
+    private var exportSections: [ReportSection] {
+        var sections = [ReportSection(title: NSLocalizedString("Planetary_Input_Materials", comment: ""), rows: inputs.map {
+            ReportRow(cells: [$0.name, "× \($0.quantity)"], icon: $0.iconFileName)
+        })]
+        if let output {
+            sections.append(ReportSection(title: NSLocalizedString("Planetary_Output_Info", comment: ""), rows: [
+                ReportRow(cells: [NSLocalizedString("Planetary_Output_Quantity", comment: ""), "\(output.outputValue)"]),
+                ReportRow(cells: [NSLocalizedString("Planetary_Cycle_Time", comment: ""), FormatUtil.formatBlueprintDuration(output.cycleTime)]),
+            ]))
+        }
+        for (key, items) in [("Planetary_Uses", uses), ("Planetary_Facilities", facilities), ("Planetary_Harvest_from", harvestSources)] {
+            sections.append(ReportSection(title: NSLocalizedString(key, comment: ""), columns: [1], rows: items.map {
+                ReportRow(cells: [$0.name], icon: $0.iconFileName)
+            }))
+        }
+        return sections
+    }
+
     var body: some View {
         List {
             if let itemDetails {
@@ -101,6 +119,18 @@ struct ShowPlanetaryInfo: View {
         }
         .listStyle(.insetGrouped)
         .navigationTitle(NSLocalizedString("Item_Info", comment: ""))
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                if let details = itemDetails {
+                    ReportExportButton(title: NSLocalizedString("Report_Export_Item", comment: "")) {
+                        await ItemImageReport.make(
+                            details: details, groups: databaseManager.loadAttributeGroups(for: itemID),
+                            database: databaseManager, additionalSections: exportSections
+                        )
+                    }
+                }
+            }
+        }
         .onAppear {
             itemDetails = databaseManager.getItemDetails(for: itemID)
             loadPlanetaryData()

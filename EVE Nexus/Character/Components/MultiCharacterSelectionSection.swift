@@ -2,12 +2,8 @@ import SwiftUI
 
 /// 角色名称文本：扫描 refreshTokenExpired 标签，过期则追加本地化的"（已过期）"后缀并显示为红色
 struct CharacterNameText: View {
-    let characterId: Int
     let name: String
-
-    private var isExpired: Bool {
-        EVELogin.shared.getCharacterByID(characterId)?.character.refreshTokenExpired ?? false
-    }
+    let isExpired: Bool
 
     private var displayText: String {
         guard isExpired else { return name }
@@ -86,7 +82,10 @@ struct MultiCharacterSelectionSection<Row: View>: View {
                         } else {
                             CharacterPortraitView(characterId: character.id)
                                 .padding(.trailing, 8)
-                            CharacterNameText(characterId: character.id, name: character.name)
+                            CharacterNameText(
+                                name: character.name,
+                                isExpired: EVELogin.shared.getCharacterByID(character.id)?.character.refreshTokenExpired ?? false
+                            )
                             Spacer()
                         }
                         if selected || row != nil {

@@ -59,6 +59,22 @@ final class PlanetaryCalculationReuseTests: XCTestCase {
         }
     }
 
+    func testExtractorMarkerTracksTimeWithinCycleAndHidesOutsideProgram() {
+        let install = "2026-10-13T00:00:00Z"
+        let expiry = "2026-10-13T01:00:00Z"
+        let start = ISO8601DateFormatter().date(from: install)!
+        func position(_ seconds: Double) -> Double? {
+            ExtractorYieldCalculator.chartPosition(
+                installTime: install, expiryTime: expiry, at: start.addingTimeInterval(seconds)
+            )
+        }
+        XCTAssertNil(position(-1))
+        XCTAssertEqual(position(0), 0)
+        XCTAssertEqual(position(450), 0.125)
+        XCTAssertEqual(position(3600), 1)
+        XCTAssertNil(position(3601))
+    }
+
     func testParsedDatesAndCycleBoundariesMatchOriginalSemantics() {
         let install = "2026-10-13T00:00:00Z"
         let expiry = "2026-10-13T01:00:00Z"
