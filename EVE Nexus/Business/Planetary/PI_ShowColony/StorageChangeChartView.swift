@@ -129,20 +129,11 @@ struct StorageChangeChartView: View {
                             // 折线图和填充区域
                             if !chartData.isEmpty {
                                 let chartWidth = geometry.size.width
-                                let chartDataCount = chartData.count
-                                let pointSpacing = chartDataCount > 1 ? chartWidth / CGFloat(chartDataCount - 1) : 0
+                                let nowX = chartWidth * CGFloat(chartCache.position(at: 0))
+                                let selectedX = chartWidth * CGFloat(chartCache.position(at: selectedMinutes))
 
-                                // 计算当前选中时间点的X坐标（基于分钟数匹配）
-                                let currentTimeX: CGFloat? = {
-                                    if let index = chartData.firstIndex(where: { $0.hour == selectedMinutes }) {
-                                        return CGFloat(index) * pointSpacing
-                                    }
-                                    return nil
-                                }()
-
-                                // 计算每个点的坐标和容量状态
-                                let points: [(x: CGFloat, y: CGFloat, status: CapacityStatus)] = chartData.enumerated().map { index, data in
-                                    let x = CGFloat(index) * pointSpacing
+                                let points: [(x: CGFloat, y: CGFloat, status: CapacityStatus)] = chartData.map { data in
+                                    let x = chartWidth * CGFloat(chartCache.position(at: data.hour))
                                     let y = chartHeight - (CGFloat(data.volume) / CGFloat(maxVolume) * chartHeight)
                                     let capacityRatio = capacity > 0 ? data.volume / capacity : 0.0
                                     let status: CapacityStatus = {
@@ -253,14 +244,19 @@ struct StorageChangeChartView: View {
                                     .stroke(lineColor, lineWidth: 2)
                                 }
 
-                                // 绘制当前时间点的垂直线
-                                if let currentX = currentTimeX {
+                                // 预览未来时仍标出历史与预测的分界。
+                                if nowX > 0 && selectedMinutes != 0 {
                                     Path { path in
-                                        path.move(to: CGPoint(x: currentX, y: 0))
-                                        path.addLine(to: CGPoint(x: currentX, y: chartHeight))
+                                        path.move(to: CGPoint(x: nowX, y: 0))
+                                        path.addLine(to: CGPoint(x: nowX, y: chartHeight))
                                     }
-                                    .stroke(PlanetaryFacilityColors.storageChartCurrentTimeLine, lineWidth: 1)
+                                    .stroke(Color.secondary, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
                                 }
+                                Path { path in
+                                    path.move(to: CGPoint(x: selectedX, y: 0))
+                                    path.addLine(to: CGPoint(x: selectedX, y: chartHeight))
+                                }
+                                .stroke(PlanetaryFacilityColors.storageChartCurrentTimeLine, lineWidth: 1)
                             }
                         }
                     }

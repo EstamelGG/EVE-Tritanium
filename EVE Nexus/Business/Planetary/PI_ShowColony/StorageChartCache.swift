@@ -17,6 +17,12 @@ struct StorageChartCache {
     private(set) var samples: [Sample] = []
     private(set) var maxVolume: Double = 1
 
+    /// 历史与预测的采样间隔不同，横坐标按实际经过的分钟数计算。
+    func position(at minute: Int) -> Double {
+        guard let first = samples.first?.hour, let last = samples.last?.hour, last > first else { return 0 }
+        return Double(minute - first) / Double(last - first)
+    }
+
     @discardableResult
     mutating func update(_ newInput: StorageChartInput) -> Bool {
         guard input != newInput else { return false }

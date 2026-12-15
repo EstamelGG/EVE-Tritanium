@@ -16,21 +16,20 @@ struct StorageFacilityView: View {
     let selectedMinutes: Int // 当前选中的分钟数（0 = 当前时间）
     let realtimeColony: Colony? // 实时模拟的殖民地数据
     let isSnapshotsReady: Bool // 快照是否已计算完成
-    let storageVolumeCache: [Int64: [Int: Double]] // 存储设施体积缓存 [pinId: [小时数: 体积]]
-    let isColonyStopped: Bool // 殖民地是否已停工
+    let storageVolumeCache: [Int64: [Int: Double]] // 存储设施体积缓存 [pinId: [分钟数: 体积]]
     // 仅指挥中心：在类型名称右侧显示 `upgrade_level`（与殖民地列表文案一致）；非指挥中心为 `nil`
     let commandCenterUpgradeLevel: Int?
     @State private var isChartExpanded = false // 图表是否展开
 
-    /// 检查该仓储是否有传入路由
-    private var hasIncomingRoutes: Bool {
+    /// 检查该仓储是否有输入或输出路由
+    private var hasStorageRoutes: Bool {
         // 优先从实时殖民地检查，如果没有则从快照检查
         if let realtimeColony = realtimeColony {
-            return realtimeColony.routes.contains { $0.destinationPinId == pin.pinId }
+            return realtimeColony.routes.contains { $0.destinationPinId == pin.pinId || $0.sourcePinId == pin.pinId }
         }
         // 如果实时殖民地不存在，从快照中检查（使用第一个可用的快照）
         if let firstSnapshot = hourlySnapshots.values.first {
-            return firstSnapshot.routes.contains { $0.destinationPinId == pin.pinId }
+            return firstSnapshot.routes.contains { $0.destinationPinId == pin.pinId || $0.sourcePinId == pin.pinId }
         }
         return false
     }
@@ -112,8 +111,8 @@ struct StorageFacilityView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
 
-        // 仓储变化图表按钮（仅当有传入路由时显示）
-        if hasIncomingRoutes {
+        // 仓储变化图表按钮（包括仅向工厂供料的仓库）
+        if hasStorageRoutes {
             if isSnapshotsReady {
                 Button(action: {
                     withAnimation {
@@ -122,11 +121,11 @@ struct StorageFacilityView: View {
                 }) {
                     HStack(alignment: .center, spacing: 12) {
                         Image(systemName: isChartExpanded ? "chart.bar.fill" : "chart.bar")
-                            .foregroundColor(isColonyStopped ? .gray : .blue)
+                            .foregroundColor(.blue)
                             .frame(width: 32, height: 32)
                         Text(NSLocalizedString("Storage_Change_Chart", comment: "仓储变化图表"))
                             .font(.subheadline)
-                            .foregroundColor(isColonyStopped ? .gray : .blue)
+                            .foregroundColor(.blue)
                         Spacer()
                         Image(systemName: isChartExpanded ? "chevron.up" : "chevron.down")
                             .foregroundColor(.secondary)
@@ -135,7 +134,6 @@ struct StorageFacilityView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .disabled(isColonyStopped)
             } else {
                 // 快照未完成时，显示加载指示器
                 HStack(alignment: .center, spacing: 12) {

@@ -81,7 +81,7 @@ class ColonySimulation {
     ///   - targetTime: 目标时间
     ///   - progressCallback: 可选的进度回调，参数为 (当前事件索引, 总事件数, 当前模拟时间)
     /// - Returns: 模拟后的殖民地
-    static func simulate(colony: Colony, targetTime: Date, progressCallback: SimulationProgressCallback? = nil) -> Colony {
+    static func simulate(colony: Colony, targetTime: Date, storageHistory: StorageVolumeHistory? = nil, progressCallback: SimulationProgressCallback? = nil) -> Colony {
         // 克隆殖民地以避免修改原始数据
         var simulatedColony = colony.clone()
 
@@ -139,7 +139,7 @@ class ColonySimulation {
         runEventDrivenSimulation(
             lookup: lookup,
             colony: &simulatedColony, targetTime: targetTime, startTime: startTime,
-            eventQueue: &eventQueue, progressCallback: progressCallback
+            eventQueue: &eventQueue, storageHistory: storageHistory, progressCallback: progressCallback
         )
 
         // 更新设施状态
@@ -386,7 +386,7 @@ class ColonySimulation {
     ///   - startTime: 模拟开始时间
     ///   - eventQueue: 事件队列（inout参数）
     ///   - progressCallback: 可选的进度回调
-    private static func runEventDrivenSimulation(lookup: Lookup, colony: inout Colony, targetTime: Date, startTime: Date, eventQueue: inout [(date: Date, pinId: Int64)], progressCallback: SimulationProgressCallback?) {
+    private static func runEventDrivenSimulation(lookup: Lookup, colony: inout Colony, targetTime: Date, startTime: Date, eventQueue: inout [(date: Date, pinId: Int64)], storageHistory: StorageVolumeHistory?, progressCallback: SimulationProgressCallback?) {
         // 保存当前模拟时间
         var currentSimTime = colony.currentSimTime
 
@@ -422,6 +422,8 @@ class ColonySimulation {
             if eventTime > targetTime {
                 break
             }
+
+            storageHistory?.sample(before: eventTime, pins: colony.pins)
 
             // 更新当前模拟时间
             currentSimTime = eventTime
@@ -1680,6 +1682,45 @@ class ColonySimulationManager {
         } else {
             // 如果采样点数量已经小于等于目标数量，直接返回
             return snapshots
+        }
+    }
+}
+
+/// 仅在详情页的初始模拟中使用。负数表示距本次模拟目标时间的分钟数。
+final class StorageVolumeHistory {
+    private let now: Date
+    private let step: Int
+    private var minute: Int
+    private(set) var volumes: [Int64: [Int: Double]] = [:]
+
+    init(start: Date, now: Date) {
+        self.now = now
+        let duration = max(0, now.timeIntervalSince(start) / 60)
+        minute = -Int(duration.rounded(.up))
+        step = max(1, Int((duration / 180).rounded(.up)))
+    }
+
+    /// 事件之间库存不变。严格早于事件才采样，让同一时刻的所有转运完成后再记录。
+    func sample(before event: Date, pins: [Pin]) {
+        while minute < 0, now.addingTimeInterval(Double(minute) * 60) < event {
+            Self.record(pins, at: minute, into: &volumes)
+            minute += step
+        }
+    }
+
+    static func combined(history: [Int64: [Int: Double]], snapshots: [Int: Colony]) -> [Int64: [Int: Double]] {
+        var result = history
+        for (minute, snapshot) in snapshots {
+            record(snapshot.pins, at: minute, into: &result)
+        }
+        return result
+    }
+
+    private static func record(_ pins: [Pin], at minute: Int, into result: inout [Int64: [Int: Double]]) {
+        for pin in pins where pin is Pin.Storage || pin is Pin.Launchpad || pin is Pin.CommandCenter {
+            result[pin.id, default: [:]][minute] = pin.contents.reduce(0.0) {
+                $0 + Double($1.value) * $1.key.volume
+            }
         }
     }
 }

@@ -45,3 +45,45 @@ final class StorageChartCacheTests: XCTestCase {
         }
     }
 }
+
+extension StorageChartCacheTests {
+    private func storagePin() -> Pin.Storage {
+        Pin.Storage(
+            id: 42, type: .init(id: 1, name: "Storage", volume: 0),
+            name: "", designator: "", lastRunTime: nil,
+            contents: [.init(id: 2, name: "Product", volume: 0.5): 10],
+            capacityUsed: 5, isActive: false, latitude: 0, longitude: 0, status: .static
+        )
+    }
+
+    func testHistorySamplesAfterAllTransfersAtSameTime() {
+        let now = Date()
+        let history = StorageVolumeHistory(start: now.addingTimeInterval(-180), now: now)
+        let pin = storagePin()
+        let transfer = now.addingTimeInterval(-120)
+        history.sample(before: transfer, pins: [pin])
+        pin.contents.removeAll()
+        history.sample(before: transfer, pins: [pin])
+        pin.contents = [.init(id: 3, name: "Product", volume: 2): 4]
+        history.sample(before: now, pins: [pin])
+        XCTAssertEqual(history.volumes[42], [-3: 5, -2: 8, -1: 8])
+    }
+
+    func testStoppedStorageHistoryIsBoundedAndExcludesNow() {
+        let now = Date()
+        let history = StorageVolumeHistory(start: now.addingTimeInterval(-86400 * 31), now: now)
+        history.sample(before: now, pins: [storagePin()])
+        let samples = history.volumes[42] ?? [:]
+        XCTAssertEqual(samples[-31 * 1440], 5)
+        XCTAssertLessThanOrEqual(samples.count, 180)
+        XCTAssertNil(samples[0])
+    }
+
+    func testChartUsesElapsedTimeAcrossDifferentSamplingIntervals() {
+        var cache = StorageChartCache()
+        cache.update(StorageChartInput(pinId: 1, capacity: 100, volumes: [-180: 2, -90: 3, 0: 5, 60: 4]))
+        XCTAssertEqual(cache.position(at: 0), 0.75)
+        XCTAssertEqual(cache.position(at: 60), 1)
+        XCTAssertEqual(cache.position(at: -180), 0)
+    }
+}

@@ -16,6 +16,12 @@ struct PlanetDetailView: View {
     @State private var typeMarketGroupIds: [Int: Int] = [:] // 存储type_id到marketGroupID的映射（用于排序仓储内容）
     @State private var typeVolumes: [Int: Double] = [:] // 存储type_id到体积的映射
     @State private var typeEnNames: [Int: String] = [:] // 存储type_id到en_name的映射（用于识别工厂类型）
+    private struct StoragePriceRequest: Equatable {
+        let revision: UUID
+        let typeIds: [Int]
+    }
+
+    @State private var storagePriceRequest: StoragePriceRequest?
     @State private var storageContentMarketPrices: [Int: MarketPriceData] = [:] // 仓储物品 EIV 估价（整页一次拉取）
     @State private var schematicDetails: [Int: SchematicInfo] = [:]
     @State private var colonyRevision = UUID() // 刷新后丢弃旧模拟及快照结果
@@ -181,7 +187,6 @@ struct PlanetDetailView: View {
                                         realtimeColony: simulatedColony,
                                         isSnapshotsReady: !hourlySnapshots.isEmpty && !isGeneratingSnapshots,
                                         storageVolumeCache: storageVolumeCache,
-                                        isColonyStopped: isRealtimeColonyStopped,
                                         commandCenterUpgradeLevel: groupId == 1027
                                             ? (displayColony?.upgradeLevel ?? simulatedColony?.upgradeLevel)
                                             : nil
@@ -353,6 +358,12 @@ struct PlanetDetailView: View {
         }
         .navigationTitle(planetName)
         .navigationBarTitleDisplayMode(.inline)
+        // 估价独立于模拟和刷新，离开页面或请求变化时由 SwiftUI 取消。
+        .task(id: storagePriceRequest, priority: .utility) { [storagePriceRequest] in
+            if let request = storagePriceRequest {
+                await loadStorageContentMarketPrices(request)
+            }
+        }
         .task {
             if !hasInitialized {
                 // 延迟一小段时间，确保视图层级完全建立
@@ -669,51 +680,6 @@ struct PlanetDetailView: View {
         return floor(newTime.timeIntervalSince1970) != floor(currentTime.timeIntervalSince1970)
     }
 
-    /// 计算存储设施体积缓存
-    private func calculateStorageVolumeCache(snapshots: [Int: Colony], currentColony _: Colony) async {
-        // 预先计算并缓存每个存储设施在每个时间点的体积数据
-        var volumeCache: [Int64: [Int: Double]] = [:]
-
-        // 获取当前主线程的 typeVolumes 和 typeGroupIds 副本
-        let (volumes, groupIds, planetDetailPins) = await MainActor.run {
-            (self.typeVolumes, self.typeGroupIds, self.planetDetail?.pins ?? [])
-        }
-
-        // 从 planetDetail 中找出所有存储设施的 pinId（与 UI 判断逻辑一致）
-        let storagePinIds = Set(planetDetailPins.compactMap { pin -> Int64? in
-            if let groupId = groupIds[pin.typeId],
-               storageCapacities.keys.contains(groupId)
-            {
-                return pin.pinId
-            }
-            return nil
-        })
-
-        Logger.info("找到 \(storagePinIds.count) 个存储设施 pinId: \(storagePinIds)")
-
-        // 处理所有快照数据（只包含实际采样点，不包含每一分钟的数据）
-        // 例如：采样间隔0.2小时（12分钟），则只保存0、12、24、36...分钟的数据
-        for (minutes, snapshot) in snapshots {
-            for pin in snapshot.pins {
-                // 使用 pinId 判断，而不是类型判断，确保与 UI 逻辑一致
-                if storagePinIds.contains(pin.id) {
-                    let totalVolume = pin.contents.reduce(0.0) { sum, pair in
-                        sum + (Double(pair.value) * (volumes[pair.key.id] ?? pair.key.volume))
-                    }
-                    if volumeCache[pin.id] == nil {
-                        volumeCache[pin.id] = [:]
-                    }
-                    volumeCache[pin.id]?[minutes] = totalVolume
-                }
-            }
-        }
-
-        await MainActor.run {
-            self.storageVolumeCache = volumeCache
-            Logger.info("存储设施体积缓存计算完成，共 \(volumeCache.count) 个存储设施")
-        }
-    }
-
     /// 检查是否有工厂或提取器周期完成需要重新模拟
     /// - Parameter newTime: 新时间
     /// - Returns: 是否需要重新模拟
@@ -764,6 +730,7 @@ struct PlanetDetailView: View {
             colonyRevision = revision
             isLoading = true
             error = nil
+            storagePriceRequest = nil
             storageContentMarketPrices = [:]
 
             do {
@@ -805,14 +772,15 @@ struct PlanetDetailView: View {
                         lastUpdate: info.lastUpdate
                     )
 
-                    // 使用ColonySimulationManager执行模拟到当前时间
+                    // 在初次模拟中采集仓储历史，不生成历史殖民地快照。
                     // 在后台线程执行，避免阻塞主线程和 UI 交互
                     isSimulatingInitial = true
                     simulationProgress = 0.0
-                    let simulatedColonyResult = await Task.detached(priority: .userInitiated) {
-                        ColonySimulationManager.shared.simulateColony(
-                            colony: colony,
-                            targetTime: Date()
+                    let (simulatedColonyResult, history) = await Task.detached(priority: .userInitiated) {
+                        let now = Date()
+                        let recorder = StorageVolumeHistory(start: colony.currentSimTime, now: now)
+                        let result = ColonySimulation.simulate(
+                            colony: colony, targetTime: now, storageHistory: recorder
                         ) { progress in
                             // 在主线程更新进度
                             Task { @MainActor in
@@ -820,6 +788,8 @@ struct PlanetDetailView: View {
                                 self.simulationProgress = progress
                             }
                         }
+                        recorder.sample(before: now, pins: result.pins)
+                        return (result, recorder.volumes)
                     }.value
                     await MainActor.run {
                         guard self.colonyRevision == revision else { return }
@@ -848,21 +818,16 @@ struct PlanetDetailView: View {
                             // 第一步：生成所有快照
                             let snapshots = ColonySimulationManager.shared.generateHourlySnapshots(colony: currentColony)
 
+                            let volumes = StorageVolumeHistory.combined(history: history, snapshots: snapshots)
                             await MainActor.run {
                                 guard self.colonyRevision == revision else { return }
+                                self.storageVolumeCache = volumes
                                 self.hourlySnapshots = snapshots
                                 self.isGeneratingSnapshots = false
                                 // 设置初始选中小时为0（当前时间）
                                 self.selectedMinutes = 0
                                 // 输出快照数据点数量日志
                                 Logger.info("快照计算完成，共有 \(snapshots.count) 个数据点位")
-
-                                // 如果 typeVolumes 已经加载，立即计算缓存
-                                if !self.typeVolumes.isEmpty {
-                                    Task.detached(priority: .utility) {
-                                        await self.calculateStorageVolumeCache(snapshots: snapshots, currentColony: currentColony)
-                                    }
-                                }
                             }
                         }
                     }
@@ -952,21 +917,10 @@ struct PlanetDetailView: View {
                             typeEnNames[typeId] = info.enName
                         }
                     }
-
-                    // typeVolumes 加载完成后，如果快照已生成，立即计算存储设施体积缓存
-                    if !hourlySnapshots.isEmpty, let currentColony = simulatedColony, !typeVolumes.isEmpty {
-                        Task.detached(priority: .utility) {
-                            await self.calculateStorageVolumeCache(snapshots: self.hourlySnapshots, currentColony: currentColony)
-                        }
-                    }
                 }
 
                 if let detail = planetDetail {
-                    await loadStorageContentMarketPrices(
-                        detail: detail, simulatedColony: simulatedColony
-                    )
-                } else {
-                    storageContentMarketPrices = [:]
+                    updateStoragePriceRequest(detail: detail, simulatedColony: simulatedColony)
                 }
 
                 // 数据加载完成后，更新当前时间以确保显示最新的倒计时
@@ -1045,20 +999,13 @@ struct PlanetDetailView: View {
             self.simulatedColony = newSimulatedColony
             self.lastSimulationTime = now
             if let detail = self.planetDetail {
-                Task {
-                    await self.loadStorageContentMarketPrices(
-                        detail: detail, simulatedColony: newSimulatedColony
-                    )
-                }
+                self.updateStoragePriceRequest(detail: detail, simulatedColony: newSimulatedColony)
             }
         }
     }
 
     /// 所有仓储设施中实际会出现的物品 type_id（ESI 快照 + 模拟后库存并集），用于批量拉价
-    private func storageContentTypeIds(
-        from detail: PlanetaryDetail,
-        simulatedColony: Colony?
-    ) -> [Int] {
+    private func updateStoragePriceRequest(detail: PlanetaryDetail, simulatedColony: Colony?) {
         var ids = Set<Int>()
         for pin in detail.pins {
             guard let groupId = typeGroupIds[pin.typeId],
@@ -1080,20 +1027,20 @@ struct PlanetDetailView: View {
                 }
             }
         }
-        return Array(ids)
+        storagePriceRequest = ids.isEmpty ? nil : StoragePriceRequest(
+            revision: colonyRevision, typeIds: ids.sorted()
+        )
+        if ids.isEmpty {
+            storageContentMarketPrices = [:]
+        }
     }
 
-    /// 先 `getMarketPrices` 批量取 EIV/均价；对仍无有效单价的 type 用 Jita 清单补价（仍无则由 UI 显示占位）
-    private func loadStorageContentMarketPrices(
-        detail: PlanetaryDetail,
-        simulatedColony: Colony?
-    ) async {
-        let storageIds = storageContentTypeIds(from: detail, simulatedColony: simulatedColony)
-        guard !storageIds.isEmpty else {
-            storageContentMarketPrices = [:]
-            return
-        }
+    private func loadStorageContentMarketPrices(_ request: StoragePriceRequest) async {
+        let storageIds = request.typeIds
         var prices = await MarketPriceUtil.getMarketPrices(typeIds: storageIds)
+        guard !Task.isCancelled, storagePriceRequest == request else { return }
+        // 已有的均价先显示，无需等待缺价物品的 Jita 订单。
+        storageContentMarketPrices = prices
         let needJita = storageIds.filter { id in
             guard let p = prices[id] else { return true }
             return p.averagePrice <= 0 && p.adjustedPrice <= 0
@@ -1102,6 +1049,7 @@ struct PlanetDetailView: View {
             let jita = await MarketPriceUtil.getJitaOrderPricesFromGitHubList(
                 typeIds: needJita
             )
+            guard !Task.isCancelled, storagePriceRequest == request else { return }
             for (id, sell) in jita where sell > 0 {
                 if prices[id] == nil {
                     prices[id] = MarketPriceData(adjustedPrice: sell, averagePrice: sell)
@@ -1109,7 +1057,7 @@ struct PlanetDetailView: View {
                     prices[id] = MarketPriceData(adjustedPrice: sell, averagePrice: sell)
                 }
             }
+            storageContentMarketPrices = prices
         }
-        storageContentMarketPrices = prices
     }
 }
