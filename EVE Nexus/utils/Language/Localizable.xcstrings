@@ -13140,6 +13140,12 @@
             "value" : "Incursions"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вторжения"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13386,6 +13392,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sovereignty"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Суверенитет"
           }
         },
         "zh-Hans" : {
@@ -22574,6 +22586,12 @@
             "value" : "No Sovereignty"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет суверенитета"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29224,6 +29242,12 @@
             "value" : "Frontline"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фронт"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29340,6 +29364,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Insurgencies"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстания"
           }
         },
         "zh-Hans" : {
@@ -34564,6 +34594,12 @@
             "value" : "Frontlines"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Линии фронта"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -34578,6 +34614,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Insurgency"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстание"
           }
         },
         "zh-Hans" : {
@@ -44698,6 +44740,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sovereignty"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Суверенитет"
           }
         },
         "zh-Hans" : {
