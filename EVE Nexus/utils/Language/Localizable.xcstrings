@@ -1140,8 +1140,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Управление доступом"
+            "state" : "translated",
+            "value" : "Изменить"
           }
         },
         "zh-Hans" : {
@@ -7575,6 +7575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Birthday"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дата рождения"
           }
         },
         "zh-Hans" : {
@@ -18658,7 +18664,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Скопировать информацию о вторжениях в буфер обмена"
           }
         },
