@@ -9012,6 +9012,12 @@
             "value" : "Please enter discount (0-99999), e.g. 90 means %@ off (%@)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пожалуйста, введите размер скидки (0-99999), например, 90 означает %@ скидки (%@)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12449,6 +12455,12 @@
             "value" : "Wormhole"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Червоточина"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12619,6 +12631,12 @@
             "value" : "Class %d Wormhole"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кротовая нора класса %d"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12634,6 +12652,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Other"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "другое"
           }
         },
         "zh-Hans" : {
@@ -14205,6 +14229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter name for the new watchlist"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите название для нового списка наблюдения"
           }
         },
         "zh-Hans" : {
@@ -16513,6 +16543,12 @@
             "value" : "Enter Mutation Value"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите значение мутации"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16575,6 +16611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter value"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите значение"
           }
         },
         "zh-Hans" : {
@@ -18927,6 +18969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Please enter a name for the preset"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пожалуйста, введите название пресета"
           }
         },
         "zh-Hans" : {
@@ -21878,6 +21926,12 @@
             "value" : "%@ to pirate NPC bounties and security status gain"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ для получения пиратских наград NPC и статуса безопасности"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22133,6 +22187,12 @@
             "value" : "Mastery Level %@"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уровень мастерства %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22148,6 +22208,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ship Skill Requirements Not Met"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требования к навыкам управления кораблём не выполнены"
           }
         },
         "zh-Hans" : {
@@ -22623,6 +22689,12 @@
             "value" : "Are you sure you want to recalculate the jump map data? This may take some time."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы уверены, что хотите пересчитать данные карты прыжков? Это может занять некоторое время."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22703,6 +22775,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save Jump Map"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить карту переходов"
           }
         },
         "zh-Hans" : {
@@ -23649,6 +23727,12 @@
             "value" : "Select languages to display in the language map. English is always included, you need to select at least one additional language."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите языки, которые будут отображаться на языковой карте. Английский язык включен по умолчанию, вам нужно выбрать хотя бы один дополнительный язык."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23664,6 +23748,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Please select at least 1 language"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пожалуйста, выберите хотя бы 1 язык"
           }
         },
         "zh-Hans" : {
@@ -23683,6 +23773,12 @@
             "value" : "Select Languages"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать языки"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23698,6 +23794,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Language Map Settings"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройка языка Карты"
           }
         },
         "zh-Hans" : {
@@ -24580,6 +24682,12 @@
             "value" : " Command Center Hold"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удержание командного центра"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24989,6 +25097,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show Map"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать карту"
           }
         },
         "zh-Hans" : {
@@ -27316,7 +27430,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ships"
+            "value" : "Корабли"
           }
         },
         "zh-Hans" : {
@@ -29901,6 +30015,12 @@
             "value" : "Language Map"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык карты"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29941,6 +30061,12 @@
             "value" : "Filter categories"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фильтр по категориям"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29956,6 +30082,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All categories"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все категории"
           }
         },
         "zh-Hans" : {
@@ -29975,6 +30107,12 @@
             "value" : "Fuzzy Match"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нечеткое соответствие"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29990,6 +30128,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Display languages"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать языки"
           }
         },
         "zh-Hans" : {
@@ -30009,6 +30153,12 @@
             "value" : "No Results"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет результатов"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30024,6 +30174,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prefix Match"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Префиксное соответствие"
           }
         },
         "zh-Hans" : {
@@ -30158,6 +30314,12 @@
             "value" : "5. Item Categories"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Категории элементов"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30173,6 +30335,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "6. Item Groups"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Категории товаров"
           }
         },
         "zh-Hans" : {
@@ -30192,6 +30360,12 @@
             "value" : "Language Settings"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Языковые настройки"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30207,6 +30381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supported search objects:"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поддерживаемые объекты поиска:"
           }
         },
         "zh-Hans" : {
@@ -30226,6 +30406,12 @@
             "value" : "Item Category"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Категория элемента"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30241,6 +30427,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Constellation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Созвездие"
           }
         },
         "zh-Hans" : {
@@ -30283,6 +30475,12 @@
             "value" : "Item Group"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Группа элемента"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30298,6 +30496,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Item"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Элемент"
           }
         },
         "zh-Hans" : {
@@ -30340,6 +30544,12 @@
             "value" : "Region"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Регион"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30357,6 +30567,12 @@
             "value" : "Station"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Станция"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30372,6 +30588,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solar System"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Солнечная система"
           }
         },
         "zh-Hans" : {
@@ -32161,6 +32383,12 @@
             "value" : "Enter a quantity between 1 and 999,999,999."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите число от 1 до 999 999 999."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32246,6 +32474,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Info of wormhole"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Информация о червоточине"
           }
         },
         "zh-Hans" : {
@@ -32357,6 +32591,12 @@
             "value" : "Mastery"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мастерство"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32435,6 +32675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NPC Entity"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сущность NPC"
           }
         },
         "zh-Hans" : {
@@ -39055,6 +39301,12 @@
             "value" : "Star Map"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звездная карта"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39296,6 +39548,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wormholes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Червоточины (ВХ)"
           }
         },
         "zh-Hans" : {
@@ -39698,6 +39956,12 @@
             "value" : "Mastery"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мастерство"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39738,6 +40002,12 @@
             "value" : "No ships match \"%@\""
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет кораблей, соответствующих \"%@\""
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39753,6 +40023,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not Qualified"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не соответствует требованиям"
           }
         },
         "zh-Hans" : {
@@ -39772,6 +40048,12 @@
             "value" : "Qualified"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Квалифицированный"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39787,6 +40069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ - Mastery %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ - Мастерство %@"
           }
         },
         "zh-Hans" : {
@@ -39827,6 +40115,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skill Requirements"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требования к навыкам"
           }
         },
         "zh-Hans" : {
@@ -43707,6 +44001,12 @@
             "value" : "Enter 0-100"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите 0-100"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45334,6 +45634,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Select system as production center"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите систему в качестве производственного центра"
           }
         },
         "zh-Hans" : {
@@ -49989,6 +50295,12 @@
             "value" : " Command Center Hold"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удержание командного центра"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50395,6 +50707,12 @@
             "value" : "Planet (Barren)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Barren)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50410,6 +50728,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planet (Gas)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Gas)"
           }
         },
         "zh-Hans" : {
@@ -50429,6 +50753,12 @@
             "value" : "Planet (Ice)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Ice)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50444,6 +50774,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jove Observatory"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обсерватория Джове"
           }
         },
         "zh-Hans" : {
@@ -50463,6 +50799,12 @@
             "value" : "Planet (Lava)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Lava)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50478,6 +50820,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planet (Oceanic)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Oceanic)"
           }
         },
         "zh-Hans" : {
@@ -50497,6 +50845,12 @@
             "value" : "Planet (Plasma)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Plasma)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50512,6 +50866,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planet (Storm)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Storm)"
           }
         },
         "zh-Hans" : {
@@ -50531,6 +50891,12 @@
             "value" : "Planet (Temperate)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Temperate)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50546,6 +50912,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "System information"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Информация о системе"
           }
         },
         "zh-Hans" : {
@@ -50565,6 +50937,12 @@
             "value" : "Jumps"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прыжки"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50580,6 +50958,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loading…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка"
           }
         },
         "zh-Hans" : {
@@ -50599,6 +50983,12 @@
             "value" : "NPC kills"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убийства NPC"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50614,6 +51004,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pod kills"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уничтожение ПОД"
           }
         },
         "zh-Hans" : {
@@ -50656,6 +51052,12 @@
             "value" : "Ship kills"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уничтожения кораблей"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50671,6 +51073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Failed to load star map data"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить данные звёздной карты"
           }
         },
         "zh-Hans" : {
@@ -50690,6 +51098,12 @@
             "value" : "Loading..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50705,6 +51119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No matching regions found"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не найдено совпадающих регионов"
           }
         },
         "zh-Hans" : {
@@ -50724,6 +51144,12 @@
             "value" : "Reset View"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить представление"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50739,6 +51165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retry"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить"
           }
         },
         "zh-Hans" : {
@@ -50781,6 +51213,12 @@
             "value" : "Search system"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск системы"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50798,6 +51236,12 @@
             "value" : "Star Map"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звездная карта"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50813,6 +51257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unknown"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не известно"
           }
         },
         "zh-Hans" : {
@@ -50969,6 +51419,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter structure name"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите название структуры"
           }
         },
         "zh-Hans" : {
@@ -54413,6 +54869,12 @@
             "value" : "This wormhole is beginning to decay, and probably won't last another day"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта червоточина начинает разрушаться и, вероятно, не протянет и дня."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -54430,6 +54892,12 @@
             "value" : "This wormhole has not yet begun its natural cycle of decay and should last at least another day"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта червоточина еще не начала свой естественный процесс разрушения и просуществует еще как минимум сутки."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -54445,6 +54913,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This wormhole is reaching the end of its natural lifetime"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта червоточина приближается к концу своего естественного срока жизни"
           }
         },
         "zh-Hans" : {
