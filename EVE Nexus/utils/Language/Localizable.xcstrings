@@ -1140,8 +1140,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Управление доступом"
+            "state" : "translated",
+            "value" : "Изменить"
           }
         },
         "zh-Hans" : {
@@ -1451,6 +1451,12 @@
             "value" : "%d Agents"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d Агентов"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1466,6 +1472,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Including COSMOS, Epic Arc etc"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включая COSMOS, Epic Arc etc"
           }
         },
         "zh-Hans" : {
@@ -1485,6 +1497,12 @@
             "value" : "L%d"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ур. %d"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1500,6 +1518,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loading..."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка"
           }
         },
         "zh-Hans" : {
@@ -1536,6 +1560,12 @@
             "value" : "No agents found."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Агенты не найдены"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1551,6 +1581,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Any"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Любой"
           }
         },
         "zh-Hans" : {
@@ -1570,6 +1606,12 @@
             "value" : "Any"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Любой"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1585,6 +1627,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Any"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Любой"
           }
         },
         "zh-Hans" : {
@@ -1604,6 +1652,12 @@
             "value" : "Any"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Любой"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1619,6 +1673,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Any"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Любой"
           }
         },
         "zh-Hans" : {
@@ -1638,6 +1698,12 @@
             "value" : "Any"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Любой"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1653,6 +1719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show Agents"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать агентов"
           }
         },
         "zh-Hans" : {
@@ -1672,6 +1744,12 @@
             "value" : "Corporation"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корпорация"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1689,6 +1767,12 @@
             "value" : "Division"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дивизион"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1704,6 +1788,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Faction"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фракция"
           }
         },
         "zh-Hans" : {
@@ -1738,6 +1828,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Level"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уровень"
           }
         },
         "zh-Hans" : {
@@ -1791,6 +1887,12 @@
             "value" : "No agents found matching your criteria"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Агенты, соответствующие вашим критериям, не найдены"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1808,6 +1910,12 @@
             "value" : "Search Results"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Результаты поиска"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1823,6 +1931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "System"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Система"
           }
         },
         "zh-Hans" : {
@@ -1859,6 +1973,12 @@
             "value" : "Agent Search"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск агента"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1874,6 +1994,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Type"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тип"
           }
         },
         "zh-Hans" : {
@@ -2010,6 +2136,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Factional Warfare Agent"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Агент межфракционных войн"
           }
         },
         "zh-Hans" : {
@@ -2214,6 +2346,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FW"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ФВ"
           }
         },
         "zh-Hans" : {
@@ -2537,6 +2675,12 @@
             "value" : "Alliance Standings"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отношения альянса"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2552,6 +2696,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analyze what products can be produced entirely on a single planet within a selected system. This tool identifies complete production chains that don't require inter-planetary transport.\n\n• Shows all single-planet capable products\n• Groups results by product level (P1-P4)\n• Displays compatible planet types and availability"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проанализируйте, какие продукты можно полностью производить на одной планете в выбранной системе. Этот инструмент позволяет выявить целые производственные цепочки, не требующие межпланетной транспортировки.\n\n• Показывает все продукты, которые можно производить на одной планете.\n• Группирует результаты по уровню продукта (P1-P4)\n• Отображает совместимые типы планет и их доступность"
           }
         },
         "zh-Hans" : {
@@ -2655,6 +2805,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Required Planet Types"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требуемые типы планет"
           }
         },
         "zh-Hans" : {
@@ -3420,6 +3576,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Faction"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фракция"
           }
         },
         "zh-Hans" : {
@@ -4268,6 +4430,12 @@
             "value" : "Loading completed"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка завершена"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4552,6 +4720,12 @@
             "value" : "Pinned Locations"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закреплённые местоположения"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4566,6 +4740,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%d item types"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d типов предметов"
           }
         },
         "zh-Hans" : {
@@ -4584,6 +4764,12 @@
             "value" : "Locations"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локации"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4598,6 +4784,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%d stacks"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d стопка"
           }
         },
         "zh-Hans" : {
@@ -4616,6 +4808,12 @@
             "value" : "Total ×%d"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всего ×%d"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4632,6 +4830,12 @@
             "value" : "Settings"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4646,6 +4850,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unknown Location"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неизвестное местоположение"
           }
         },
         "zh-Hans" : {
@@ -4686,6 +4896,12 @@
             "value" : "Unpin"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открепить"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4700,6 +4916,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Balance: %@ ISK"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Баланс: %@ ISK"
           }
         },
         "zh-Hans" : {
@@ -4904,6 +5126,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Required Materials"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Необходимые материалы"
           }
         },
         "zh-Hans" : {
@@ -5537,6 +5765,12 @@
             "value" : "Required Materials"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Необходимые материалы"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5551,6 +5785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Required Skills"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требуемые навыки"
           }
         },
         "zh-Hans" : {
@@ -5779,6 +6019,12 @@
             "value" : "Industry"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Производство"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5826,6 +6072,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planetary Industry"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планетарное производство"
           }
         },
         "zh-Hans" : {
@@ -7448,6 +7700,12 @@
             "value" : "Last neural remap"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последнее нейронное переназначение"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7577,6 +7835,12 @@
             "value" : "Birthday"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дата рождения"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7591,6 +7855,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%d Clone(s) · %d Implant(s)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d Клон(ы) · %d имплантат(ы)"
           }
         },
         "zh-Hans" : {
@@ -7610,6 +7880,12 @@
             "value" : "%d Clone(s)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d Клон(ы)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7626,6 +7902,12 @@
             "value" : "Clone Details"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Детали клона"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7640,6 +7922,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clone ID: %d"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID клона: %d"
           }
         },
         "zh-Hans" : {
@@ -7659,6 +7947,12 @@
             "value" : "Implants"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имплантаты"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7673,6 +7967,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current Implants"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используемые импланты"
           }
         },
         "zh-Hans" : {
@@ -7691,6 +7991,12 @@
             "value" : "Current Location"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущая локация"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7705,6 +8011,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current Ship"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущий корабль"
           }
         },
         "zh-Hans" : {
@@ -7758,6 +8070,12 @@
             "value" : "Employment History"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Карьера"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7792,6 +8110,12 @@
             "value" : "Faction"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фракция"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7809,6 +8133,12 @@
             "value" : "Faction & Rank"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фракция и ранг"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7823,6 +8153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Home Location"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Домашняя локация"
           }
         },
         "zh-Hans" : {
@@ -7842,6 +8178,12 @@
             "value" : "Home Station"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Домашнаяя станция"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7857,6 +8199,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%d Implant(s)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d Имплантат(ы)"
           }
         },
         "zh-Hans" : {
@@ -7923,6 +8271,12 @@
             "value" : "Jump Clones"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Джамп клоны"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7938,6 +8292,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jump Fatigue"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усталость от прыжков"
           }
         },
         "zh-Hans" : {
@@ -7956,6 +8316,12 @@
             "value" : "Last Clone Jump"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последний прыжок клона"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7970,6 +8336,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Last Jump: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последний прыжок: %@"
           }
         },
         "zh-Hans" : {
@@ -8022,6 +8394,12 @@
             "value" : "Medals"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медали"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8072,6 +8450,12 @@
             "value" : "No Faction"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет фракции"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8086,6 +8470,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No Implants"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без имплантов"
           }
         },
         "zh-Hans" : {
@@ -8104,6 +8494,12 @@
             "value" : "No Jump Fatigue"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8119,6 +8515,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No Medals"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет медалей"
           }
         },
         "zh-Hans" : {
@@ -8153,6 +8555,12 @@
             "value" : "Security Status"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Статус безопасности"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8168,6 +8576,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Standings & Contacts"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отношения и контакты"
           }
         },
         "zh-Hans" : {
@@ -8187,6 +8601,12 @@
             "value" : "Agent"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Агент"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8202,6 +8622,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Corporation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корпорация"
           }
         },
         "zh-Hans" : {
@@ -8221,6 +8647,12 @@
             "value" : "Faction"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фракция"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8236,6 +8668,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "View Implants"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посмотреть имплантаты"
           }
         },
         "zh-Hans" : {
@@ -8574,6 +9012,12 @@
             "value" : "Please enter discount (0-99999), e.g. 90 means %@ off (%@)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пожалуйста, введите размер скидки (0-99999), например, 90 означает %@ скидки (%@)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8849,6 +9293,12 @@
             "value" : "Basic Information"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Основная информация"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8978,6 +9428,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Completion Date"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дата завершения"
           }
         },
         "zh-Hans" : {
@@ -9387,6 +9843,12 @@
             "value" : "Completed on"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершено на"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9648,6 +10110,12 @@
             "value" : "Contract not found, it may have been completed"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контракт не найден, возможно, он был выполнен"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9826,6 +10294,12 @@
             "value" : "All"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9926,6 +10400,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show Only My Corporation Issued Contracts"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать договоры, заключенные моей корпорацией"
           }
         },
         "zh-Hans" : {
@@ -10331,6 +10811,12 @@
             "value" : "Volume"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объем"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10347,6 +10833,12 @@
             "value" : "Alliance"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Альянс"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10361,6 +10853,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Corporation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корпорация"
           }
         },
         "zh-Hans" : {
@@ -10412,6 +10910,12 @@
             "value" : "Factions and Corps"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фракции и корпорации"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10429,6 +10933,12 @@
             "value" : "Alliance"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Альянс"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10444,6 +10954,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Corp"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корп"
           }
         },
         "zh-Hans" : {
@@ -10514,6 +11030,12 @@
             "value" : "Clear Filters"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить фильтры"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10529,6 +11051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clear All Filters"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить все фильтры"
           }
         },
         "zh-Hans" : {
@@ -10648,6 +11176,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No data for selected filters"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет данных для выбранных фильтров"
           }
         },
         "zh-Hans" : {
@@ -11711,6 +12245,12 @@
             "value" : "Employment History"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Карьера"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11915,6 +12455,12 @@
             "value" : "Wormhole"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Червоточина"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12085,6 +12631,12 @@
             "value" : "Class %d Wormhole"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кротовая нора класса %d"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12100,6 +12652,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Other"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "другое"
           }
         },
         "zh-Hans" : {
@@ -12344,6 +12902,12 @@
             "value" : "Alliance"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Альянс"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12358,6 +12922,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Assets"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Активы"
           }
         },
         "zh-Hans" : {
@@ -12424,6 +12994,12 @@
             "value" : "Clones"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Клоны"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12472,6 +13048,12 @@
             "value" : "Corporation"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корпорация"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12502,6 +13084,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Faction Warfare"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фракционные войны"
           }
         },
         "zh-Hans" : {
@@ -12552,6 +13140,12 @@
             "value" : "Incursions"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вторжения"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12566,6 +13160,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Industry"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Производство"
           }
         },
         "zh-Hans" : {
@@ -12712,6 +13312,12 @@
             "value" : "Planetary Industry"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планетарное производство"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12744,6 +13350,12 @@
             "value" : "Search"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12760,6 +13372,12 @@
             "value" : "Skills"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Навыки"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12774,6 +13392,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sovereignty"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Суверенитет"
           }
         },
         "zh-Hans" : {
@@ -12840,6 +13464,12 @@
             "value" : "Wallet"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кошелек"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12874,6 +13504,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All Systems Operational"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все системы работают"
           }
         },
         "zh-Hans" : {
@@ -13501,6 +14137,12 @@
             "value" : "Add to Skill Plan"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить в план навыков"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13515,6 +14157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saved to skill plan \"%@\""
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранено в план навыков \"%@\""
           }
         },
         "zh-Hans" : {
@@ -13550,6 +14198,12 @@
             "value" : "Please open the selected skill plan to complete adding the skills."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пожалуйста, откройте выбранный план развития навыков, чтобы завершить их добавление."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13567,6 +14221,12 @@
             "value" : "Add to Market Watchlist"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить в список покупок"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13581,6 +14241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter name for the new watchlist"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите название для нового списка наблюдения"
           }
         },
         "zh-Hans" : {
@@ -13649,6 +14315,12 @@
             "value" : "All Characters"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все персонажи"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13664,6 +14336,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All Lv%d"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все Lv%d"
           }
         },
         "zh-Hans" : {
@@ -14046,6 +14724,12 @@
             "value" : "Total"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всего"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14257,6 +14941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current Char"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущий персонаж"
           }
         },
         "zh-Hans" : {
@@ -14758,6 +15448,12 @@
             "value" : "Implants"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имплантаты"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14790,6 +15486,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Miscellaneous"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочии"
           }
         },
         "zh-Hans" : {
@@ -15159,6 +15861,12 @@
             "value" : "Implants"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имплантаты"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15174,6 +15882,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "View / Select Implants"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотреть / Выбрать имплантаты"
           }
         },
         "zh-Hans" : {
@@ -15680,6 +16394,12 @@
             "value" : "Mass"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Масса"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15711,6 +16431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current Lv.%d, required Lv.%d"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущий уровень: %d, требуется уровень: %d"
           }
         },
         "zh-Hans" : {
@@ -15829,6 +16555,12 @@
             "value" : "Enter Mutation Value"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите значение мутации"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15891,6 +16623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter value"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите значение"
           }
         },
         "zh-Hans" : {
@@ -16416,6 +17154,12 @@
             "value" : "Select Skill Plan"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать план развития навыка"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16630,6 +17374,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Implants Setting"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установка имплантатов"
           }
         },
         "zh-Hans" : {
@@ -16889,6 +17639,12 @@
             "value" : "Capacitor"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Накопитель"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17121,6 +17877,12 @@
             "value" : "Volume:"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объем:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17203,6 +17965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete All"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить все"
           }
         },
         "zh-Hans" : {
@@ -17732,6 +18500,12 @@
             "value" : "By sponsoring, you'll receive Factions, Deadspace, and Officers badges as a gift. Thank you for your support!"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформив спонсорскую поддержку, вы получите в подарок значки «Фракции», «Мертвый космос» и «Офицеры». Спасибо за вашу поддержку!"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17993,6 +18767,12 @@
             "value" : "Clear Implants and Boosters"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить импланты и бустеры"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18042,6 +18822,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%d implant(s)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d имплантат(ы)"
           }
         },
         "zh-Hans" : {
@@ -18197,6 +18983,12 @@
             "value" : "Please enter a name for the preset"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пожалуйста, введите название пресета"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18246,6 +19038,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Implants"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имплантаты"
           }
         },
         "zh-Hans" : {
@@ -18348,6 +19146,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No implants or boosters are configured. Nothing to save."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имплантаты и бустеры не настроены. Нечего сохранять."
           }
         },
         "zh-Hans" : {
@@ -18501,6 +19305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Select Implant"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать имплантат"
           }
         },
         "zh-Hans" : {
@@ -18658,7 +19468,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Скопировать информацию о вторжениях в буфер обмена"
           }
         },
@@ -18875,6 +19685,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The mothership becomes vulnerable to attack when:\n\n• Constellation influence has reached 0% (100% on this page’s progress bar).\n• An HQ site has been completed.\n\n100% displayed progress alone does not indicate that the mothership has been detected. Also check the mothership icon in the list."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Материнский корабль становится уязвимым для атаки, когда:\n\n• влияние Созвездия достигает 0% (100% на индикаторе прогресса на этой странице).\n• завершено строительство штаб-квартиры.\n\n 100% на индикаторе прогресса не означает, что материнский корабль обнаружен. Также обратите внимание на значок материнского корабля в списке."
           }
         },
         "zh-Hans" : {
@@ -19101,6 +19917,12 @@
             "value" : "CONCORD LP can be converted at the following rates:\n• 1:0.8 for empire NPC corporations, including faction warfare militia corporations.\n• 1:0.4 for NPC corporations belonging to ORE, Servant Sisters of EVE, and Thukker Tribe.\n\nIt cannot be converted into pirate corporation LP. Conversion must be performed manually in the LP store interface at a station with an LP store belonging to the destination corporation."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LP корпорации CONCORD можно конвертировать по следующим курсам:\n• 1:0,8 для корпораций NPC империи, в том числе для корпораций ополчения, участвующих в межфракционных войнах.\n• 1:0,4 для корпораций NPC, принадлежащих ORE, «Сестрам-служительницам Евы» и племени Туккер.\n\n Конвертация в LP пиратской корпорации невозможна. Конвертацию необходимо выполнять вручную в интерфейсе хранилища LP на станции, принадлежащей корпорации назначения."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19179,6 +20001,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CONCORD LP can be used in two ways:\n1. Redeem items in the CONCORD LP store, including blueprints and exchanges of Tech II capital modules for CONCORD modules.\n2. Convert it into LP for an eligible NPC corporation.\n\nPilots may use their LP themselves or sell it to other players."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LP CONCORD можно использовать двумя способами:\n1. Обменивать предметы в магазине LP CONCORD, в том числе чертежи и капитальные модули Tech II, на модули CONCORD.\n2. Конвертировать в LP для соответствующей корпорации NPC.\n\nПилоты могут использовать свои LP сами или продать их другим игрокам."
           }
         },
         "zh-Hans" : {
@@ -19373,6 +20201,12 @@
             "value" : "Site completion rewards vary depending on site type, system security and the number of participating pilots."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Награды за прохождение локации зависят от типа локации, уровня безопасности системы и количества участвующих пилотов."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19528,6 +20362,12 @@
     "Industry" : {
       "comment" : "Industry Activity Status",
       "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Производство"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19543,6 +20383,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Completed at"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершено в"
           }
         },
         "zh-Hans" : {
@@ -19562,6 +20408,12 @@
             "value" : "Completed"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершено"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19577,6 +20429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "copies"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копии"
           }
         },
         "zh-Hans" : {
@@ -19596,6 +20454,12 @@
             "value" : "Copy Installer"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копировать установщик"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19611,6 +20475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Completed"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершено"
           }
         },
         "zh-Hans" : {
@@ -19630,6 +20500,12 @@
             "value" : "Activity Types"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Типы активности"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19647,6 +20523,12 @@
             "value" : "Hide Completed & Cancelled"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрыть завершённые и отменённые"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19662,6 +20544,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hide delivered, cancelled, revoked and other completed jobs"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрыть доставленные, отмененные, отозванные и другие завершенные задания"
           }
         },
         "zh-Hans" : {
@@ -19698,6 +20586,12 @@
             "value" : "Select All"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать все"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19713,6 +20607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solar Systems"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Солнечные системы"
           }
         },
         "zh-Hans" : {
@@ -19732,6 +20632,12 @@
             "value" : "Filter Settings"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки фильтра"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19747,6 +20653,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filtered %d items"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отфильтровано %d элементов"
           }
         },
         "zh-Hans" : {
@@ -19766,6 +20678,12 @@
             "value" : "Updating data..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновление данных..."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19781,6 +20699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In Progress"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "в процессе"
           }
         },
         "zh-Hans" : {
@@ -19800,6 +20724,12 @@
             "value" : "%d Active Jobs"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d активных заданий"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19815,6 +20745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : " · Corp"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· Корп"
           }
         },
         "zh-Hans" : {
@@ -19834,6 +20770,12 @@
             "value" : "Loading characters %d/%d"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка персонажей %d/%d"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19849,6 +20791,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loaded skills %d/%d"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загружено навыков %d/%d"
           }
         },
         "zh-Hans" : {
@@ -19885,6 +20833,12 @@
             "value" : "Production List"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Список продукции"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19919,6 +20873,12 @@
             "value" : "Quantity: %d"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Количество: %d"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19934,6 +20894,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current System"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущая система"
           }
         },
         "zh-Hans" : {
@@ -19953,6 +20919,12 @@
             "value" : "%d Jumps"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d прыжков"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19967,7 +20939,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ready"
+            "value" : "Готово"
           }
         },
         "zh-Hans" : {
@@ -19985,6 +20957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%dm"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%dм"
           }
         },
         "zh-Hans" : {
@@ -20019,6 +20997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Settings"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки"
           }
         },
         "zh-Hans" : {
@@ -20157,6 +21141,12 @@
             "value" : "Active"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Активно"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20173,6 +21163,12 @@
             "value" : "Cancelled"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмено"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20187,6 +21183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Completed"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выполнено"
           }
         },
         "zh-Hans" : {
@@ -20206,6 +21208,12 @@
             "value" : "Copying"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копирование"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20222,6 +21230,12 @@
             "value" : "Delivered"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доставляется"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20236,6 +21250,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Failed"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неудачно"
           }
         },
         "zh-Hans" : {
@@ -20255,6 +21275,12 @@
             "value" : "Inventing"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изобретается"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20272,6 +21298,12 @@
             "value" : "Manufacturing"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Производство"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20287,6 +21319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paused"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На паузе"
           }
         },
         "zh-Hans" : {
@@ -20320,6 +21358,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ready"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
           }
         },
         "zh-Hans" : {
@@ -20894,6 +21938,12 @@
             "value" : "%@ to pirate NPC bounties and security status gain"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ для получения пиратских наград NPC и статуса безопасности"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20972,6 +22022,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Corruption represents the measure of criminal activity in a star system while Suppression represents the degree of law enforcement control. When these attributes reach specific stages, various effects may be triggered. Insurgency events make use of these attributes and activities spawned by insurgencies can cause suppression or corruption values to change in response to capsuleer activity."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коррупция отражает уровень преступной активности в звездной системе, а подавление — степень контроля со стороны правоохранительных органов.  Когда эти показатели достигают определенных значений, могут активироваться различные эффекты.  Эти показатели используются в событиях, связанных с повстанческим движением, а действия повстанцев могут привести к изменению показателей подавления или коррупции в ответ на действия капсулеров."
           }
         },
         "zh-Hans" : {
@@ -21143,6 +22199,12 @@
             "value" : "Mastery Level %@"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уровень мастерства %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21158,6 +22220,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ship Skill Requirements Not Met"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требования к навыкам управления кораблём не выполнены"
           }
         },
         "zh-Hans" : {
@@ -21518,6 +22586,12 @@
             "value" : "No Sovereignty"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет суверенитета"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21633,6 +22707,12 @@
             "value" : "Are you sure you want to recalculate the jump map data? This may take some time."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы уверены, что хотите пересчитать данные карты прыжков? Это может занять некоторое время."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21713,6 +22793,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save Jump Map"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить карту переходов"
           }
         },
         "zh-Hans" : {
@@ -21863,6 +22949,12 @@
             "value" : "All"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21878,6 +22970,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All Records"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все записи"
           }
         },
         "zh-Hans" : {
@@ -22056,6 +23154,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все"
           }
         },
         "zh-Hans" : {
@@ -22289,6 +23393,12 @@
             "value" : "Alliance"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Альянс"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22305,6 +23415,12 @@
             "value" : "Character"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Персонаж"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22319,6 +23435,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Corporation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корпорация"
           }
         },
         "zh-Hans" : {
@@ -22352,6 +23474,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter search keyword"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите ключевое слово для поиска"
           }
         },
         "zh-Hans" : {
@@ -22403,6 +23531,12 @@
             "value" : "Region"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Регион"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22420,6 +23554,12 @@
             "value" : "Online results (characters, corporations, etc.) require at least 3 characters. This list only includes local ship names and any killmail ID match."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для онлайн-результатов (персонажи, корпорации и т. д.) требуется не менее 3 символов.  В этот список включены только названия местных кораблей и совпадения с идентификаторами killmail."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22434,6 +23574,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solar System"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звездная система"
           }
         },
         "zh-Hans" : {
@@ -22599,6 +23745,12 @@
             "value" : "Select languages to display in the language map. English is always included, you need to select at least one additional language."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите языки, которые будут отображаться на языковой карте. Английский язык включен по умолчанию, вам нужно выбрать хотя бы один дополнительный язык."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22614,6 +23766,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Please select at least 1 language"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пожалуйста, выберите хотя бы 1 язык"
           }
         },
         "zh-Hans" : {
@@ -22633,6 +23791,12 @@
             "value" : "Select Languages"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать языки"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22648,6 +23812,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Language Map Settings"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройка языка Карты"
           }
         },
         "zh-Hans" : {
@@ -23530,6 +24700,12 @@
             "value" : " Command Center Hold"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удержание командного центра"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23681,6 +24857,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : " Planetary Commodities Hold"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планетарные сырьевые товары в наличии"
           }
         },
         "zh-Hans" : {
@@ -23897,6 +25079,12 @@
             "value" : "Copy Materials"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копировать материалы"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23929,6 +25117,12 @@
             "value" : "Show Map"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать карту"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23945,6 +25139,12 @@
             "value" : "Loading LP Store data..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка данных LP Store..."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23959,6 +25159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No LP Store Data"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет данных в хранилище LP"
           }
         },
         "zh-Hans" : {
@@ -23979,6 +25185,12 @@
             "value" : "LP Store"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Магазин LP"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23993,6 +25205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "View LP Store"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать магазин LP"
           }
         },
         "zh-Hans" : {
@@ -24222,6 +25440,12 @@
             "value" : "Agents"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Агенты"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24236,6 +25460,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Assets"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Активы"
           }
         },
         "zh-Hans" : {
@@ -24277,6 +25507,12 @@
             "value" : "Add Compare List"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить список сравнения"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24291,6 +25527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add Item"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить элемент"
           }
         },
         "zh-Hans" : {
@@ -24309,6 +25551,12 @@
             "value" : "No items to compare"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет элементов для сравнения"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24325,6 +25573,12 @@
             "value" : "Item List"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Список элементов"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24339,6 +25593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%d items"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d предметов"
           }
         },
         "zh-Hans" : {
@@ -24448,6 +25708,12 @@
             "value" : "Compare List Name"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Название списка сравнения"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24462,6 +25728,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show Only Differences"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать только различия"
           }
         },
         "zh-Hans" : {
@@ -24481,6 +25753,12 @@
             "value" : "Quick Compare"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Быстрое сравнение"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24496,6 +25774,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%d types in this market group"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d типов в этой рыночной группе"
           }
         },
         "zh-Hans" : {
@@ -24514,6 +25798,12 @@
             "value" : "Need at least two types"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нужно как минимум два типа"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24529,6 +25819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This market group only has %d type(s). Add another type or pick a different group."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этой рыночной группе есть только типы %d. Добавьте другой тип или выберите другую группу."
           }
         },
         "zh-Hans" : {
@@ -24698,6 +25994,12 @@
             "value" : "People & Locations"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Игроки и локации"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24748,6 +26050,12 @@
             "value" : "Corporation"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корпорация"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24762,6 +26070,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Corp Assets"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корп. активы"
           }
         },
         "zh-Hans" : {
@@ -24781,6 +26095,12 @@
             "value" : "Corp Contracts"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корп. контракты"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24795,6 +26115,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Corp Hangar %d"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корп. ангар %d"
           }
         },
         "zh-Hans" : {
@@ -24812,6 +26138,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Corp Industry"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корп. производство"
           }
         },
         "zh-Hans" : {
@@ -24863,6 +26195,12 @@
             "value" : "Corp Members"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корп. участники"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24879,6 +26217,12 @@
             "value" : "Favorites"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Избранные"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24893,6 +26237,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favorite Members"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Избра. участник"
           }
         },
         "zh-Hans" : {
@@ -24961,6 +26311,12 @@
             "value" : "Last Login"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последний вход"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24976,6 +26332,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Last Logout"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последний выход"
           }
         },
         "zh-Hans" : {
@@ -25009,6 +26371,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Location"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локация"
           }
         },
         "zh-Hans" : {
@@ -25059,6 +26427,12 @@
             "value" : "No matching results"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет подходящих результатов"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25073,6 +26447,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search by name or spaceship..."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск по имени или космическому кораблю..."
           }
         },
         "zh-Hans" : {
@@ -25092,6 +26472,12 @@
             "value" : "Current Ship"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущий корабль"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25108,6 +26494,12 @@
             "value" : "Character Name"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имя персонажа"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25122,6 +26514,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current Ship"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущий корабль"
           }
         },
         "zh-Hans" : {
@@ -25141,6 +26539,12 @@
             "value" : "Current System"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущая система"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25156,6 +26560,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Title"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имя"
           }
         },
         "zh-Hans" : {
@@ -25174,6 +26584,12 @@
             "value" : "Corporation Members"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корп. участники"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25188,6 +26604,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%d Members"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d Участника(ов)"
           }
         },
         "zh-Hans" : {
@@ -25256,6 +26678,12 @@
             "value" : "All"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25304,6 +26732,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No data for the selected month"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет данных за выбранный месяц"
           }
         },
         "zh-Hans" : {
@@ -25388,6 +26822,12 @@
             "value" : "Corp Structures"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корпоративные структуры"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25402,6 +26842,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Corp Wallet"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корпоративный счет"
           }
         },
         "zh-Hans" : {
@@ -25593,6 +27039,12 @@
             "value" : "Required for"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требуется для"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25624,6 +27076,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attribute Display Settings"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки отображения характеристик"
           }
         },
         "zh-Hans" : {
@@ -25795,7 +27253,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reprocess Output"
+            "value" : "Результат переработки"
           }
         },
         "zh-Hans" : {
@@ -25990,7 +27448,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ships"
+            "value" : "Корабли"
           }
         },
         "zh-Hans" : {
@@ -26057,7 +27515,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reprocess Source"
+            "value" : "Источник переработки"
           }
         },
         "zh-Hans" : {
@@ -26079,7 +27537,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Required for"
+            "value" : "Требуется для"
           }
         },
         "zh-Hans" : {
@@ -26096,6 +27554,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Required Mutaplasmids"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требуемые мутаплазмиды"
           }
         },
         "zh-Hans" : {
@@ -26182,6 +27646,12 @@
             "value" : "Search"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26224,7 +27694,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Important Attributes Only"
+            "value" : "Только важные характеристики"
           }
         },
         "zh-Hans" : {
@@ -26247,7 +27717,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only show important attributes in database function"
+            "value" : "В функции базы данных показывать только важные характеристики"
           }
         },
         "zh-Hans" : {
@@ -26264,6 +27734,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Detail of skill level"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подробная информация об уровне навыков"
           }
         },
         "zh-Hans" : {
@@ -27696,6 +29172,12 @@
             "value" : "Factional Warfare"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фракционные войны"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27758,6 +29240,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Frontline"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фронт"
           }
         },
         "zh-Hans" : {
@@ -27878,6 +29366,12 @@
             "value" : "Insurgencies"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстания"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27915,6 +29409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Next Jump: %d hours"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующий прыжок: %d часов"
           }
         },
         "zh-Hans" : {
@@ -27957,6 +29457,12 @@
             "value" : "Next Jump: %dh %dm"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующий прыжок: %dh %dm"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27972,6 +29478,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Next Jump: %dm"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующий прыжок: %dm"
           }
         },
         "zh-Hans" : {
@@ -27990,6 +29502,12 @@
             "value" : "Next Jump: Now"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующий прыжок: сейчас"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28005,6 +29523,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jump Navigation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти к навигации"
           }
         },
         "zh-Hans" : {
@@ -28053,6 +29577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All (%d)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все (%d)"
           }
         },
         "zh-Hans" : {
@@ -28117,6 +29647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search (at least 2 chars)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск (не менее 2 символов)"
           }
         },
         "zh-Hans" : {
@@ -28320,6 +29856,12 @@
             "value" : "Implants"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имплантаты"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28503,6 +30045,12 @@
             "value" : "Language Map"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык карты"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28518,6 +30066,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exact Match"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Точное совпадение"
           }
         },
         "zh-Hans" : {
@@ -28537,6 +30091,12 @@
             "value" : "Filter categories"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фильтр по категориям"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28552,6 +30112,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All categories"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все категории"
           }
         },
         "zh-Hans" : {
@@ -28571,6 +30137,12 @@
             "value" : "Fuzzy Match"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нечеткое соответствие"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28586,6 +30158,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Display languages"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать языки"
           }
         },
         "zh-Hans" : {
@@ -28605,6 +30183,12 @@
             "value" : "No Results"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет результатов"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28620,6 +30204,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prefix Match"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Префиксное соответствие"
           }
         },
         "zh-Hans" : {
@@ -28639,6 +30229,12 @@
             "value" : "Search"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28654,6 +30250,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1. Items (Spaceships, modules, space entities, etc.)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Объекты (космические корабли, модули, космические объекты и т. д.)"
           }
         },
         "zh-Hans" : {
@@ -28673,6 +30275,12 @@
             "value" : "2. Solar systems, constellations, regions, and stations"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Солнечные системы, созвездия, регионы и станции"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28688,6 +30296,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "3. NPC factions, corporations"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Фракции NPC, корпорации"
           }
         },
         "zh-Hans" : {
@@ -28707,6 +30321,12 @@
             "value" : "4. Type ID"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Введите ID"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28722,6 +30342,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "5. Item Categories"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Категории элементов"
           }
         },
         "zh-Hans" : {
@@ -28741,6 +30367,12 @@
             "value" : "6. Item Groups"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Категории товаров"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28756,6 +30388,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Language Settings"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Языковые настройки"
           }
         },
         "zh-Hans" : {
@@ -28775,6 +30413,12 @@
             "value" : "Supported search objects:"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поддерживаемые объекты поиска:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28790,6 +30434,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Item Category"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Категория элемента"
           }
         },
         "zh-Hans" : {
@@ -28809,6 +30459,12 @@
             "value" : "Constellation"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Созвездие"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28824,6 +30480,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Faction"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фракция"
           }
         },
         "zh-Hans" : {
@@ -28843,6 +30505,12 @@
             "value" : "Item Group"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Группа элемента"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28858,6 +30526,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Item"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Элемент"
           }
         },
         "zh-Hans" : {
@@ -28877,6 +30551,12 @@
             "value" : "NPC Corporation"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NPC корпорация"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28892,6 +30572,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Region"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Регион"
           }
         },
         "zh-Hans" : {
@@ -28911,6 +30597,12 @@
             "value" : "Station"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Станция"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28926,6 +30618,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solar System"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Солнечная система"
           }
         },
         "zh-Hans" : {
@@ -28983,6 +30681,12 @@
             "value" : "Basic Information"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Основная информация"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29037,6 +30741,12 @@
             "value" : "LP Store"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Магазин LP"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29069,6 +30779,12 @@
             "value" : "Corporations"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корпорации"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29083,6 +30799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Factions"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фракции"
           }
         },
         "zh-Hans" : {
@@ -29135,6 +30857,12 @@
             "value" : "Unknown Faction"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фракционные войны"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29150,6 +30878,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Region Market"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рынок в регионе"
           }
         },
         "zh-Hans" : {
@@ -29215,6 +30949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add to Market Watchlist"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить в список покупок"
           }
         },
         "zh-Hans" : {
@@ -29536,6 +31276,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current watchlist has %d items. Importing will overwrite existing content. Are you sure you want to continue?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В текущем списке наблюдения %d элементов. При импорте существующее содержимое будет перезаписано. Вы уверены, что хотите продолжить?"
           }
         },
         "zh-Hans" : {
@@ -30087,6 +31833,12 @@
             "value" : "Basic Info"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Основная инфо"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30269,6 +32021,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все"
           }
         },
         "zh-Hans" : {
@@ -30655,6 +32413,12 @@
             "value" : "Enter a quantity between 1 and 999,999,999."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите число от 1 до 999 999 999."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30742,6 +32506,12 @@
             "value" : "Info of wormhole"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Информация о червоточине"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30774,6 +32544,12 @@
             "value" : "Maximum Jump Mass"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Максимальная масса для прыжка"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30788,6 +32564,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Maximum Stable Mass"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Максимальная стабильная масса"
           }
         },
         "zh-Hans" : {
@@ -30837,6 +32619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mastery"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мастерство"
           }
         },
         "zh-Hans" : {
@@ -30919,6 +32707,12 @@
             "value" : "NPC Entity"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сущность NPC"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30933,6 +32727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NPC Faction"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фракция NPC"
           }
         },
         "zh-Hans" : {
@@ -31012,6 +32812,12 @@
             "value" : "Planetary Industry"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планетарная производство"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31027,6 +32833,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planetary Calc"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планетарный расчет"
           }
         },
         "zh-Hans" : {
@@ -31046,6 +32858,12 @@
             "value" : "Calculate"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вычислить"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31061,6 +32879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calculating..."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выполняется расчет..."
           }
         },
         "zh-Hans" : {
@@ -31247,6 +33071,12 @@
             "value" : "Search Result"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Результат поиска"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31311,6 +33141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planetary Industry"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планетарная производство"
           }
         },
         "zh-Hans" : {
@@ -31532,6 +33368,12 @@
             "value" : "Search"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31549,6 +33391,12 @@
             "value" : "Please enter keywords to search"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пожалуйста, введите ключевые слова для поиска"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31563,6 +33411,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search Failed"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск не дал результатов"
           }
         },
         "zh-Hans" : {
@@ -31582,6 +33436,12 @@
             "value" : "All"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31596,6 +33456,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alliance"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Альянс"
           }
         },
         "zh-Hans" : {
@@ -31614,6 +33480,12 @@
             "value" : "Clear Filters"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить фильтры"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31628,6 +33500,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Corporation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корпорация"
           }
         },
         "zh-Hans" : {
@@ -31647,6 +33525,12 @@
             "value" : "High Sec"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хайсек"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31662,6 +33546,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Location (System/Constellation/Region)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Местоположение (Система/Созвездие/Регион)"
           }
         },
         "zh-Hans" : {
@@ -31681,6 +33571,12 @@
             "value" : "Low Sec"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лоусек"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31696,6 +33592,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Null Sec"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нули"
           }
         },
         "zh-Hans" : {
@@ -31714,6 +33616,12 @@
             "value" : "Only My Alliance"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только мой альянс"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31728,6 +33636,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Only My Corporation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только моя корпорация"
           }
         },
         "zh-Hans" : {
@@ -31747,6 +33661,12 @@
             "value" : "Security Status"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Статус безопасности"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31762,6 +33682,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Station"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Станция"
           }
         },
         "zh-Hans" : {
@@ -31781,6 +33707,12 @@
             "value" : "Structure"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Структура"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31795,6 +33727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Structure Type"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тип структуры"
           }
         },
         "zh-Hans" : {
@@ -31831,6 +33769,12 @@
             "value" : "Filters (can be empty)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фильтры (не обязательно)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31846,6 +33790,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Load More"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузить больше"
           }
         },
         "zh-Hans" : {
@@ -31865,6 +33815,12 @@
             "value" : "Loading more results..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка дополнительных результатов..."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31880,6 +33836,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loading contacts data..."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка данных контактов..."
           }
         },
         "zh-Hans" : {
@@ -31899,6 +33861,12 @@
             "value" : "Failed to load contacts data"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить данные контактов"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31913,6 +33881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Please enter at least 3 characters"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пожалуйста, введите не менее 3 символов"
           }
         },
         "zh-Hans" : {
@@ -31931,6 +33905,12 @@
             "value" : "No results match the filter criteria"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет результатов, соответствующих критериям фильтра"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31945,6 +33925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No matching results found"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не найдено совпадений"
           }
         },
         "zh-Hans" : {
@@ -31964,6 +33950,12 @@
             "value" : "Enter search content..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите текст для поиска..."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31979,6 +33971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search Results"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Результаты поиска"
           }
         },
         "zh-Hans" : {
@@ -31998,6 +33996,12 @@
             "value" : "Results limited"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Результаты ограничены"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32012,6 +34016,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search results will be shown here"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Здесь будут показаны результаты поиска"
           }
         },
         "zh-Hans" : {
@@ -32031,6 +34041,12 @@
             "value" : "By Name"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По имени"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32046,6 +34062,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "By Structure Type"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По типу структуры"
           }
         },
         "zh-Hans" : {
@@ -32066,6 +34088,12 @@
             "value" : "Sort By"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сортировка"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32081,6 +34109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finding alliances..."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск альянсов"
           }
         },
         "zh-Hans" : {
@@ -32099,6 +34133,12 @@
             "value" : "Finding characters..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск игроков"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32114,6 +34154,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finding corporations..."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск корпораций...."
           }
         },
         "zh-Hans" : {
@@ -32150,6 +34196,12 @@
             "value" : "Loading alliance names..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка названий альянсов..."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32164,6 +34216,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loading alliance info..."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка информации об альянсе..."
           }
         },
         "zh-Hans" : {
@@ -32182,6 +34240,12 @@
             "value" : "Loading corporation info..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка данных корпорации"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32196,6 +34260,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loading details..."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка сведений..."
           }
         },
         "zh-Hans" : {
@@ -32214,6 +34284,12 @@
             "value" : "Loading names..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка имён..."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32228,6 +34304,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loading station information..."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка информации о станции..."
           }
         },
         "zh-Hans" : {
@@ -32247,6 +34329,12 @@
             "value" : "Processing station info (%d/%d)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обработка информации о станции (%d/%d)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32263,6 +34351,12 @@
             "value" : "Loading structure information..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка информации о структуре..."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32277,6 +34371,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Processing structure info (%d/%d)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обработка информации о структуре (%d/%d)"
           }
         },
         "zh-Hans" : {
@@ -32296,6 +34396,12 @@
             "value" : "Searching..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск..."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32312,6 +34418,12 @@
             "value" : "Exact Match"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Точное совпадение"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32326,6 +34438,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск"
           }
         },
         "zh-Hans" : {
@@ -32345,6 +34463,12 @@
             "value" : "Need more keywords"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нужно больше ключевых слов"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32360,6 +34484,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alliance"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Альянс"
           }
         },
         "zh-Hans" : {
@@ -32379,6 +34509,12 @@
             "value" : "Character"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Персонаж"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32396,6 +34532,12 @@
             "value" : "Corp"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корп"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32411,6 +34553,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Structure"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Структура"
           }
         },
         "zh-Hans" : {
@@ -32446,6 +34594,12 @@
             "value" : "Frontlines"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Линии фронта"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32460,6 +34614,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Insurgency"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстание"
           }
         },
         "zh-Hans" : {
@@ -34050,6 +36210,12 @@
             "value" : "No results found"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Результаты не найдены"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -34065,6 +36231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search in log..."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск в журнале..."
           }
         },
         "zh-Hans" : {
@@ -34297,6 +36469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configure structures for market queries"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настроить структуры для рыночных запросов"
           }
         },
         "zh-Hans" : {
@@ -34663,6 +36841,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Faction Icons"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значки фракций"
           }
         },
         "zh-Hans" : {
@@ -35201,6 +37385,12 @@
             "value" : "Attributes"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Характеристики"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35217,6 +37407,12 @@
             "value" : "Skill Categories"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Категории навыков"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35231,6 +37427,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skill Categories"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Категории навыков"
           }
         },
         "zh-Hans" : {
@@ -35266,6 +37468,12 @@
             "value" : "Completed"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершено"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35282,6 +37490,12 @@
             "value" : "Empty Queue"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пустая очередь"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35296,6 +37510,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In Queue"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В очереди"
           }
         },
         "zh-Hans" : {
@@ -35341,7 +37561,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No skills found"
+            "value" : "Навыки не найдены"
           }
         },
         "zh-Hans" : {
@@ -35361,6 +37581,12 @@
             "value" : "Uninjected"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без инъекций"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35375,6 +37601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skills"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Навыки"
           }
         },
         "zh-Hans" : {
@@ -35394,6 +37626,12 @@
             "value" : "Optimal Attributes"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оптимальные характеристики"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35408,6 +37646,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current attributes are already optimal"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущие характеристики уже оптимальны"
           }
         },
         "zh-Hans" : {
@@ -35427,6 +37671,12 @@
             "value" : "Current"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущий"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35442,6 +37692,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calculate optimal attribute distribution based on current skill queue"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рассчитать оптимальное распределение характеристик на основе текущей очереди навыков"
           }
         },
         "zh-Hans" : {
@@ -35461,6 +37717,12 @@
             "value" : "Difference"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разница"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35475,6 +37737,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Based on skills still to train, this shows how to split your 14 remappable points (each attribute starts at 17) for the shortest total training time.\n\nGreen +N means: after a remap, put N points into that attribute (base = 17 + N).\n\nExample: Perception +7 means your remapped base Perception should be 24 (17+7), not “add 7 to whatever your sheet shows now.” If your sheet already shows 24 or higher for Perception, that stat is likely already fine.\n\nAll 14 points must be spent, e.g. Perception +7, Memory +4, Willpower +3, others stay at 17. Implant bonuses are separate. If you use an attribute booster, time saved is estimated without the booster effect."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исходя из навыков, которые еще предстоит развить, показано, как распределить 14 перераспределяемых очков (каждый атрибут начинается с 17 очков), чтобы сократить общее время обучения. \n\nЗеленый +N означает: после перераспределения вложите N очков в этот атрибут (базовое значение = 17 + N). \n\n Пример: Восприятие +7 означает, что после перераспределения ваше базовое восприятие должно быть равно 24 (17 + 7), а не «прибавьте 7 к тому значению, которое указано в вашей таблице». Если в вашей таблице уже указано 24 или больше очков восприятия, скорее всего, с этим показателем все в порядке. \n\n Необходимо потратить все 14 очков, например: Восприятие +7, Память +4, Воля +3, остальные остаются на уровне 17.  Бонусы от имплантов рассчитываются отдельно.  Если вы используете усилитель атрибутов, экономия времени рассчитывается без учета его эффекта."
           }
         },
         "zh-Hans" : {
@@ -35525,6 +37793,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cannot calculate optimal attributes with empty skill queue"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удается рассчитать оптимальные характеристики  при пустой очереди навыков"
           }
         },
         "zh-Hans" : {
@@ -35642,6 +37916,12 @@
             "value" : "Skill Plans"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "План навыков"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35708,6 +37988,12 @@
             "value" : "All skills completed"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все навыки выучены"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35746,6 +38032,12 @@
             "value" : "Cannot delete: some skills are required by others"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Невозможно удалить: некоторые навыки требуются для других"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35761,6 +38053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clear Queue"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить очередь"
           }
         },
         "zh-Hans" : {
@@ -35813,6 +38111,12 @@
             "value" : "No Skill Plans"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет планов по развитию навыков"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35828,6 +38132,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skill plan is empty, cannot export"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "План навыков пуст, экспорт невозможен"
           }
         },
         "zh-Hans" : {
@@ -35879,6 +38189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skill plan has been copied to clipboard"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "План развития навыков скопирован в буфер обмена"
           }
         },
         "zh-Hans" : {
@@ -35964,6 +38280,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This skill is required by other skills"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот навык требуется для других навыков"
           }
         },
         "zh-Hans" : {
@@ -36102,6 +38424,12 @@
             "value" : "Loading implants…"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка имплантов…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36148,6 +38476,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loading skill plan…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка плана навыков…"
           }
         },
         "zh-Hans" : {
@@ -36232,6 +38566,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Include Completed"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить завершённые"
           }
         },
         "zh-Hans" : {
@@ -36353,6 +38693,12 @@
             "value" : "Show Completed Skills"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать завершённые навыки"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36367,6 +38713,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show Completed"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать завершённые"
           }
         },
         "zh-Hans" : {
@@ -36400,6 +38752,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Required Skill Points"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требуемые очки навыков"
           }
         },
         "zh-Hans" : {
@@ -36520,6 +38878,12 @@
             "value" : "All skills completed"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все навыки изучены"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36557,6 +38921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%d in Queue"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d в очереди"
           }
         },
         "zh-Hans" : {
@@ -36623,6 +38993,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In Queue: %d"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В очереди: %d"
           }
         },
         "zh-Hans" : {
@@ -36833,6 +39209,12 @@
             "value" : "Trainable"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обучаемые"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36847,6 +39229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Training"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обучение"
           }
         },
         "zh-Hans" : {
@@ -36953,6 +39341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Star Map"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звездная карта"
           }
         },
         "zh-Hans" : {
@@ -37198,6 +39592,12 @@
             "value" : "Wormholes"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Червоточины (ВХ)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37265,6 +39665,12 @@
             "value" : "Enter structure name to search"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите название структуры для поиска"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37279,6 +39685,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search Market Structures"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск рыночных структур"
           }
         },
         "zh-Hans" : {
@@ -37297,6 +39709,12 @@
             "value" : "Please enter at least %d characters to search"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пожалуйста, введите не менее %d символов для поиска"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37311,6 +39729,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No matching structures found"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Соответствующие структуры не найдены"
           }
         },
         "zh-Hans" : {
@@ -37329,6 +39753,12 @@
             "value" : "Search structure name"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имя структуры поиска"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37345,6 +39775,12 @@
             "value" : "Searching..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск..."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37359,6 +39795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try using different keywords"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попробуйте использовать другие ключевые слова"
           }
         },
         "zh-Hans" : {
@@ -37556,6 +39998,12 @@
             "value" : "Mastery"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мастерство"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37571,6 +40019,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все"
           }
         },
         "zh-Hans" : {
@@ -37590,6 +40044,12 @@
             "value" : "No ships match \"%@\""
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет кораблей, соответствующих \"%@\""
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37605,6 +40065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not Qualified"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не соответствует требованиям"
           }
         },
         "zh-Hans" : {
@@ -37624,6 +40090,12 @@
             "value" : "Qualified"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Квалифицированный"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37639,6 +40111,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ - Mastery %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ - Мастерство %@"
           }
         },
         "zh-Hans" : {
@@ -37679,6 +40157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skill Requirements"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требования к навыкам"
           }
         },
         "zh-Hans" : {
@@ -37777,6 +40261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "By Volume"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объем:"
           }
         },
         "zh-Hans" : {
@@ -38069,6 +40559,12 @@
             "value" : "Total Volume"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Общий объем"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38239,6 +40735,12 @@
             "value" : "Total Volume"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Общий объем"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38270,6 +40772,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все"
           }
         },
         "zh-Hans" : {
@@ -38568,6 +41076,12 @@
             "value" : "Copy Faction Name"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать название фракции"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38805,6 +41319,12 @@
             "value" : "All"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38955,6 +41475,12 @@
             "value" : "No Data"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет данных"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38970,6 +41496,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No data, refresh required"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет данных, требуется обновление"
           }
         },
         "zh-Hans" : {
@@ -39020,6 +41552,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Now"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас"
           }
         },
         "zh-Hans" : {
@@ -40102,6 +42640,12 @@
     },
     "No Corporation" : {
       "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет корпорации"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41280,6 +43824,12 @@
             "value" : "Total Volume"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Общий объем"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41491,6 +44041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter 0-100"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите 0-100"
           }
         },
         "zh-Hans" : {
@@ -41785,6 +44341,12 @@
             "value" : "Planetary Industry Output Calculator"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Калькулятор планетарн. производства"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41952,6 +44514,12 @@
             "value" : "Search Solar System"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск в Солнечной системе"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42068,6 +44636,12 @@
             "value" : "Basic Info"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Основная инфо"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42168,6 +44742,12 @@
             "value" : "Sovereignty"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Суверенитет"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42217,6 +44797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planetary Industry Site Finder"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск производственных площадок на Планете"
           }
         },
         "zh-Hans" : {
@@ -42301,6 +44887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current Time"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущее время"
           }
         },
         "zh-Hans" : {
@@ -42398,6 +44990,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No Data"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет данных"
           }
         },
         "zh-Hans" : {
@@ -42849,6 +45447,12 @@
             "value" : "%d jumps required"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "требуется %d прыжков"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42898,6 +45502,12 @@
             "value" : "No systems found that can produce the required resources"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не найдено систем, способных производить требуемые ресурсы"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42913,6 +45523,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Please consider the following adjustments:\n• Increase jump range\n• Select a different region or sovereignty\n• Choose a different product that may be easier to produce"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пожалуйста, рассмотрите следующие варианты корректировки:\n• Увеличить дальность прыжка\n• Выбрать другой регион или территорию\n• Выбрать другой продукт, который будет проще производить"
           }
         },
         "zh-Hans" : {
@@ -42932,6 +45548,12 @@
             "value" : "1. Please consider customs tax and transportation in your selection."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Пожалуйста, учитывайте таможенные сборы и транспортные расходы при выборе."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42946,6 +45568,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "2. This feature recommends systems based on planet count and types, The systems following have all the P0 resource required for your selection. For reference only."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Эта функция рекомендует системы в зависимости от количества и типа планет. В перечисленных ниже системах есть все ресурсы P0, которые вам нужны.  Только для ознакомления."
           }
         },
         "zh-Hans" : {
@@ -43033,6 +45661,12 @@
             "value" : "Which Faction"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Какая фракция"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -43048,6 +45682,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Select system as production center"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите систему в качестве производственного центра"
           }
         },
         "zh-Hans" : {
@@ -44455,6 +47095,12 @@
             "value" : "Corporation"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корпорация"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44522,6 +47168,12 @@
             "value" : "Search regions..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Регионы поиска..."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44537,6 +47189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Select Region"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать регион"
           }
         },
         "zh-Hans" : {
@@ -44556,6 +47214,12 @@
             "value" : "Remove Current Booster"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать текущий бустер"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44571,6 +47235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove Current Implant"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать текущий имплант"
           }
         },
         "zh-Hans" : {
@@ -45900,6 +48570,12 @@
             "value" : "Material Efficiency Research"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исследование эффективности использования материалов"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45917,6 +48593,12 @@
             "value" : "Time Efficiency Research"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исследование эффективности использования времени"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45932,6 +48614,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search this folder by name or ID"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выполнить поиск в этой папке по имени или ID"
           }
         },
         "zh-Hans" : {
@@ -46147,6 +48835,12 @@
             "value" : "Current Version"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущая версия"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46343,6 +49037,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CloudKit download completed!"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка CloudKit завершена!"
           }
         },
         "zh-Hans" : {
@@ -47212,6 +49912,12 @@
             "value" : "Deduplicate by location, merge assets from multiple characters"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дедуплицировать по местоположению, объединить ассеты нескольких персонажей"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47494,6 +50200,12 @@
             "value" : "Search sovereignty or systems..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск по запросу «суверенитет» или «системы»..."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47509,6 +50221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sovereignty"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Суверенитет"
           }
         },
         "zh-Hans" : {
@@ -47528,6 +50246,12 @@
             "value" : "Solar-Systems"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Солнечные системы"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47543,6 +50267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Select Sovereignty"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать «Суверенитет»"
           }
         },
         "zh-Hans" : {
@@ -47611,6 +50341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : " Command Center Hold"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удержание командного центра"
           }
         },
         "zh-Hans" : {
@@ -47850,6 +50586,12 @@
             "value" : "These are the standings NPC factions, corporations, and agents have toward you."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это отношение к вам фракций NPC, корпораций и агентов."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47944,6 +50686,12 @@
     "Standings" : {
       "comment" : "Standings Related",
       "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отношения"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47959,6 +50707,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Standing: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отношения: %@"
           }
         },
         "zh-Hans" : {
@@ -47978,6 +50732,12 @@
             "value" : "All"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47993,6 +50753,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planet (Barren)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Barren)"
           }
         },
         "zh-Hans" : {
@@ -48012,6 +50778,12 @@
             "value" : "Planet (Gas)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Gas)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48027,6 +50799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planet (Ice)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Ice)"
           }
         },
         "zh-Hans" : {
@@ -48046,6 +50824,12 @@
             "value" : "Jove Observatory"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обсерватория Джове"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48061,6 +50845,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planet (Lava)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Lava)"
           }
         },
         "zh-Hans" : {
@@ -48080,6 +50870,12 @@
             "value" : "Planet (Oceanic)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Oceanic)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48095,6 +50891,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planet (Plasma)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Plasma)"
           }
         },
         "zh-Hans" : {
@@ -48114,6 +50916,12 @@
             "value" : "Planet (Storm)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Storm)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48129,6 +50937,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planet (Temperate)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Планета (Temperate)"
           }
         },
         "zh-Hans" : {
@@ -48148,6 +50962,12 @@
             "value" : "System information"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Информация о системе"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48163,6 +50983,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jumps"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прыжки"
           }
         },
         "zh-Hans" : {
@@ -48182,6 +51008,12 @@
             "value" : "Loading…"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48197,6 +51029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NPC kills"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убийства NPC"
           }
         },
         "zh-Hans" : {
@@ -48216,6 +51054,12 @@
             "value" : "Pod kills"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уничтожение ПОД"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48231,6 +51075,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Security status"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Статус безопасности"
           }
         },
         "zh-Hans" : {
@@ -48250,6 +51100,12 @@
             "value" : "Ship kills"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уничтожения кораблей"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48265,6 +51121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Failed to load star map data"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить данные звёздной карты"
           }
         },
         "zh-Hans" : {
@@ -48284,6 +51146,12 @@
             "value" : "Loading..."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48299,6 +51167,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No matching regions found"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не найдено совпадающих регионов"
           }
         },
         "zh-Hans" : {
@@ -48318,6 +51192,12 @@
             "value" : "Reset View"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить представление"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48333,6 +51213,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retry"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить"
           }
         },
         "zh-Hans" : {
@@ -48352,6 +51238,12 @@
             "value" : "Search region"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Регион поиска"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48367,6 +51259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search system"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск системы"
           }
         },
         "zh-Hans" : {
@@ -48386,6 +51284,12 @@
             "value" : "Star Map"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звездная карта"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48401,6 +51305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unknown"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не известно"
           }
         },
         "zh-Hans" : {
@@ -48557,6 +51467,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter structure name"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите название структуры"
           }
         },
         "zh-Hans" : {
@@ -49505,6 +52421,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search Results"
+          }
+        },
+        "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search Results"
@@ -50702,6 +53624,12 @@
     },
     "Timer" : {
       "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таймер"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51172,6 +54100,12 @@
     },
     "View Corporation" : {
       "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать корпорацию"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51514,6 +54448,12 @@
             "value" : "Assets"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Активы"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51529,6 +54469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%d Items"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d элементов"
           }
         },
         "zh-Hans" : {
@@ -51649,6 +54595,12 @@
             "value" : "Items with Market Price (Top 20)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Товары с рыночной ценой (топ-20)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51698,6 +54650,12 @@
             "value" : "Items without Market Price (Top 20)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предметы без рыночной цены (топ-20)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51730,6 +54688,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ Est. (Top 20)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Эст. (Топ-20)"
           }
         },
         "zh-Hans" : {
@@ -51782,6 +54746,12 @@
             "value" : "Wealth Distribution"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Распределение богатства"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51799,6 +54769,12 @@
             "value" : "Implants"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имплантаты"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51814,6 +54790,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%d Implants"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d имплантатов"
           }
         },
         "zh-Hans" : {
@@ -51867,6 +54849,12 @@
             "value" : "Total Wealth"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Совокупное имущество"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51884,6 +54872,12 @@
             "value" : "Wallet Balance"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Баланс кошелька"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51898,6 +54892,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current Balance"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На счете персонажа"
           }
         },
         "zh-Hans" : {
@@ -51917,6 +54917,12 @@
             "value" : "This wormhole is beginning to decay, and probably won't last another day"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта червоточина начинает разрушаться и, вероятно, не протянет и дня."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51932,6 +54938,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This wormhole has not yet begun its natural cycle of decay and should last at least another day"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта червоточина еще не начала свой естественный процесс разрушения и просуществует еще как минимум сутки."
           }
         },
         "zh-Hans" : {
@@ -51951,6 +54963,12 @@
             "value" : "This wormhole is reaching the end of its natural lifetime"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта червоточина приближается к концу своего естественного срока жизни"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51966,6 +54984,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This wormhole has had its stability critically disrupted by the mass of numerous ships passing through and is on the verge of collapse"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стабильность этой червоточины была критически нарушена из-за прохождения через неё множества кораблей, и она находится на грани коллапса."
           }
         },
         "zh-Hans" : {
@@ -51985,6 +55009,12 @@
             "value" : "Mass"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Масса"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -52002,6 +55032,12 @@
             "value" : "This wormhole has had its stability reduced by ships passing through it, but not to a critical degree yet"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стабильность этой червоточины снизилась из-за проходящих через неё кораблей, но пока не достигла критического уровня."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -52017,6 +55053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This wormhole has not yet had its stability significantly disrupted by ships passing through it"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стабильность этой червоточины еще не была существенно нарушена из-за проходящих через нее кораблей."
           }
         },
         "zh-Hans" : {
